@@ -528,7 +528,15 @@ main.path[data-colour="lime"], main.path[data-colour="lime"] [data-theme="book"]
 .streaknote svg { width: 22px; height: 22px; flex: none; } .streaknote span, .nudge7 span { flex: 1; min-width: 180px; }
 .streaknote.frozen { border-color: var(--accent); color: var(--accent-strong); } .streaknote.lost { border-color: var(--streak); }
 .nudge7 { border-color: var(--gold); }
-@media (min-width: 1100px) { .quests.inmain { display: none; } }
+@media (min-width: 1100px) { .quests.inmain, .machinepanel.inmain { display: none; } }
+.machinepanel { margin: 0 0 14px; } .machinepanel .btn svg { width: 20px; height: 20px; margin-inline-end: 8px; vertical-align: -4px; }
+.gauge { margin: 0 0 12px; } .gaugeline { display: block; font-family: var(--hud-font); font-size: 18px; margin: 0 0 8px; }
+.gaugebar { height: 12px; background: var(--well); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; } .gaugebar i { background: var(--gold); }
+.gauge .help { margin: 8px 0 0; font-size: 13px; color: var(--muted); } .gauge.free .gaugeline, .gauge.free .help { color: var(--gold); }
+.parts { display: grid; gap: 8px; margin: 10px 0; }
+.part { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
+.parttext { flex: 1; min-width: 150px; display: grid; gap: 2px; } .parttext small { color: var(--muted); font-size: 13px; } .part .btn[disabled] { opacity: .5; }
+.machinereturn .big svg { width: 72px; height: 72px; color: var(--gold); } .machinewon .cn { font-family: var(--hud-font); color: var(--gold); }
 @media (max-width: 699px) { .top .xpnum { display: none; } .top .streakchip { margin-inline-start: auto; } }
 /* A small phone: the header holds the language switch, hearts, streak, Coins and sound in one row. */
 @media (max-width: 430px) { .top { gap: 6px; padding-inline: 10px; } .top .modes button { min-width: 36px; padding-inline: 4px; } .top .coins { padding-inline: 6px; gap: 3px; } .top .heartchip { padding: 0; } .top .heartchip + .streakchip { margin-inline-start: 0; } .top .heartchip { margin-inline-start: auto; } }
@@ -718,6 +726,11 @@ FI.content = (() => {
       bookmark: 'Bookmark', bookmarked: 'Bookmarked', bookmarks: 'Bookmarks', noBookmarks: 'No bookmarks yet. Tap the bookmark on any card to keep it here.', openCard: 'Open', removeBookmark: 'Remove',
       shelfInTools: 'All 28 books, filters and reading states are under Tools on the Library node.', hintShort: 'Look again at card', libraryHint: 'Pass the Library fare and light all ten reading-order books.',
       d0: 'Mo', d1: 'Tu', d2: 'We', d3: 'Th', d4: 'Fr', d5: 'Sa', d6: 'Su',
+      machine: 'Money Machine', machineOpen: 'Open the machine', machineSub: 'Spend Coins on Parts. Each Part pays Coins every day.', gauge: 'Gauge', parts: 'Parts',
+      gaugeLine: '{n} of {m} Coins a day', gaugeHelp: 'Daily cost: {m} Coins. When the machine earns that much a day, it pays for the day.', gaugeFree: 'Your machine pays for the day. That is independence.',
+      part_fund: 'Index fund', part_flat: 'Rented flat', part_firm: 'Small business', partPays: 'Pays {n} a day', partOwned: 'Owned: {n}', partBuy: 'Buy · {n} Coins',
+      machineRule: 'A Part pays from the day after you buy it. Parts are never sold or lost. While you are away, the machine pays for {n} days at most.',
+      machineEarned: 'Your machine earned {n} Coins', machineDayOne: 'For the 1 day since you were last here.', machineDays: 'For the {n} days since you were last here.', collect: 'Collect',
     },
     fa: {
       title: 'نقشه راه استقلال مالی', subtitle: 'استقلال مالی با سرمایه و دانش',
@@ -769,6 +782,11 @@ FI.content = (() => {
       bookmark: 'نشانک', bookmarked: 'نشانک‌شده', bookmarks: 'نشانک‌ها', noBookmarks: 'هنوز نشانکی نیست. روی هر کارت، نشانک را بزن تا اینجا بماند.', openCard: 'باز کن', removeBookmark: 'حذف',
       shelfInTools: 'هر ۲۸ کتاب، فیلترها و وضعیت خواندن زیر «ابزارها» در ایستگاه کتابخانه است.', hintShort: 'دوباره به کارت نگاه کن:', libraryHint: 'کرایه کتابخانه را بده و هر ده کتابِ ترتیب خواندن را روشن کن.',
       d0: 'دو', d1: 'سه', d2: 'چه', d3: 'پن', d4: 'جم', d5: 'شن', d6: 'یک',
+      machine: 'ماشین پول', machineOpen: 'باز کردن ماشین', machineSub: 'سکه‌ها را خرج قطعه‌ها کن. هر قطعه هر روز سکه می‌دهد.', gauge: 'سنجه', parts: 'قطعه‌ها',
+      gaugeLine: '{n} از {m} سکه در روز', gaugeHelp: 'هزینهٔ روزانه: {m} سکه. وقتی ماشین روزی این‌قدر درآمد دارد، هزینهٔ روز را می‌دهد.', gaugeFree: 'ماشینت هزینهٔ روز را می‌دهد. این یعنی استقلال.',
+      part_fund: 'صندوق شاخصی', part_flat: 'آپارتمان اجاره‌ای', part_firm: 'کسب‌وکار کوچک', partPays: 'روزی {n} سکه', partOwned: 'داری: {n}', partBuy: 'خرید · {n} سکه',
+      machineRule: 'هر قطعه از روز بعد از خرید سکه می‌دهد. قطعه‌ها فروخته یا گم نمی‌شوند. وقتی نیستی، ماشین حداکثر برای {n} روز می‌پردازد.',
+      machineEarned: 'ماشینت {n} سکه درآمد داشت', machineDayOne: 'برای ۱ روزی که اینجا نبودی.', machineDays: 'برای {n} روزی که اینجا نبودی.', collect: 'دریافت',
     },
   };
 
@@ -1147,7 +1165,7 @@ FI.engine = (() => {
   const SHELF_STATES = ['toread', 'reading', 'read'];
   const LEGACY_BOOK = /^b\d\d(u\d)?$/; // v1 named whole books, v2 named Units; v3 names Lessons (b01c1l1) (ADR-0010)
   // The one list of what survives a reload. store reads it; HYDRATE iterates it (ADR-0003).
-  const DURABLE = ['mode', 'muted', 'coins', 'awarded', 'rings', 'lit', 'farePassed', 'xp', 'run', 'checklists', 'journal', 'habits', 'habitsWeek', 'shelf', 'sliders', 'milestone', 'bookmarks', 'deck', 'reviewed', 'lastBackup', 'notes', 'lastSection', 'earned', 'shards', 'owed', 'streak', 'freezes', 'marks', 'quests', 'nudge7', 'recaps', 'hearts', 'paused', 'days', 'records', 'pathChests', 'colours'];
+  const DURABLE = ['mode', 'muted', 'coins', 'awarded', 'rings', 'lit', 'farePassed', 'xp', 'run', 'checklists', 'journal', 'habits', 'habitsWeek', 'shelf', 'sliders', 'milestone', 'bookmarks', 'deck', 'reviewed', 'lastBackup', 'notes', 'lastSection', 'earned', 'shards', 'owed', 'streak', 'freezes', 'marks', 'quests', 'nudge7', 'recaps', 'hearts', 'paused', 'days', 'records', 'pathChests', 'colours', 'machine'];
 
   const initial = () => ({
     mode: 'EN', muted: false,
@@ -1173,6 +1191,8 @@ FI.engine = (() => {
     // pathChests: the Circles whose chest was opened. colours: the Path colours owned and the one in use. pathWon: the chest just opened (not saved).
     days: {}, records: { combo: 0, lessonsDay: 0, weekXp: 0, weekCards: 0 }, pathChests: {}, colours: { owned: [], on: null }, pathWon: null,
     recaps: {}, // spec 15: the Sections whose Recap was finished
+    // The Money Machine (issue #41): the Parts owned and the last day it paid. machineNote: what it paid on return (not saved).
+    machine: { parts: { fund: 0, flat: 0, firm: 0 }, day: null }, machineNote: null,
     streakNote: null, // what happened to the streak while the player was away; shown once, never saved
     today: 0, review: null, // today is a day number sent by the app (TICK); the engine never reads the clock
     events: [],
@@ -1239,6 +1259,27 @@ FI.engine = (() => {
     if (today) r.lessonsDay = Math.max(r.lessonsDay, today.lessons);
     r.weekXp = Math.max(r.weekXp, weekSum(s, w, 'xp')); r.weekCards = Math.max(r.weekCards, weekSum(s, w, 'cards'));
     for (const d of Object.keys(s.days)) if (+d <= s.today - 21) delete s.days[d];
+  }
+  // ---- The Money Machine (issue #41, ADR-0013): Coins buy Parts, and Parts pay Coins every day.
+  // A Part pays from the day after it was bought. The app sends the day; the engine counts whole days as the Streak does.
+  const PARTS = { fund: { price: 60, pay: 2 }, flat: { price: 200, pay: 8 }, firm: { price: 500, pay: 20 } };
+  const PART_KINDS = ['fund', 'flat', 'firm'];
+  const PART_RISE = 15; // percent added to the price for each one already owned, rounded up
+  const DAILY_COST = 40; // the Coins a day the Gauge measures income against
+  const MACHINE_AWAY_MAX = 3; // days away that pay; day 4 and later pay nothing
+  const partPrice = (kind, owned) => { let p = PARTS[kind].price; for (let i = 0; i < owned; i++) p = Math.ceil((p * (100 + PART_RISE)) / 100); return p; };
+  const machineIncome = (s) => PART_KINDS.reduce((a, k) => a + s.machine.parts[k] * PARTS[k].pay, 0);
+  // Pay the whole days since the machine last paid, at most MACHINE_AWAY_MAX. Coins held and earned go up; no Quest, Record or XP does.
+  function payMachine(s) {
+    const m = s.machine;
+    if (!Number.isInteger(s.today)) return;
+    if (!Number.isInteger(m.day)) { m.day = s.today; return; }
+    if (s.today <= m.day) return; // the same day, or a clock moved back: nothing to pay
+    const days = Math.min(MACHINE_AWAY_MAX, s.today - m.day);
+    m.day = s.today;
+    const n = days * machineIncome(s);
+    if (n <= 0) return;
+    s.coins += n; s.earned += n; s.machineNote = { n, days }; s.events.push('machine');
   }
   // ---- Spec 14, release 3: hearts. A wrong answer in a new Lesson costs one; Review and replay never do and give one back.
   const HEART_MAX = 5;
@@ -1385,6 +1426,8 @@ FI.engine = (() => {
     records: (v) => isMap(v) && ['combo', 'lessonsDay', 'weekXp', 'weekCards'].every((k) => isCount(v[k])) && Object.keys(v).length === 4,
     pathChests: (v) => mapOf(isFlag)(v) && Object.keys(v).length <= 400 && Object.keys(v).every((k) => k.length <= 40),
     colours: (v) => isMap(v) && Array.isArray(v.owned) && v.owned.length <= 4 && v.owned.every((c) => ['gold', 'rose', 'violet', 'lime'].includes(c)) && new Set(v.owned).size === v.owned.length && (v.on === null || v.owned.includes(v.on)) && Object.keys(v).length === 2,
+    machine: (v) => isMap(v) && Object.keys(v).length === 2 && (v.day === null || Number.isInteger(v.day)) && isMap(v.parts) && Object.keys(v.parts).length === 3
+      && PART_KINDS.every((k) => Number.isInteger(v.parts[k]) && v.parts[k] >= 0 && v.parts[k] <= 999),
     paused: (v) => v === null || (isMap(v) && isText(v.stationId) && isCount(v.pos) && Object.keys(v).length === 2),
     owed: (v) => v === null || (isMap(v) && Number.isInteger(v.lo) && Number.isInteger(v.hi) && v.lo >= 0 && v.hi >= v.lo && v.hi <= 500 && isFlag(v.gold)),
     awarded: mapOf(isFlag), lit: mapOf(isFlag), farePassed: mapOf(isFlag), rings: mapOf(isCount),
@@ -1629,7 +1672,7 @@ FI.engine = (() => {
         const out = reduce(fresh, { type: 'HYDRATE', value: action.value }, content);
         out.lastBackup = s.today; // the file just restored is a backup of exactly this progress
         out.events = ['restored'];
-        settleStreak(out); dealQuests(out, action.roll); // a backup from an earlier day: its Streak is judged against today, with no time to buy a Freeze first
+        settleStreak(out); dealQuests(out, action.roll); payMachine(out); // a backup from an earlier day: its Streak is judged against today, with no time to buy a Freeze first
         if (s.screen === 'profile' && out.screen === 'path') out.screen = 'profile'; // the player restored from the Profile and reads the result there
         return out;
       }
@@ -1638,6 +1681,7 @@ FI.engine = (() => {
         backfill(s, content);
         settleStreak(s);
         dealQuests(s, action.roll);
+        payMachine(s);
         if (s.hearts.day !== s.today) { if (s.hearts.day !== null) { s.hearts.n = HEART_MAX; s.hearts.at = null; } s.hearts.day = s.today; } // all five return at the day change
         return s;
       case 'OPEN_REVIEW': {
@@ -1804,6 +1848,22 @@ FI.engine = (() => {
           e.step = order[Math.min(order.length - 1, order.indexOf(e.step) + 1)];
         }
         return s;
+      case 'OPEN_MACHINE':
+        leave(s);
+        s.screen = 'machine';
+        return s;
+      case 'BUY_PART': {
+        // Coins held go down and one Part is added; a Part is never sold or lost.
+        if (!PART_KINDS.includes(action.value)) return s;
+        payMachine(s); // a day not yet paid is paid first, so the new Part earns nothing for it
+        const price = partPrice(action.value, s.machine.parts[action.value]);
+        if (s.coins < price) return s;
+        s.coins -= price; s.machine.parts[action.value] += 1; s.events.push('bought');
+        return s;
+      }
+      case 'DISMISS_MACHINE_NOTE':
+        if (s.machineNote) s.events.push('collected');
+        s.machineNote = null; return s;
       case 'BUY_FREEZE':
         // Coins held go down; Coins earned never do (ADR-0012).
         if (s.freezes >= FREEZE_MAX || s.coins < FREEZE_PRICE) return s;
@@ -1912,7 +1972,7 @@ FI.engine = (() => {
     const st = reduce(initial(), { type: 'HYDRATE', value: { ...data, run: null } }, content);
     return { xp: st.xp, coins: st.coins, lit: Object.keys(st.lit).filter((k) => st.lit[k]).length, deck: Object.keys(st.deck).length, notes: Object.keys(st.notes).length };
   };
-  return { initial, reduce, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, CHEST, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace };
+  return { initial, reduce, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, CHEST, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, machineIncome };
 })();
 </script>
 
@@ -2181,12 +2241,44 @@ FI.render = (() => {
       <button class="linkish" ${A({ type: 'DISMISS_HEARTS' })}>${t('heartsClose', s.mode)}</button>
     </section></div>`;
   }
+  // ---- The Money Machine (issue #41): one Gauge of income a day against the Daily cost, a panel on the Path, a screen of Parts.
+  function gauge(s) {
+    const E = FI.engine; const inc = E.machineIncome(s); const cost = E.DAILY_COST; const free = inc >= cost;
+    const pct = Math.min(100, Math.round((inc / cost) * 100));
+    return `<div class="gauge${free ? ' free' : ''}"><b class="gaugeline">${tf(s, 'gaugeLine', { n: inc, m: cost })}</b>
+      <div class="prog gaugebar" role="meter" aria-label="${t('gauge', s.mode)}: ${tf(s, 'gaugeLine', { n: inc, m: cost })}" aria-valuenow="${Math.min(inc, cost)}" aria-valuemin="0" aria-valuemax="${cost}"><i style="width:${pct}%"></i></div>
+      <p class="help">${free ? t('gaugeFree', s.mode) : tf(s, 'gaugeHelp', { m: cost })}</p></div>`;
+  }
+  const machinePanel = (s, cls) => `<section class="panel machinepanel ${cls}"><p class="kicker">${t('machine', s.mode)}</p>${gauge(s)}<button class="btn wide" ${A({ type: 'OPEN_MACHINE' })}>${ICONS.coin}<span>${t('machineOpen', s.mode)}</span></button></section>`;
+  function machineScreen(s) {
+    const E = FI.engine;
+    const rows = E.PART_KINDS.map((k) => {
+      const owned = s.machine.parts[k]; const price = E.partPrice(k, owned); const can = s.coins >= price;
+      return `<div class="part" data-part="${k}"><div class="parttext"><b>${t(`part_${k}`, s.mode)}</b><small>${tf(s, 'partPays', { n: E.PARTS[k].pay })} · ${tf(s, 'partOwned', { n: owned })}</small></div><button class="btn small${can ? ' primary' : ''}" ${A({ type: 'BUY_PART', value: k })}${can ? '' : ' disabled'}>${tf(s, 'partBuy', { n: price })}</button></div>`;
+    }).join('');
+    return `<main class="station tools machine" data-theme="teal">
+      <div class="shead"><button class="icon" ${A({ type: 'BACK_TO_PATH' })} aria-label="${t('back', s.mode)}">${ICONS.close}</button><h2 class="ttitle">${t('machine', s.mode)}</h2></div>
+      <section class="panel"><p class="kicker">${t('gauge', s.mode)}</p>${gauge(s)}</section>
+      <section class="panel"><p class="kicker">${t('parts', s.mode)}</p><p class="help">${t('machineSub', s.mode)}</p><div class="parts">${rows}</div><p class="help">${tf(s, 'machineRule', { n: E.MACHINE_AWAY_MAX })}</p></section>
+    </main>`;
+  }
+  // What the machine earned while the player was away: shown once, on the first move of a new day.
+  function machineReturn(s) {
+    const m = s.machineNote;
+    if (!m) return '';
+    const head = t('machineEarned', s.mode).replace('{n}', `<span class="cn">${num(m.n, s.mode)}</span>`);
+    return `<div class="overlay machineoverlay"><section class="panel result machinereturn" role="dialog" aria-modal="true" aria-label="${t('machine', s.mode)}">
+      <div class="big">${ICONS.coin}</div><h2 class="machinewon">${head}</h2><p>${m.days === 1 ? t('machineDayOne', s.mode) : tf(s, 'machineDays', { n: m.days })}</p>
+      <button class="btn primary" ${A({ type: 'DISMISS_MACHINE_NOTE' })} data-focus>${t('collect', s.mode)}</button>
+    </section></div>`;
+  }
   function rail(s, content, onId, lean) {
     const due = FI.engine.dueCount(s);
     return `<aside class="rail" aria-label="${t('progress', s.mode)}">
       ${lean ? '' : `<section class="panel"><p class="kicker">${t('progress', s.mode)}</p>${stats(s, content)}</section>`}
       ${lean ? '' : `<section class="panel"><p class="kicker">${t('level', s.mode)}</p>${levelPanel(s)}${weekPanel(s)}</section>`}
       ${lean ? '' : `<section class="panel"><p class="kicker">${t('streak', s.mode)}</p>${streakPanel(s, false)}</section>`}
+      ${lean ? '' : machinePanel(s, 'inrail')}
       ${questsPanel(s, 'inrail')}
       <section class="panel"><p class="kicker">${t('review', s.mode)}</p><p class="railnum"><b>${num(due, s.mode)}</b> ${t('reviewDue', s.mode)}</p><button class="btn ${due ? 'primary' : ''} wide" ${A({ type: 'OPEN_REVIEW' })}>${t('startReview', s.mode)}</button></section>
       <section class="panel railsecs"><p class="kicker">${t('sections', s.mode)}</p>${sectionRows(s, content, onId, 'tiny r')}</section>
@@ -2413,6 +2505,7 @@ FI.render = (() => {
       ${continueBlock(s, content)}
       ${streakNotes(s)}${questsPanel(s, 'inmain')}
       <div class="find"><div class="findrow"><input type="search" data-find placeholder="${t('find', s.mode)}" value="${esc(ui.find)}" aria-label="${t('find', s.mode)}" autocomplete="off" maxlength="80"><button class="picker" ${A({ type: 'UI_PICKER' })} aria-expanded="${!!ui.picker}" aria-label="${t('jumpTo', s.mode)}">${t('sections', s.mode)}${ICONS.chevron}</button></div><div class="foundwrap">${foundList(s, content)}</div></div>
+      ${machinePanel(s, 'inmain')}
       <div class="sections">${list}</div>${milestone}
       ${sheet}
     </main>${rail(s, content, onId)}`;
@@ -2827,7 +2920,7 @@ FI.render = (() => {
     html.lang = s.mode === 'FA' ? 'fa' : 'en';
     html.dir = s.mode === 'FA' ? 'rtl' : 'ltr';
     if (html.setAttribute) html.setAttribute('data-mode', s.mode); // the phone rules for both languages hang on this, not on :has()
-    const screen = s.screen === 'path' ? pathScreen(s, content) : s.screen === 'profile' ? profileScreen(s, content) : s.screen === 'tools' ? toolsScreen(s, content) : s.screen === 'bookmarks' ? bookmarksScreen(s, content) : s.screen === 'notes' ? notesScreen(s, content) : s.screen === 'review' ? reviewScreen(s, content) : stationScreen(s, content);
+    const screen = s.screen === 'path' ? pathScreen(s, content) : s.screen === 'profile' ? profileScreen(s, content) : s.screen === 'tools' ? toolsScreen(s, content) : s.screen === 'bookmarks' ? bookmarksScreen(s, content) : s.screen === 'notes' ? notesScreen(s, content) : s.screen === 'review' ? reviewScreen(s, content) : s.screen === 'machine' ? machineScreen(s) : stationScreen(s, content);
     // Shelf, Bookmarks and Profile fill the desktop width and carry the rail, like the Path. A run (Lesson, Review) stays a centred column.
     const wideTab = s.screen === 'profile' || s.screen === 'bookmarks' || (s.screen === 'tools' && s.stationId === 's6');
     const body = wideTab ? screen.replace('<main class="station tools', '<main class="station tools wide') + rail(s, content, null, s.screen === 'profile') : screen;
@@ -2836,7 +2929,7 @@ FI.render = (() => {
     const fresh = !ui.coinShown; // this events array is being shown for the first time
     ui.xpGain = fresh && ui.lastXp !== undefined && s.xp > ui.lastXp;
     const unsaved = `<p class="savewarn" role="alert"${ui.saveFailed ? '' : ' hidden'}>${t('saveFailed', s.mode)}</p>`;
-    root.innerHTML = topBar(s, content) + unsaved + navBar(s) + body + comboChip(s, fresh && s.events.includes('combo')) + heartWall(s, content) + busy + err + disclaimer(s);
+    root.innerHTML = topBar(s, content) + unsaved + navBar(s) + body + comboChip(s, fresh && s.events.includes('combo')) + heartWall(s, content) + machineReturn(s) + busy + err + disclaimer(s);
     const discEl = root.querySelector('.disc'); // spec 16: the forward block on a phone rests on the Disclaimer
     if (discEl && discEl.offsetHeight && document.documentElement.style) document.documentElement.style.setProperty('--disc-h', `${discEl.offsetHeight}px`);
     // The bar is rebuilt on every paint, so a gain is replayed from the old width for the fill to be seen.
@@ -3227,6 +3320,15 @@ FI.fx = (() => {
       countUp(n, before.coins, state.coins, ms, delay, () => { chip.setAttribute('aria-live', 'polite'); n.removeAttribute('aria-hidden'); n.textContent = fmt(state.coins); chip.classList.remove('counting', 'bump'); void chip.offsetWidth; chip.classList.add('bump'); });
     };
     if (has('coin') && !has('chest')) { fly(reward('coin', state.paid || 1, state.mode), '.coins', '', FI.render.coinIcon); headerCount(Math.min(900, 220 + coinGain * 60), 520); if (!has('correct') && !has('lit')) sound('coin'); }
+    if (has('machine')) {
+      // The machine paid for the days away: the number on the return screen climbs while the Coins pour.
+      const won = state.machineNote ? state.machineNote.n : coinGain;
+      const dur = Math.min(2.4, Math.max(1, 0.5 + won * 0.03));
+      sound('chest', { shard: false, dur, clinks: Math.min(40, Math.max(6, won)) });
+      headerCount(dur * 1000, 200);
+      for (const el of document.querySelectorAll('.machinewon .cn')) countUp(el, 0, won, dur * 1000, 200);
+    }
+    if (has('collected')) sound('coin');
     if (has('chest')) {
       // The Coins are counted up on screen while the sound pours: more Coins, a longer pour.
       const won = coinGain > 0 ? coinGain : state.end && state.end.chest ? state.end.chest.won : state.paid;
@@ -3376,7 +3478,13 @@ FI.fx = (() => {
   const dayNumber = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); };
   function dispatch(action) {
     // A page left open past midnight: move to the new day first, so today's Lesson counts for today.
-    if (state && action.type !== 'TICK' && Number.isInteger(state.today) && dayNumber() !== state.today) state = engine.reduce(state, { type: 'TICK', value: dayNumber(), roll: Math.random() }, content);
+    let machinePaid = null; // what the Coins were before the Money Machine paid for the days away, when it did
+    if (state && action.type !== 'TICK' && Number.isInteger(state.today) && dayNumber() !== state.today) {
+      const was = { xp: state.xp, coins: state.coins };
+      state = engine.reduce(state, { type: 'TICK', value: dayNumber(), roll: Math.random(), at: Date.now() }, content);
+      // The payout is saved at once; the move still runs, and the return screen sits on top of what it shows.
+      if (state.events.includes('machine')) { machinePaid = was; render.setSaveFailed(!store.save(storage, state)); }
+    }
     const need = lessonOf(action);
     if (need) { ensureBook(need).then((ok) => { if (ok) dispatch(action); else paint(); }); return; }
     if (action.type === 'UI_FIND') loadDeviceBooks();
@@ -3404,6 +3512,7 @@ FI.fx = (() => {
     if (action.type === 'RESET') { store.clear(storage); render.setSaveFailed(false); } else render.setSaveFailed(!store.save(storage, state));
     if (action.silent) render.patch(root, state, content, action); else paint();
     fx.run(state.events, state, before);
+    if (machinePaid && !action.silent) fx.run(['machine'], state, machinePaid);
   }
   (async () => {
     const saved = store.load(storage);
@@ -3422,6 +3531,7 @@ FI.fx = (() => {
     render.setSaveFailed(!store.save(storage, state)); // writes back a migrated document (ADR-0009, ADR-0010)
     render.mount(root, (action) => { fx.tap(action, state); dispatch(action); });
     paint();
+    if (state.machineNote) fx.run(['machine'], state, { xp: state.xp, coins: state.coins - state.machineNote.n }); // the machine paid on opening: count it up
     if (canOffline) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { workerReady = true; showOffline(); }).catch(() => {});
   })();
 })();

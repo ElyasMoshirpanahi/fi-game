@@ -119,6 +119,26 @@ _Avoid_: shield, repair, life
 One of three small jobs dealt each day from learning acts only. Unfinished Quests vanish at the day change with no penalty. All three done open the Quest Chest, once.
 _Avoid_: mission, task, challenge
 
+**Money Machine**:
+What Coins can be invested in. The player buys Parts with Coins held, and the Parts pay Coins every day. One machine per player, shown as a panel on the Path and as a screen of its own (ADR-0013).
+_Avoid_: factory, business, portfolio (a portfolio is real money; the machine is a game)
+
+**Part**:
+One piece of the Money Machine: an Index fund, a Rented flat or a Small business. Each has a price and pays a fixed number of Coins a day, from the day after it is bought. Its price rises 15% for each one already owned. A Part is never sold or lost.
+_Avoid_: asset, investment, upgrade
+
+**Gauge**:
+The one bar of the Money Machine: its income a day against the Daily cost. When income reaches the Daily cost, the game names that independence.
+_Avoid_: meter, progress bar, score
+
+**Daily cost**:
+The 40 Coins a day the Gauge measures the machine's income against. It is a target only: nothing is ever taken.
+_Avoid_: expenses, upkeep, bill
+
+**Away income**:
+What the Money Machine pays for the whole days since it last paid, counted on the first move of a new day and shown once on a return screen. It pays for at most 3 days; day 4 and later pay nothing. It adds to Coins held and earned, and to no Quest, Record or XP.
+_Avoid_: idle income, offline earnings, interest
+
 **Ring**:
 The circular progress indicator on a Station, filled by correct answers within that Station.
 _Avoid_: progress bar (reserved for XP), circle, meter
