@@ -61,10 +61,16 @@ await edit(`d.machine.day = today() - 9;`);
 await rec.go(U + Date.now()); await b.sleep(400);
 await fact('away9', `await wait(3000); const d = JSON.parse(localStorage.getItem('fi-roadmap-v1')); return { title: q('.machinewon') ? q('.machinewon').innerText : null, days: q('.machinereturn p') ? q('.machinereturn p').innerText : null, coins: d.coins };`);
 await run(`if (!q('.machinereturn')) throw new Error('no return screen'); caption('Nine days away pay for three days only: 36 Coins, not 108.'); await wait(1600); await tap(act('DISMISS_MACHINE_NOTE'), 1200)`);
+// The page stays open past midnight: the clock in the page moves on a day, then the player taps the machine panel.
+// The tap still opens the Machine screen, and the return screen sits on top of it.
+await run(`const Real = Date; const shift = 86400000; class Later extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + shift); } static now() { return Real.now() + shift; } } window.Date = Later;
+  caption('The page was left open past midnight. The first tap of the new day:'); q('.machinepanel.inmain').scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(2400); await tap(act('OPEN_MACHINE'), 600)`);
+await fact('midnight', `await wait(2600); const d = JSON.parse(localStorage.getItem('fi-roadmap-v1')); return { screen: !!q('main.machine'), shown: !!q('.machinereturn'), title: q('.machinewon') ? q('.machinewon').innerText : null, days: q('.machinereturn p') ? q('.machinereturn p').innerText : null, coins: d.coins };`);
+await run(`if (!q('.machinereturn') || !q('main.machine')) throw new Error('tap lost or no return screen'); caption('The tap still opened the machine, and one day of income came first.'); await wait(1600); await tap(act('DISMISS_MACHINE_NOTE'), 1200)`);
 // Later on: enough Parts for income to reach the Daily cost.
 await edit(`d.machine = { parts: { fund: 2, flat: 2, firm: 1 }, day: today() };`);
 await rec.go(U + Date.now()); await b.sleep(400);
-await run(`caption('Later: 42 Coins a day, past the Daily cost. The machine pays for the day.'); q('.machinepanel.inmain').scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(3800)`);
+await run(`caption('Later: 40 Coins a day, the Daily cost. The machine pays for the day.'); q('.machinepanel.inmain').scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(3800)`);
 await fact('free', `return { returnShown: !!q('.machinereturn'), free: !!q('.machinepanel.inmain .gauge.free'), text: q('.machinepanel.inmain .gauge').innerText.replace(/\\n/g, ' ') };`);
 await run(`caption('The same in Persian.'); await tap(act('SET_MODE', 'FA'), 900); q('.machinepanel.inmain').scrollIntoView({ block: 'center' }); await wait(2600); await tap(act('OPEN_MACHINE'), 900); await wait(3200)`);
 await fact('fa', `return { dir: document.documentElement.dir, gauge: q('.gauge').innerText.replace(/\\n/g, ' '), parts: qa('.part b').map((x) => x.innerText), hscroll: hscroll() };`);

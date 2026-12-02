@@ -1262,7 +1262,7 @@ FI.engine = (() => {
   }
   // ---- The Money Machine (issue #41, ADR-0013): Coins buy Parts, and Parts pay Coins every day.
   // A Part pays from the day after it was bought. The app sends the day; the engine counts whole days as the Streak does.
-  const PARTS = { fund: { price: 60, pay: 2 }, flat: { price: 200, pay: 8 }, firm: { price: 500, pay: 22 } };
+  const PARTS = { fund: { price: 60, pay: 2 }, flat: { price: 200, pay: 8 }, firm: { price: 500, pay: 20 } };
   const PART_KINDS = ['fund', 'flat', 'firm'];
   const PART_RISE = 15; // percent added to the price for each one already owned, rounded up
   const DAILY_COST = 40; // the Coins a day the Gauge measures income against
@@ -1427,7 +1427,7 @@ FI.engine = (() => {
     pathChests: (v) => mapOf(isFlag)(v) && Object.keys(v).length <= 400 && Object.keys(v).every((k) => k.length <= 40),
     colours: (v) => isMap(v) && Array.isArray(v.owned) && v.owned.length <= 4 && v.owned.every((c) => ['gold', 'rose', 'violet', 'lime'].includes(c)) && new Set(v.owned).size === v.owned.length && (v.on === null || v.owned.includes(v.on)) && Object.keys(v).length === 2,
     machine: (v) => isMap(v) && Object.keys(v).length === 2 && (v.day === null || Number.isInteger(v.day)) && isMap(v.parts) && Object.keys(v.parts).length === 3
-      && ['fund', 'flat', 'firm'].every((k) => Number.isInteger(v.parts[k]) && v.parts[k] >= 0 && v.parts[k] <= 999),
+      && PART_KINDS.every((k) => Number.isInteger(v.parts[k]) && v.parts[k] >= 0 && v.parts[k] <= 999),
     paused: (v) => v === null || (isMap(v) && isText(v.stationId) && isCount(v.pos) && Object.keys(v).length === 2),
     owed: (v) => v === null || (isMap(v) && Number.isInteger(v.lo) && Number.isInteger(v.hi) && v.lo >= 0 && v.hi >= v.lo && v.hi <= 500 && isFlag(v.gold)),
     awarded: mapOf(isFlag), lit: mapOf(isFlag), farePassed: mapOf(isFlag), rings: mapOf(isCount),
@@ -3478,11 +3478,12 @@ FI.fx = (() => {
   const dayNumber = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); };
   function dispatch(action) {
     // A page left open past midnight: move to the new day first, so today's Lesson counts for today.
+    let machinePaid = null; // what the Coins were before the Money Machine paid for the days away, when it did
     if (state && action.type !== 'TICK' && Number.isInteger(state.today) && dayNumber() !== state.today) {
       const was = { xp: state.xp, coins: state.coins };
       state = engine.reduce(state, { type: 'TICK', value: dayNumber(), roll: Math.random(), at: Date.now() }, content);
-      // The machine paid for the days away: its return screen is the answer to this tap.
-      if (state.events.includes('machine')) { render.setSaveFailed(!store.save(storage, state)); paint(); fx.run(state.events, state, was); return; }
+      // The payout is saved at once; the move still runs, and the return screen sits on top of what it shows.
+      if (state.events.includes('machine')) { machinePaid = was; render.setSaveFailed(!store.save(storage, state)); }
     }
     const need = lessonOf(action);
     if (need) { ensureBook(need).then((ok) => { if (ok) dispatch(action); else paint(); }); return; }
@@ -3511,6 +3512,7 @@ FI.fx = (() => {
     if (action.type === 'RESET') { store.clear(storage); render.setSaveFailed(false); } else render.setSaveFailed(!store.save(storage, state));
     if (action.silent) render.patch(root, state, content, action); else paint();
     fx.run(state.events, state, before);
+    if (machinePaid && !action.silent) fx.run(['machine'], state, machinePaid);
   }
   (async () => {
     const saved = store.load(storage);

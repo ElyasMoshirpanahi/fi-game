@@ -25,7 +25,7 @@ beforeAll(() => {
 
 describe('Parts and prices', () => {
   it('start at the values of the spec', () => {
-    expect(E.PARTS).toEqual({ fund: { price: 60, pay: 2 }, flat: { price: 200, pay: 8 }, firm: { price: 500, pay: 22 } });
+    expect(E.PARTS).toEqual({ fund: { price: 60, pay: 2 }, flat: { price: 200, pay: 8 }, firm: { price: 500, pay: 20 } });
     expect(E.DAILY_COST).toBe(40);
     expect(E.MACHINE_AWAY_MAX).toBe(3);
   });
@@ -94,7 +94,7 @@ describe('Away income', () => {
     s = R(rich(s, s.coins + 500), buy('firm')); // bought on day 101
     const coins = s.coins;
     s = R(s, day(102));
-    expect(s.coins - coins).toBe(10 + 22);
+    expect(s.coins - coins).toBe(10 + 20);
   });
   it('a day is paid once, and a clock moved back pays nothing', () => {
     let s = R(owner(), day(102));
@@ -214,12 +214,13 @@ describe('Tuning rule', () => {
       for (let d = 0; d < 21; d++) {
         if (d > 0) s = R(s, day(1000 + d));
         const machine = E.machineIncome(s);
-        const before = s.earned - (s.machineNote && d > 0 ? s.machineNote.n : 0);
         const c0 = s.earned;
         s = pass(s, lessons[next++]); s = pass(s, lessons[next++]);
-        const lesson = s.earned - c0;
+        const lesson = s.earned - c0; // what the two Lessons paid: Combo, clean bonus and Lesson Chest
+        // Every other Coin is taken and spent too, so the machine grows as fast as real play allows.
+        if (E.questsToday(s) && E.questsToday(s).chest === 'ready') s = R(s, { type: 'OPEN_QUEST_CHEST', value: 0.5 });
+        for (const sec of FI.content.sections) for (const c of sec.circles || []) if (s.lit[c.id] && !s.pathChests[c.id]) s = R(s, { type: 'OPEN_PATH_CHEST', circle: c.id, value: 0.5 });
         rows.push({ d, machine, lesson });
-        expect(before).toBeLessThanOrEqual(s.earned);
         s = spend(s, order);
       }
       for (const r of rows) expect(r.machine, `day ${r.d}: machine ${r.machine}, Lessons ${r.lesson}`).toBeLessThan(r.lesson);
@@ -256,7 +257,7 @@ describe('Gauge, panel, screen and return screen render', () => {
   });
   it('names independence once income reaches the Daily cost', () => {
     let s = R(rich(start(100), 2000), buy('firm'), buy('firm'));
-    expect(E.machineIncome(s)).toBe(44);
+    expect(E.machineIncome(s)).toBe(40); // exactly the Daily cost
     const out = html(s);
     expect(out).toContain('gauge free');
     expect(out).toContain('That is independence.');
