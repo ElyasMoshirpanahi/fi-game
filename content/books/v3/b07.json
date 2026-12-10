@@ -189,6 +189,10 @@
             {
               "kind": "card",
               "id": "b07c1l1p12",
+              "mine": {
+                "en": "Before anyone manages your {capital} for a yearly percentage, ask which slice they take.",
+                "fa": "پیش از آنکه کسی {capital} تو را در برابر درصد سالانه مدیریت کند، بپرس چه سهمی برمی‌دارد."
+              },
               "text": {
                 "en": "When a bank, adviser or app offers to manage your €40k for a yearly percentage, ask which layer of Helper it is and what slice it takes.",
                 "fa": "وقتی بانک، مشاور یا اپی پیشنهاد می‌کند ۴۰ هزار یورویت را در ازای درصدی سالانه مدیریت کند، بپرس کدام لایه از کمک‌کارهاست و چه تکه‌ای برمی‌دارد."
@@ -984,6 +988,10 @@
             {
               "kind": "card",
               "id": "b07c2l2p12",
+              "mine": {
+                "en": "On your {capital}, that gap is about {feeGap} in the first year.",
+                "fa": "روی {capital} تو، این فاصله در سال اول حدود {feeGap} است."
+              },
               "text": {
                 "en": "On €40k, the gap between a 0.2 percent ETF and a 1.5 percent fund is about €520 in the first year alone, before compounding widens it.",
                 "fa": "روی ۴۰ هزار یورو، فاصلهٔ یک ETF با هزینهٔ ۰٫۲ درصد و صندوقی با ۱٫۵ درصد، فقط در سال اول حدود ۵۲۰ یورو است، پیش از آنکه رشد مرکب آن را بزرگ‌تر کند."

@@ -75,7 +75,7 @@ describe('Holding the values', () => {
 describe('What follows from them', () => {
   it('gives 25 times the yearly spending, the yearly return range and the months covered', () => {
     const f = E.ownFacts({ mine: { capital: 40000, expenses: 24000 } });
-    expect(f).toMatchObject({ target: 600000, low: 2000, high: 3200, months: 20 });
+    expect(f).toMatchObject({ target: 600000, low: 2000, high: 3200, months: 20, feeGap: 520, reserve: 6000 });
   });
 
   it('leaves out what cannot be worked out', () => {

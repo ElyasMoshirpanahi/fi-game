@@ -1338,8 +1338,8 @@ FI.engine = (() => {
   // What follows from the values held. A fact with a missing input is absent.
   function ownFacts(s) {
     const m = s.mine; const f = { ...m };
-    if (m.capital !== undefined) { f.low = Math.round(m.capital * 0.05); f.high = Math.round(m.capital * 0.08); }
-    if (m.expenses !== undefined) f.target = m.expenses * 25;
+    if (m.capital !== undefined) { f.low = Math.round(m.capital * 0.05); f.high = Math.round(m.capital * 0.08); f.feeGap = Math.round(m.capital * 0.013); } // feeGap: a 1.5 percent fund against a 0.2 percent one, for a year
+    if (m.expenses !== undefined) { f.target = m.expenses * 25; f.reserve = Math.round(m.expenses / 4); } // reserve: three months of spending
     if (m.capital !== undefined && m.expenses > 0) f.months = Math.floor(m.capital / (m.expenses / 12));
     return f;
   }
