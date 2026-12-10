@@ -123,11 +123,12 @@ describe('At zero hearts', () => {
     expect(s.paused).toBe(null);
   });
 
-  it('a heart bought inside the Lesson closes the wall and the Lesson goes on', () => {
-    let s = { ...empty(), coins: 100, earned: 100 };
-    s = R(s, { type: 'BUY_HEART', at: 200 });
-    expect(s.hearts.n).toBe(1);
-    expect(s.coins).toBe(100 - E.HEART_PRICE);
+  it('a full refill bought inside the Lesson closes the wall and the Lesson goes on', () => {
+    let s = { ...empty(), coins: 200, earned: 200 };
+    expect(E.heartRefillPrice(s)).toBe(5 * E.HEART_PRICE);
+    s = R(s, { type: 'REFILL_HEARTS', at: 200 });
+    expect(s.hearts).toMatchObject({ n: 5, at: null });
+    expect(s.coins).toBe(200 - 5 * E.HEART_PRICE);
     expect(s.heartWall).toBe(false);
     expect(s.screen).toBe('station');
   });
@@ -169,11 +170,15 @@ describe('Hearts come back', () => {
     expect(s.hearts.n).toBe(4);
   });
 
-  it('one bought with Coins, never above five and never without the Coins', () => {
-    let s = R({ ...down(4, 0), coins: 100, earned: 100 }, { type: 'BUY_HEART', at: 10 });
+  it('Coins refill all five at once, at one price per missing heart, never in part', () => {
+    let s = R({ ...down(2, 0), coins: 100, earned: 100 }, { type: 'REFILL_HEARTS', at: 10 });
     expect(s.hearts).toMatchObject({ n: 5, at: null });
-    expect(R(s, { type: 'BUY_HEART', at: 20 }).coins).toBe(s.coins);
-    expect(R({ ...down(2, 0), coins: E.HEART_PRICE - 1 }, { type: 'BUY_HEART', at: 10 }).hearts.n).toBe(2);
+    expect(s.coins).toBe(100 - 3 * E.HEART_PRICE);
+    expect(R(s, { type: 'REFILL_HEARTS', at: 20 }).coins).toBe(s.coins);
+    const poor = R({ ...down(2, 0), coins: 3 * E.HEART_PRICE - 1 }, { type: 'REFILL_HEARTS', at: 10 });
+    expect(poor.hearts.n).toBe(2);
+    expect(poor.coins).toBe(3 * E.HEART_PRICE - 1);
+    expect(R({ ...down(2, 0), coins: 100 }, { type: 'BUY_HEART', at: 10 }).hearts.n).toBe(2);
   });
 
   it('a clock that runs backwards gives nothing and restarts the wait', () => {
@@ -196,7 +201,8 @@ describe('What the player sees', () => {
     expect(out).toContain('data-heart-at="0"');
     expect(out).toContain(q({ type: 'OPEN_REVIEW' }));
     expect(out).toContain(q({ type: 'OPEN_STATION', value: 's3' }));
-    expect(out).toContain(q({ type: 'BUY_HEART' }));
+    expect(out).toContain(q({ type: 'REFILL_HEARTS' }));
+    expect(out).toContain('Refill all hearts · 150 Coins');
     expect(out).toContain(q({ type: 'DISMISS_HEARTS' }));
     expect((out.match(/class="hrt on"/g) || []).length).toBe(0);
   });
