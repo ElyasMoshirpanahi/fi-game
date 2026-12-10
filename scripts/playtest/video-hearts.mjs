@@ -1,6 +1,6 @@
 // Spec 14, release 3: one end-to-end video on a small phone (360x640), with the game's sound.
 //   7-hearts.mp4   a wrong answer in a new Lesson costs a heart; at zero the Lesson pauses on the hearts screen with
-//                  its countdown; a heart is bought and the Lesson goes on; a new Lesson is locked at zero;
+//                  its countdown; all hearts are refilled with Coins and the Lesson goes on; a new Lesson is locked at zero;
 //                  a replayed old Lesson gives a heart back; the paused Lesson opens at its place
 // node scripts/playtest/video-hearts.mjs <outDir> <debugPort>
 // Needs ffmpeg on the PATH. Serve the repo first: python -m http.server 8766. GAME_URL overrides the address.
@@ -49,8 +49,8 @@ const run = async (code) => { const r = await b.js(`${H}\ntry { ${code}; return 
 const fact = async (name, code) => { facts[name] = await b.js(`${H}\n${code}`); };
 
 await b.go(U + 1); await b.js(`localStorage.clear(); return 1;`); await b.go(U + Date.now()); await b.sleep(700);
-// Three Lessons are passed (hearts count from the fourth), two hearts are left, 70 Coins in hand.
-await b.js(`const d = JSON.parse(localStorage.getItem('fi-roadmap-v1')); for (const id of ['s1', 's2', 's3']) { d.farePassed[id] = true; d.lit[id] = true; } d.xp = 150; d.coins = 70; d.earned = 70; const today = Math.floor(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86400000); d.hearts = { n: 2, at: Date.now() - 3600000, day: today }; localStorage.setItem('fi-roadmap-v1', JSON.stringify(d)); return 1;`);
+// Three Lessons are passed (hearts count from the fourth), two hearts are left, 200 Coins in hand.
+await b.js(`const d = JSON.parse(localStorage.getItem('fi-roadmap-v1')); for (const id of ['s1', 's2', 's3']) { d.farePassed[id] = true; d.lit[id] = true; } d.xp = 150; d.coins = 200; d.earned = 200; const today = Math.floor(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86400000); d.hearts = { n: 2, at: Date.now() - 3600000, day: today }; localStorage.setItem('fi-roadmap-v1', JSON.stringify(d)); return 1;`);
 await rec.go(U + Date.now()); await b.sleep(700);
 rec.start();
 await fact('header360', `return { hearts: hearts(), hscroll: document.documentElement.scrollWidth > document.documentElement.clientWidth, topFits: q('.top').scrollWidth <= q('.top').clientWidth };`);
@@ -61,9 +61,9 @@ await run(`caption('A second wrong answer: the last heart is gone.'); await play
 await fact('atZero', `return { hearts: hearts(), wall: !!q('.heartwall'), countdown: (q('[data-heart-at]') || {}).textContent };`);
 await run(`if (!q('.heartwall')) throw new Error('no hearts screen'); caption('Out of hearts: the Lesson pauses and keeps its place. The countdown runs.'); await wait(4200)`);
 await fact('countdownMoves', `const a = q('[data-heart-at]').textContent; await wait(1300); return [a, q('[data-heart-at]').textContent];`);
-await run(`caption('Way 1: buy a heart with Coins. The Lesson goes on at once.'); await tap(act('BUY_HEART'), 1400); if (q('.heartwall')) throw new Error('wall still open after buying')`);
+await run(`caption('Way 1: refill all hearts with Coins. The Lesson goes on at once.'); await tap(act('REFILL_HEARTS'), 1400); if (q('.heartwall')) throw new Error('wall still open after buying')`);
 await fact('afterBuy', `return { hearts: hearts(), coins: q('.coins .n').textContent };`);
-await run(`caption('Wrong again: back to zero.'); await play('s4', 1); if (!q('.heartwall')) throw new Error('no wall'); await wait(1800)`);
+await run(`caption('Five wrong answers: back to zero.'); await play('s4', 5); if (!q('.heartwall')) throw new Error('no wall'); await wait(1800)`);
 await run(`caption('Close it and try another new Lesson: it is locked while the hearts are empty.'); await tap(act('DISMISS_HEARTS'), 500); await tap(act('BACK_TO_PATH'), 800); await tap(act('OPEN_STATION', 's5'), 900); if (!q('.heartwall')) throw new Error('new Lesson was not locked'); await wait(2600)`);
 await run(`caption('Way 2: replay an old Lesson. It never costs a heart and gives one back.'); const old = qa('.heartways .btn').find((x) => x.getAttribute('data-action') && JSON.parse(x.getAttribute('data-action')).type === 'OPEN_STATION'); await tap(old, 900); const id = q('main.station') ? FI.content.stations.map((s) => s.id).find((i) => ['s1', 's2', 's3'].includes(i) && norm(q('.shead').innerText).includes(norm(FI.content.station(i).name.en))) : null; await play(id || 's3')`);
 await fact('afterReplay', `return hearts();`);

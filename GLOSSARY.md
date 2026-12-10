@@ -108,7 +108,7 @@ A colour for the Path, made from five Shards. Four exist beside the starting Neo
 _Avoid_: theme, skin
 
 **Heart**:
-What a wrong answer costs in a new Lesson or its Fare. Five at most. The first three Lessons cost none; Review and a replayed Lesson never cost one. At zero a Lesson in progress pauses and keeps its place, and new Lessons are locked. Hearts return one every four hours and all five at the day change; a finished Review, a replayed old Lesson and Coins each give one back.
+What a wrong answer costs in a new Lesson or its Fare. Five at most. The first three Lessons cost none; Review and a replayed Lesson never cost one. At zero a Lesson in progress pauses and keeps its place, and new Lessons are locked. Hearts return one every four hours and all five at the day change; a finished Review and a replayed old Lesson each give one back. Coins buy a full refill only: all missing Hearts at once, at one price for each missing Heart.
 _Avoid_: life, energy, health
 
 **Freeze**:
