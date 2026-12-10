@@ -112,7 +112,7 @@ The three questions a new player gets on the Path: their name, how much they kno
 _Avoid_: setup wizard, quiz, placement test
 
 **Own value**:
-A figure or word the player gives about themselves: their name, capital, yearly spending or F-You Money number. A Lesson asks for one where its source asks the reader to work with their own figure. It is saved on the device with the progress, can be left empty, and is changed on the Profile. A Card may show an own line next to its example figure.
+A figure or word the player gives about themselves: their name, capital or yearly spending. A Lesson asks for a figure at the point where its source asks the reader to work with their own, on a slider; the Profile does not hold these. It is saved on the device with the progress and can be left unset or cleared in the Lesson. The name is asked in Onboarding. A Card may show an own line next to its example figure.
 _Avoid_: profile data, personalisation, dynamic value
 
 **Heart**:
