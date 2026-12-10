@@ -240,10 +240,10 @@ describe('The Milestone in an old save', () => {
 });
 
 describe('The end of a Lesson with a streak', () => {
-  it('adds a streak screen after the chest on the first Lesson of the day only', () => {
+  it('adds a streak screen after the Pick on the first Lesson of the day only', () => {
     let s = pass(start(), 's1');
     expect(s.end.streak).toEqual({ n: 1, milestone: false });
-    s = R(s, cont, { type: 'OPEN_CHEST', value: 0 }, cont);
+    s = R(s, cont, { type: 'TAKE_PICK', value: 'coins' }, cont);
     expect(s.end.step).toBe('streak');
     expect(html(s)).toContain('class="streakbig"');
     s = R(s, cont);
@@ -251,7 +251,7 @@ describe('The end of a Lesson with a streak', () => {
     s = R(s, cont);
     const second = pass(s, 's2');
     expect(second.end.streak).toBeNull();
-    let after = R(second, cont, { type: 'OPEN_CHEST', value: 0 }, cont);
+    let after = R(second, cont, { type: 'TAKE_PICK', value: 'coins' }, cont);
     if (after.end.step === 'level') after = R(after, cont); // the second Lesson crosses into level 2
     expect(after.end.step).toBe('onward');
   });

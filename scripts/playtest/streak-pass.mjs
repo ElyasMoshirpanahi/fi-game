@@ -46,7 +46,7 @@ for (const [tag, w, h, mobile] of [['phone', 360, 740, true], ['desktop', 1366, 
   report[tag + ' header streak'] = await text('.top .streakchip');
   await b.js(`find('OPEN_STATION', 's1').click(); await wait(400); return 1;`);
   report[tag + ' play'] = await b.js(PLAY('s1'));
-  await b.js(`find('CONTINUE').click(); await wait(400); find('OPEN_CHEST').click(); await wait(3400); find('CONTINUE').click(); await wait(700); return 1;`);
+  await b.js(`find('CONTINUE').click(); await wait(400); find('TAKE_PICK', 'coins').click(); await wait(3400); find('CONTINUE').click(); await wait(700); return 1;`);
   await shot(tag + '-2-streak-screen'); report[tag + ' streak screen'] = await b.js(AUDIT);
   report[tag + ' streak screen text'] = await text('.result');
   await b.js(`find('CONTINUE').click(); await wait(400); return 1;`);

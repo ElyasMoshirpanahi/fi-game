@@ -1,4 +1,4 @@
-// One end-to-end video on a phone (360x640): the golden Coin, the Coins in the header counting up with a chest
+// One end-to-end video on a phone (360x640): the golden Coin, the Coins in the header counting up with a Pick
 // and with the quest chest, and the week of streak dots filling from the first day.
 //   4-coins-and-streak-dots.mp4
 // node scripts/playtest/video-coins.mjs <outDir> <debugPort>
@@ -45,7 +45,7 @@ const H = `
     }
   };`;
 const log = [];
-const run = async (code) => { const r = await b.js(`${H}\ntry { ${code}; return 'ok'; } catch (e) { return 'FAILED: ' + e.message; }`); if (r !== 'ok') log.push(r + ' in: ' + code.slice(0, 60) + ' | screen: ' + await b.js(`return (q('main') || {}).className + ' ' + ['scoreboard','chest','streakbig','onward'].filter((x) => q('.' + x)).join(',') + ' acts ' + [...new Set(qa('main [data-action]').map((x) => JSON.parse(x.getAttribute('data-action')).type))].join(',');`)); return r; };
+const run = async (code) => { const r = await b.js(`${H}\ntry { ${code}; return 'ok'; } catch (e) { return 'FAILED: ' + e.message; }`); if (r !== 'ok') log.push(r + ' in: ' + code.slice(0, 60) + ' | screen: ' + await b.js(`return (q('main') || {}).className + ' ' + ['scoreboard','picks','streakbig','onward'].filter((x) => q('.' + x)).join(',') + ' acts ' + [...new Set(qa('main [data-action]').map((x) => JSON.parse(x.getAttribute('data-action')).type))].join(',');`)); return r; };
 const samples = [];
 
 await b.go(U + 1); await b.js(`localStorage.clear(); return 1;`); await b.go(U + Date.now()); await b.sleep(700);
@@ -53,16 +53,16 @@ rec.start();
 
 await run(`caption('Day 1. The Coin in the header is a golden coin now.'); await wait(2200); await tap(find('OPEN_STATION', 's1'), 900)`);
 await run(`caption('Each right answer: the Coins in the header climb.'); await play('s1')`);
-await run(`caption('The chest: the Coins count up on the chest and in the header while the sound pours.'); await wait(1200); await tap(act('CONTINUE'), 600)`);
-// sample the header number while the chest pours: it must pass through values between the start and the end
-samples.push(await b.js(`const seen = []; const n = () => q('.coins .n').textContent; seen.push(n()); find('OPEN_CHEST').click(); for (let i = 0; i < 40; i++) { await wait(80); seen.push(n()); } return [...new Set(seen)];`));
+await run(`caption('The Pick: the Coins count up on the screen and in the header while the sound pours.'); await wait(1200); await tap(act('CONTINUE'), 600)`);
+// sample the header number while the Coins pour: it must pass through values between the start and the end
+samples.push(await b.js(`const seen = []; const n = () => q('.coins .n').textContent; seen.push(n()); find('TAKE_PICK', 'coins').click(); for (let i = 0; i < 40; i++) { await wait(80); seen.push(n()); } return [...new Set(seen)];`));
 await run(`await wait(900); await tap(act('CONTINUE'), 600)`);
 await run(`caption('Day 1 of the streak: the first circle on the left is filled.'); await wait(3200); await tap(act('CONTINUE'), 600); await wait(1200); await tap(act('BACK_TO_PATH'), 900)`);
 // Day 2 and day 3: move the clock inside this profile, play one Lesson a day.
 for (const [n, id] of [[2, 's2'], [3, 's3']]) {
   await b.js(`const d = JSON.parse(localStorage.getItem('fi-roadmap-v1')); const k = d.streak; const shift = 1; k.last -= shift; k.from -= shift; const m = {}; for (const x of Object.keys(d.marks)) m[+x - shift] = d.marks[x]; d.marks = m; if (d.quests) d.quests.day -= shift; localStorage.setItem('fi-roadmap-v1', JSON.stringify(d)); return 1;`);
   await rec.go(U + Date.now()); await b.sleep(700);
-  await run(`caption('Day ${n}.'); await wait(900); await openLesson('${id}'); await play('${id}'); await tap(act('CONTINUE'), 500); await tap(act('OPEN_CHEST'), 2600); await tap(act('CONTINUE'), 600)`);
+  await run(`caption('Day ${n}.'); await wait(900); await openLesson('${id}'); await play('${id}'); await tap(act('CONTINUE'), 500); await tap(act('TAKE_PICK', 'coins'), 2600); await tap(act('CONTINUE'), 600)`);
   await run(`caption('Day ${n}: the circles fill from left to right, from the first day played.'); await wait(3000); await tap(act('CONTINUE'), 600); await wait(700); await tap(act('BACK_TO_PATH'), 900)`);
 }
 // The quest chest: finish today's quests inside this profile, then open it.

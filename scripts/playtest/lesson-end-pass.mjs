@@ -44,19 +44,19 @@ const PLAY = (id, miss) => `
 for (const [tag, w, h, mobile] of [['phone', 360, 740, true], ['desktop', 1366, 800, false]]) {
   await size(w, h, mobile);
   await b.go(U + tag + 1); await b.js(`localStorage.clear(); return 1;`); await b.go(U + tag + Date.now()); await b.sleep(900);
-  // a clean Lesson: scoreboard, gold chest, onward
+  // a clean Lesson: scoreboard, the Pick, onward
   await b.js(`find('OPEN_STATION', 's1').click(); await wait(400); return 1;`);
   report[tag + ' play clean'] = await b.js(PLAY('s1', 0));
   await shot(tag + '-1-scoreboard'); report[tag + ' scoreboard'] = await b.js(AUDIT);
   await b.js(`find('CONTINUE').click(); await wait(500); return 1;`);
-  await shot(tag + '-2-chest'); report[tag + ' chest'] = await b.js(AUDIT);
-  report[tag + ' coins before chest'] = await b.js(`return q('.coins .n').innerText;`);
-  await b.js(`find('OPEN_CHEST').click(); await wait(1300); return 1;`);
-  await shot(tag + '-3-chest-open'); report[tag + ' chest open'] = await b.js(AUDIT);
-  report[tag + ' coins after chest'] = await b.js(`return q('.coins .n').innerText;`);
+  await shot(tag + '-2-pick'); report[tag + ' pick'] = await b.js(AUDIT);
+  report[tag + ' coins before pick'] = await b.js(`return q('.coins .n').innerText;`);
+  await b.js(`find('TAKE_PICK', 'coins').click(); await wait(1300); return 1;`);
+  await shot(tag + '-3-pick-taken'); report[tag + ' pick taken'] = await b.js(AUDIT);
+  report[tag + ' coins after pick'] = await b.js(`return q('.coins .n').innerText;`);
   await b.js(`find('CONTINUE').click(); await wait(500); if (q('.streakbig')) { find('CONTINUE').click(); await wait(500); } return 1;`); // release 2: the streak screen comes first on the first Lesson of the day
   await shot(tag + '-4-onward'); report[tag + ' onward'] = await b.js(AUDIT);
-  // the next Lesson, one tap away, played with two misses: plain chest and the missed Cards named
+  // the next Lesson, one tap away, played with two misses: a smaller Pick and the missed Cards named
   await b.js(`find('OPEN_STATION', 's2').click(); await wait(500); return 1;`);
   report[tag + ' next lesson opened'] = await b.js(`return !!q('.panel') && !q('.onward');`);
   await b.js(`find('BACK_TO_PATH') ? find('BACK_TO_PATH').click() : history.back(); await wait(500); return 1;`);
@@ -66,8 +66,8 @@ for (const [tag, w, h, mobile] of [['phone', 360, 740, true], ['desktop', 1366, 
   if (s3) {
     report[tag + ' play messy'] = await b.js(PLAY('s3', 2));
     await shot(tag + '-5-scoreboard-messy'); report[tag + ' scoreboard messy'] = await b.js(AUDIT);
-    await b.js(`find('CONTINUE').click(); await wait(400); find('OPEN_CHEST').click(); await wait(1200); return 1;`);
-    await shot(tag + '-6-chest-plain'); report[tag + ' chest plain'] = await b.js(AUDIT);
+    await b.js(`find('CONTINUE').click(); await wait(400); find('TAKE_PICK', 'coins').click(); await wait(1200); return 1;`);
+    await shot(tag + '-6-pick-plain'); report[tag + ' pick plain'] = await b.js(AUDIT);
     await b.js(`find('CONTINUE').click(); await wait(500); return 1;`);
     await shot(tag + '-7-onward-missed'); report[tag + ' onward missed'] = await b.js(AUDIT);
     await b.js(`find('SET_MODE', 'FA').click(); await wait(500); return 1;`);

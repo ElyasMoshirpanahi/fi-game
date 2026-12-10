@@ -15,7 +15,7 @@ const STEP = `
   const vh = innerHeight; const disc = q('.disc').getBoundingClientRect(); const problems = [];
   const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
   const fwd = qa('.station.run .actions .btn, .station.run .feedback .btn').filter(vis);
-  const kind = q('.scoreboard') ? 'scoreboard' : q('.chest') ? 'chest' : q('.streakbig') ? 'streak' : q('.onward') ? 'onward' : q('.recapscore') ? 'recap-done' : q('.feedback .btn') ? 'feedback' : q('h2.prompt') ? 'question' : q('.ctext') ? 'card' : q('.result') ? 'result' : 'other';
+  const kind = q('.scoreboard') ? 'scoreboard' : q('.picks') ? 'pick' : q('.picktaken') ? 'pick-taken' : q('.streakbig') ? 'streak' : q('.onward') ? 'onward' : q('.recapscore') ? 'recap-done' : q('.feedback .btn') ? 'feedback' : q('h2.prompt') ? 'question' : q('.ctext') ? 'card' : q('.result') ? 'result' : 'other';
   if (!fwd.length && kind !== 'question') problems.push(kind + ': no forward button');
   scrollTo(0, 0); await wait(30);
   for (const el of fwd) {
@@ -35,7 +35,7 @@ const STEP = `
     if (top !== el && !el.contains(top)) problems.push(kind + ': option covered by ' + (top ? top.className : 'nothing'));
   }
   // the end of the text can be scrolled clear of the fixed block
-  const body = q('.station.run .ctext, .station.run .missedlist, .station.run .scoreboard');
+  const body = q('.station.run .ctext, .station.run .missedlist, .station.run .scoreboard, .station.run .picktaken');
   if (body && bar) { scrollTo(0, document.documentElement.scrollHeight); await wait(30); const r = body.getBoundingClientRect(); const b2 = fwd[0].closest('.actions, .feedback').getBoundingClientRect(); if (r.bottom > b2.top + 1) problems.push(kind + ': text ends under the button block (' + Math.round(r.bottom) + ' > ' + Math.round(b2.top) + ')'); }
   const needsScroll = document.documentElement.scrollHeight > vh + 2 && body ? (() => { scrollTo(0, 0); const r = body.getBoundingClientRect(); return bar ? r.bottom > bar.top + 1 : false; })() : false;
   scrollTo(0, 0);
@@ -44,9 +44,9 @@ const STEP = `
 const ADVANCE = (id) => `
   const st = FI.content.station('${id}'); const norm = (x) => x.replace(/\\s+/g, ' ').trim();
   const pick = (type) => qa('.station.run [data-action]').find((x) => x.getAttribute('data-action') === JSON.stringify({ type }) && !x.disabled);
-  const cont = pick('CONTINUE'); const chest = pick('OPEN_CHEST'); const prompt = q('h2.prompt');
+  const cont = pick('CONTINUE'); const card = find('TAKE_PICK', 'discount') || find('TAKE_PICK', 'coins'); const prompt = q('h2.prompt');
   if (q('.onward')) return 'end';
-  if (chest) { chest.click(); await wait(250); return 'go'; }
+  if (card) { card.click(); await wait(250); return 'go'; }
   if (cont) { cont.click(); await wait(140); return 'go'; }
   if (prompt) {
     const text = norm(prompt.innerText);

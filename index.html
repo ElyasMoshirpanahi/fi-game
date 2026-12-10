@@ -394,14 +394,16 @@ html[dir="rtl"] .notes textarea:placeholder-shown { direction: rtl; }
 .scorecell b small { font-size: 15px; color: var(--gold); }
 .result .praise { margin: 0 0 18px; font-weight: 600; color: var(--text); animation: rise .35s ease-out both; animation-delay: calc(var(--i) * .22s + .15s); }
 .result .praise.gold { color: var(--gold); }
-.chest { width: 132px; height: 132px; margin: 8px auto 14px; display: grid; place-items: center; border-radius: var(--radius); color: var(--muted); background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--line); }
-.chest svg { width: 104px; height: 104px; overflow: visible; }
-.chest.gold { color: var(--gold); background: var(--gold-soft); box-shadow: inset 0 0 0 2px var(--gold), 0 0 34px color-mix(in srgb, var(--gold) 45%, transparent); }
-.chest:not(.open) { animation: chestwait 1.6s ease-in-out infinite; }
-.chest.open { animation: chestopen .5s cubic-bezier(.2,1.6,.4,1) both; }
+/* the Pick at the end of a Lesson (issue #42): one card for each reward, then the reward taken */
+.picktaken { width: 132px; height: 132px; margin: 8px auto 14px; display: grid; place-items: center; border-radius: var(--radius); font-family: var(--hud-font); font-size: 44px; font-weight: 700; color: var(--gold); background: var(--gold-soft); box-shadow: inset 0 0 0 2px var(--gold), 0 0 34px color-mix(in srgb, var(--gold) 45%, transparent); animation: chestopen .5s cubic-bezier(.2,1.6,.4,1) both; }
+.picktaken svg { width: 84px; height: 84px; } .picktaken.shard { color: var(--accent-strong); font-size: 72px; } .picktaken.heart { color: var(--heart); }
+.pickcard { display: flex; align-items: center; gap: 12px; text-align: start; } .pickcard[disabled] { opacity: .55; }
+.pickico { flex: 0 0 48px; display: grid; place-items: center; font-family: var(--hud-font); font-size: 18px; font-weight: 700; color: var(--gold); } .pickico svg { width: 30px; height: 30px; }
+.pickico.shard { color: var(--accent-strong); font-size: 28px; } .pickico.heart { color: var(--heart); }
+.picktext { flex: 1; min-width: 0; display: grid; gap: 2px; } .picktext small { color: var(--muted); font-size: 13px; font-weight: 400; }
 .result .chestwon { margin: 0 0 8px; font-family: var(--hud-font); font-size: 34px; font-weight: 700; color: var(--gold); animation: chestopen .5s cubic-bezier(.2,1.6,.4,1) .1s both; }
 .result .chestwon.counted { animation: bump .5s cubic-bezier(.2,1.6,.4,1); }
-.result .shardwon { margin: 0 0 18px; color: var(--accent-strong); font-weight: 600; animation: rise .35s ease-out .35s both; }
+.result .chestwon.words { margin-bottom: 18px; font-size: 20px; }
 @keyframes chestwait { 0%, 100% { transform: none; } 50% { transform: translateY(-4px) rotate(-1.5deg); } }
 @keyframes chestopen { from { transform: scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
 .onward .litword { color: var(--gold); font-size: 32px; }
@@ -548,7 +550,7 @@ main.path[data-colour="lime"], main.path[data-colour="lime"] [data-theme="book"]
 .gauge .help { margin: 8px 0 0; font-size: 13px; color: var(--muted); } .gauge.free .gaugeline, .gauge.free .help { color: var(--gold); }
 .parts { display: grid; gap: 8px; margin: 10px 0; }
 .part { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
-.parttext { flex: 1; min-width: 150px; display: grid; gap: 2px; } .parttext small { color: var(--muted); font-size: 13px; } .part .btn[disabled] { opacity: .5; }
+.parttext { flex: 1; min-width: 150px; display: grid; gap: 2px; } .parttext small { color: var(--muted); font-size: 13px; } .part .btn[disabled] { opacity: .5; } .part .btn s { opacity: .7; font-weight: 400; } .discountline { margin: 8px 0 0; color: var(--gold); font-weight: 600; }
 .machinereturn .big svg { width: 72px; height: 72px; color: var(--gold); } .machinewon .cn { font-family: var(--hud-font); color: var(--gold); }
 @media (max-width: 699px) { .top .xpnum { display: none; } .top .streakchip { margin-inline-start: auto; } }
 /* A small phone: the header holds the language switch, hearts, streak, Coins and sound in one row. */
@@ -719,7 +721,8 @@ FI.content = (() => {
       go: 'Start', combo: 'Combo',
       accuracy: 'Accuracy', timeTaken: 'Time', bestCombo: 'Best Combo', earnedLabel: 'Earned',
       praiseClean: 'No misses. That is a clean Lesson.', praiseCombo: 'Your best run was {n} right in a row.', praiseReview: 'The Cards you missed come back in Review.',
-      chestGold: 'No misses: a gold chest', chestPlain: 'A chest for finishing the Lesson', chestRange: 'It holds {lo} to {hi} Coins', chestShard: 'and one shard', openChest: 'Open the chest',
+      openChest: 'Open the chest', pickTitle: 'Pick one', pickClean: 'No misses, so the rewards are bigger.', pickPlain: 'For finishing the Lesson.', pickTaken: 'You picked',
+      pickCoins: '{n} Coins', pickCoinsSub: 'Spend them on anything', pickDiscount: '{n}% off your next Part', pickDiscountSub: 'Works once, in the Money Machine', pickDiscountHeld: 'You already hold {n}% off', pickShard: 'One shard', pickShardSub: 'Five make a Path colour', pickHeart: 'One heart', partDiscount: 'Your next Part is {n}% off.',
       shardWon: 'One shard. Five make a Path colour.', shards: 'shards', shardOne: 'shard', placeCircle: '{n} of {m} Lessons in this Circle', placeSection: '{n} of {m} Stations in this Section',
       missedTitle: 'Cards that did not stick', backTomorrow: 'They come back tomorrow, then after 3, 7, 16 and 35 days.', backToday: 'They are in Review today, then come back on the 1, 3, 7, 16 and 35 day ladder.',
       nextLesson: 'Next Lesson', replayDone: 'Played again. Nothing new to earn here.',
@@ -778,7 +781,8 @@ FI.content = (() => {
       go: 'شروع', combo: 'پیاپی',
       accuracy: 'دقت', timeTaken: 'زمان', bestCombo: 'بهترین پیاپی', earnedLabel: 'به‌دست‌آمده',
       praiseClean: 'بدون خطا. یک درس پاکیزه.', praiseCombo: 'بهترین رشته‌ات {n} پاسخ درست پشت سر هم بود.', praiseReview: 'کارت‌های ازدست‌رفته در مرور برمی‌گردند.',
-      chestGold: 'بدون خطا: صندوق طلایی', chestPlain: 'صندوقی برای تمام‌کردن درس', chestRange: '{lo} تا {hi} سکه در آن است', chestShard: 'و یک تکه', openChest: 'صندوق را باز کن',
+      openChest: 'صندوق را باز کن', pickTitle: 'یکی را انتخاب کن', pickClean: 'بدون خطا بود، پس جایزه‌ها بزرگ‌ترند.', pickPlain: 'برای تمام‌کردن درس.', pickTaken: 'انتخاب تو',
+      pickCoins: '{n} سکه', pickCoinsSub: 'هر جا خواستی خرجشان کن', pickDiscount: '{n}٪ تخفیف برای قطعه بعدی', pickDiscountSub: 'یک بار، در ماشین پول', pickDiscountHeld: 'همین حالا {n}٪ تخفیف داری', pickShard: 'یک تکه', pickShardSub: 'پنج تکه یک رنگ مسیر می‌شود', pickHeart: 'یک قلب', partDiscount: 'قطعه بعدی {n}٪ تخفیف دارد.',
       shardWon: 'یک تکه. پنج تکه یک رنگ مسیر می‌شود.', shards: 'تکه', shardOne: 'تکه', placeCircle: '{n} از {m} درس این حلقه', placeSection: '{n} از {m} ایستگاه این بخش',
       missedTitle: 'کارت‌هایی که جا نیفتاد', backTomorrow: 'فردا برمی‌گردند، سپس پس از ۳، ۷، ۱۶ و ۳۵ روز.', backToday: 'امروز در مرور هستند، بعد با فاصله ۱، ۳، ۷، ۱۶ و ۳۵ روز برمی‌گردند.',
       nextLesson: 'درس بعدی', replayDone: 'دوباره بازی شد. اینجا چیز تازه‌ای برای به‌دست‌آوردن نیست.',
@@ -1185,7 +1189,7 @@ FI.engine = (() => {
   const SHELF_STATES = ['toread', 'reading', 'read'];
   const LEGACY_BOOK = /^b\d\d(u\d)?$/; // v1 named whole books, v2 named Units; v3 names Lessons (b01c1l1) (ADR-0010)
   // The one list of what survives a reload. store reads it; HYDRATE iterates it (ADR-0003).
-  const DURABLE = ['mode', 'muted', 'coins', 'awarded', 'rings', 'lit', 'farePassed', 'xp', 'run', 'checklists', 'journal', 'habits', 'habitsWeek', 'shelf', 'sliders', 'milestone', 'bookmarks', 'deck', 'reviewed', 'lastBackup', 'notes', 'lastSection', 'earned', 'shards', 'owed', 'streak', 'freezes', 'marks', 'quests', 'nudge7', 'recaps', 'hearts', 'paused', 'days', 'records', 'pathChests', 'colours', 'machine', 'mine', 'onboard'];
+  const DURABLE = ['mode', 'muted', 'coins', 'awarded', 'rings', 'lit', 'farePassed', 'xp', 'run', 'checklists', 'journal', 'habits', 'habitsWeek', 'shelf', 'sliders', 'milestone', 'bookmarks', 'deck', 'reviewed', 'lastBackup', 'notes', 'lastSection', 'earned', 'shards', 'owed', 'streak', 'freezes', 'marks', 'quests', 'nudge7', 'recaps', 'hearts', 'paused', 'days', 'records', 'pathChests', 'colours', 'machine', 'mine', 'onboard', 'discount'];
 
   const initial = () => ({
     mode: 'EN', muted: false,
@@ -1202,7 +1206,8 @@ FI.engine = (() => {
     shelf: {}, milestone: false, bookmarks: [], deck: {}, reviewed: null, lastBackup: null, notes: {}, lastSection: null,
     notesFor: null, // the book whose Notes page is open
     combo: 0, // right answers in a row; never saved. It sets what a first right answer pays (ADR-0012)
-    earned: 0, shards: 0, owed: null, // Coins earned in total (`coins` is what is held); shards from gold chests; a chest won and not yet opened
+    earned: 0, shards: 0, owed: null, // Coins earned in total (`coins` is what is held); shards from clean Lessons; a Pick won and not yet taken ({ gold }: after a clean Lesson)
+    discount: 0, // percent off the next Part bought (issue #42); one is held at a time, 0 is none
     paid: 0, tally: null, end: null, // Coins paid by this reduce; the running count of the Lesson being played; the screens that end it
     // Spec 14, release 2. streak: days in a row with a passed Lesson or a finished Review; `last` is the day last counted.
     // marks: the days of the last two weeks, 'on' or 'frz' (saved by a freeze). quests: the three dealt for one day.
@@ -1252,13 +1257,14 @@ FI.engine = (() => {
   // Combo: right answers in a row, in Lessons and in Review.
   const comboUp = (s) => { s.combo += 1; if (s.combo >= 2) s.events.push('combo'); if (s.tally) { s.tally.run += 1; s.tally.best = Math.max(s.tally.best, s.tally.run); } quest(s, 'right'); quest(s, 'combo'); };
   const comboDown = (s) => { s.combo = 0; if (s.tally) s.tally.run = 0; };
-  // ---- Spec 14, release 1: the Combo pays, and a passed Lesson ends on a scoreboard, a chest and an onward screen.
+  // ---- Spec 14, release 1: the Combo pays, and a passed Lesson ends on a scoreboard, a Pick and an onward screen.
   // The nth right answer in a row pays 1, 1, 2, 2, 3 and so on. A Check still pays once, so a replay pays nothing.
   // The Combo runs on across Lessons and Review, so the pay stops at COMBO_PAY_MAX.
   const COMBO_PAY_MAX = 5;
   const comboPay = (n) => Math.min(COMBO_PAY_MAX, 1 + Math.floor((Math.max(1, n) - 1) / 2));
   const CLEAN_BONUS = 10;
-  const CHEST = { gold: [15, 40], plain: [5, 18] }; // the range is shown before the chest is opened
+  // Issue #42: the Pick. A finished Lesson offers Coins, a Part discount (percent), and a Shard (clean) or a Heart (not clean).
+  const PICK = { clean: { coins: 25, discount: 35 }, plain: { coins: 15, discount: 20 } };
   const pay = (s, n) => { s.coins += n; s.earned += n; s.paid += n; s.events.push('coin'); if (s.tally) s.tally.coins += n; };
   // ---- Spec 14, release 2: the day streak, the freeze and the quests of the day.
   const FREEZE_PRICE = 250; // about a week of normal play
@@ -1273,7 +1279,7 @@ FI.engine = (() => {
   // The level is derived from XP and never stored: a returning player is placed at once.
   const LEVELS = [0, 100, 300, 700, 1400, 2500, 4000];
   const levelOf = (xp) => { let i = 0; while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1]) i += 1; return i; };
-  const PATH_CHEST = [20, 45]; // a medium chest for a finished Circle
+  const PATH_CHEST = 30; // what the Chest of a finished Circle pays (issue #42: a fixed amount)
   const COLOURS = ['gold', 'rose', 'violet', 'lime'];
   const COLOUR_PRICE = 5; // shards
   const weekOf = (day) => Math.floor((day + 3) / 7); // weeks start on Monday (day 0 was a Thursday)
@@ -1301,6 +1307,8 @@ FI.engine = (() => {
   const DAILY_COST = 40; // the Coins a day the Gauge measures income against
   const MACHINE_AWAY_MAX = 3; // days away that pay; day 4 and later pay nothing
   const partPrice = (kind, owned) => { let p = PARTS[kind].price; for (let i = 0; i < owned; i++) p = Math.ceil((p * (100 + PART_RISE)) / 100); return p; };
+  // What the next Part of a kind costs now: the price less the Part discount held, rounded up.
+  const partCost = (s, kind) => Math.ceil((partPrice(kind, s.machine.parts[kind]) * (100 - s.discount)) / 100);
   const machineIncome = (s) => PART_KINDS.reduce((a, k) => a + s.machine.parts[k] * PARTS[k].pay, 0);
   // Pay the whole days since the machine last paid, at most MACHINE_AWAY_MAX. Coins held and earned go up; no Quest, Record or XP does.
   function payMachine(s) {
@@ -1410,16 +1418,25 @@ FI.engine = (() => {
   // partial: the Lesson was entered part-way (a reload, a bookmark). Its earlier answers are not known, so it is never judged clean.
   const begin = (s, id, at, partial) => { s.tally = { seen: {}, run: 0, best: 0, coins: 0, xp0: s.xp, at: Number.isFinite(at) && !partial ? at : null, replay: !!(s.lit[id] || s.farePassed[id]), missed: [], partial: !!partial }; };
   const mark = (s, checkId, ok) => { if (s.tally && (!ok || s.tally.seen[checkId] === undefined)) s.tally.seen[checkId] = ok; };
-  // Pay the chest that is owed. `roll` is a number from 0 up to 1 drawn by the app; without one the chest pays its low end.
-  function openChest(s, roll) {
-    const o = s.owed;
-    if (!o) return 0;
-    const r = Number.isFinite(roll) ? Math.min(0.999999, Math.max(0, roll)) : 0;
-    const won = o.lo + Math.floor(r * (o.hi - o.lo + 1));
+  // The rewards of the Pick that is owed, in the order of the cards. A Part discount no better than the one held is shown but cannot be taken (ok: false).
+  function pickOffers(s) {
+    if (!s.owed) return [];
+    const p = s.owed.gold ? PICK.clean : PICK.plain;
+    const out = [{ kind: 'coins', n: p.coins }, { kind: 'discount', n: p.discount, ok: s.discount < p.discount }];
+    if (s.owed.gold) out.push({ kind: 'shard', n: 1 });
+    else if (heartsOn(s) && s.hearts.n < HEART_MAX) out.push({ kind: 'heart', n: 1 });
+    return out;
+  }
+  // Take one reward of the Pick that is owed. The player chooses, so there is no draw. Returns what was taken, or null.
+  function takePick(s, kind) {
+    const o = pickOffers(s).find((x) => x.kind === kind && x.ok !== false);
+    if (!o) return null;
     s.owed = null;
-    pay(s, won);
-    if (o.gold) { s.shards += 1; s.events.push('shard'); }
-    return won;
+    if (kind === 'coins') pay(s, o.n);
+    else if (kind === 'discount') s.discount = o.n;
+    else if (kind === 'shard') { s.shards += 1; s.events.push('shard'); }
+    else gainHeart(s);
+    return { kind, n: o.n };
   }
   // Called once the Fare is passed and the Station is lit, so the XP of this Lesson is already counted.
   function finish(s, at) {
@@ -1435,17 +1452,16 @@ FI.engine = (() => {
     if (clean) quest(s, 'clean');
     if (!t || t.replay) { s.end = { step: streak ? 'streak' : 'onward', replay: true, streak }; return; }
     if (clean && !s.awarded[`clean:${id}`]) { s.awarded[`clean:${id}`] = true; pay(s, CLEAN_BONUS); }
-    let chest = null;
-    if (!s.awarded[`chest:${id}`]) {
-      const [lo, hi] = clean ? CHEST.gold : CHEST.plain;
-      s.awarded[`chest:${id}`] = true; s.owed = { lo, hi, gold: clean };
-      chest = { lo, hi, gold: clean, open: false, won: 0 };
+    let pick = null;
+    if (!s.awarded[`chest:${id}`]) { // the key is from when the Lesson paid a Chest; old saves hold it
+      s.awarded[`chest:${id}`] = true; s.owed = { gold: clean };
+      pick = { clean, taken: null };
     }
     const level = levelOf(s.xp) > levelOf(t.xp0) ? levelOf(s.xp) : null;
     if (level !== null) s.events.push('level-up');
     s.end = { step: 'score', replay: false, level, hearts: heartsOn(s) ? s.hearts.n : null, right: firsts.filter(Boolean).length, total: firsts.length, best: t.best, clean,
       secs: t.at !== null && Number.isFinite(at) ? Math.max(0, Math.round((at - t.at) / 1000)) : null,
-      xp: s.xp - t.xp0, coins: t.coins, missed: t.missed.slice(), chest, streak };
+      xp: s.xp - t.xp0, coins: t.coins, missed: t.missed.slice(), pick, streak };
   }
 
   // ---- Shape of saved progress. A saved document or a backup is foreign text: every durable key is
@@ -1476,7 +1492,9 @@ FI.engine = (() => {
     machine: (v) => isMap(v) && Object.keys(v).length === 2 && (v.day === null || Number.isInteger(v.day)) && isMap(v.parts) && Object.keys(v.parts).length === 3
       && PART_KINDS.every((k) => Number.isInteger(v.parts[k]) && v.parts[k] >= 0 && v.parts[k] <= 999),
     paused: (v) => v === null || (isMap(v) && isText(v.stationId) && isCount(v.pos) && Object.keys(v).length === 2),
-    owed: (v) => v === null || (isMap(v) && Number.isInteger(v.lo) && Number.isInteger(v.hi) && v.lo >= 0 && v.hi >= v.lo && v.hi <= 500 && isFlag(v.gold)),
+    // A save from before the Pick holds a Chest: `gold` with the range `lo` to `hi`. The range is not used any more.
+    owed: (v) => v === null || (isMap(v) && isFlag(v.gold) && ((v.lo === undefined && v.hi === undefined) || (Number.isInteger(v.lo) && Number.isInteger(v.hi) && v.lo >= 0 && v.hi >= v.lo && v.hi <= 500))),
+    discount: (v) => v === 0 || v === PICK.clean.discount || v === PICK.plain.discount,
     awarded: mapOf(isFlag), lit: mapOf(isFlag), farePassed: mapOf(isFlag), rings: mapOf(isCount),
     run: (v) => v === null || (isMap(v) && isText(v.stationId) && isCount(v.pos)),
     checklists: mapOf(listOf(isFlag)), journal: mapOf(isText), habits: mapOf(listOf(isFlag)), habitsWeek: isText,
@@ -1625,7 +1643,7 @@ FI.engine = (() => {
   }
 
   function leave(s) {
-    openChest(s); // a chest won and not opened is never lost
+    takePick(s, 'coins'); // a Pick left open is never lost: it pays its Coins
     s.tally = null; s.end = null;
     s.screen = 'path'; s.stationId = null; s.phase = null; s.current = null;
     s.queue = []; s.returns = []; s.fare = null; s.fareAttempt = 0; s.hint = false; s.misses = 0; s.run = null; s.review = null; s.notesFor = null; s.heartWall = false;
@@ -1672,10 +1690,19 @@ FI.engine = (() => {
         migrateLegacy(s, content);
         // A save from before Coins could be spent holds one number: it is both what is held and what was earned (ADR-0012).
         if (d.earned === undefined || bad.includes('earned') || s.earned < s.coins) s.earned = s.coins;
-        openChest(s); s.events = []; s.paid = 0; // a chest won before a reload is paid, quietly
         if (s.milestone && s.xp === xpOf(s, content) + 100) s.xp -= 100; // the Milestone is a badge only now
         // Resume at the saved position (owner decision after the Prompt 0 play-test). Returns and Fare are not resumed.
-        if (d.run && !bad.includes('run') && !LEGACY_BOOK.test(d.run.stationId) && content.station(d.run.stationId) && content.station(d.run.stationId).items) {
+        const resumes = !!d.run && !bad.includes('run') && !LEGACY_BOOK.test(d.run.stationId) && !!content.station(d.run.stationId) && !!content.station(d.run.stationId).items;
+        // Issue #42: a Pick left open (or, in an older save, a Chest) is offered again on the Lesson it belongs to.
+        if (resumes && s.owed && s.farePassed[d.run.stationId]) {
+          const id = d.run.stationId;
+          s.lastSection = sectionIdOf(content, id);
+          s.screen = 'station'; s.stationId = id; s.phase = 'fare-passed'; s.run = { stationId: id, pos: d.run.pos, returning: false };
+          s.end = { step: 'pick', replay: false, level: null, streak: null, missed: [], pick: { clean: s.owed.gold, taken: null } };
+          return s;
+        }
+        takePick(s, 'coins'); s.events = []; s.paid = 0; // the Lesson cannot be shown: the Pick pays its Coins, quietly
+        if (resumes) {
           const st = content.station(d.run.stationId);
           const pos = Math.max(0, Math.min(st.items.length, d.run.pos | 0));
           leave(s);
@@ -1890,11 +1917,11 @@ FI.engine = (() => {
           return advance(s, content);
         }
         if (s.phase === 'fare-passed') {
-          // The end of a Lesson: scoreboard, then the chest, then the onward screen, one tap each.
+          // The end of a Lesson: scoreboard, then the Pick, then the onward screen, one tap each.
           const e = s.end;
           if (!e || e.step === 'onward') return leave(s);
-          // The order: scoreboard, chest, a level-up when one happened, the streak when it grew, then onward.
-          const order = ['score', e.chest ? 'chest' : null, e.level !== null && e.level !== undefined ? 'level' : null, e.streak ? 'streak' : null, 'onward'].filter(Boolean);
+          // The order: scoreboard, Pick, a level-up when one happened, the streak when it grew, then onward.
+          const order = ['score', e.pick ? 'pick' : null, e.level !== null && e.level !== undefined ? 'level' : null, e.streak ? 'streak' : null, 'onward'].filter(Boolean);
           e.step = order[Math.min(order.length - 1, order.indexOf(e.step) + 1)];
         }
         return s;
@@ -1906,9 +1933,9 @@ FI.engine = (() => {
         // Coins held go down and one Part is added; a Part is never sold or lost.
         if (!PART_KINDS.includes(action.value)) return s;
         payMachine(s); // a day not yet paid is paid first, so the new Part earns nothing for it
-        const price = partPrice(action.value, s.machine.parts[action.value]);
+        const price = partCost(s, action.value);
         if (s.coins < price) return s;
-        s.coins -= price; s.machine.parts[action.value] += 1; s.events.push('bought');
+        s.coins -= price; s.discount = 0; s.machine.parts[action.value] += 1; s.events.push('bought');
         return s;
       }
       case 'DISMISS_MACHINE_NOTE':
@@ -1928,14 +1955,12 @@ FI.engine = (() => {
         return s;
       }
       case 'OPEN_PATH_CHEST': {
-        // The chest of a finished Circle, opened once. `value` is the draw the app made.
+        // The Chest of a finished Circle, opened once.
         const id = action.circle;
         const isCircle = content.sections.some((sec) => sec.circles && sec.circles.some((c) => c.id === id));
         if (!isCircle || !s.lit[id] || s.pathChests[id]) return s;
-        const r = Number.isFinite(action.value) ? Math.min(0.999999, Math.max(0, action.value)) : 0;
-        const won = PATH_CHEST[0] + Math.floor(r * (PATH_CHEST[1] - PATH_CHEST[0] + 1));
-        s.pathChests[id] = true; s.pathWon = { id, won };
-        pay(s, won); s.events.push('chest');
+        s.pathChests[id] = true; s.pathWon = { id, won: PATH_CHEST };
+        pay(s, PATH_CHEST); s.events.push('chest');
         return s;
       }
       case 'BUY_COLOUR':
@@ -1963,11 +1988,12 @@ FI.engine = (() => {
         return s;
       case 'DISMISS_STREAK_NOTE':
         s.streakNote = null; return s;
-      case 'OPEN_CHEST': {
+      case 'TAKE_PICK': {
+        // `value` is the kind of reward the player chose. A kind that is not offered changes nothing.
         const e = s.end;
-        if (s.phase !== 'fare-passed' || !e || e.step !== 'chest' || !e.chest || e.chest.open) return s;
-        e.chest.won = openChest(s, action.value); e.chest.open = true;
-        s.events.push('chest');
+        if (s.phase !== 'fare-passed' || !e || e.step !== 'pick' || !e.pick || e.pick.taken) return s;
+        e.pick.taken = takePick(s, action.value);
+        if (e.pick.taken) s.events.push('chest');
         return s;
       }
       case 'ONBOARD_LEVEL':
@@ -2047,7 +2073,7 @@ FI.engine = (() => {
     const st = reduce(initial(), { type: 'HYDRATE', value: { ...data, run: null } }, content);
     return { xp: st.xp, coins: st.coins, lit: Object.keys(st.lit).filter((k) => st.lit[k]).length, deck: Object.keys(st.deck).length, notes: Object.keys(st.notes).length };
   };
-  return { initial, reduce, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, CHEST, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, MINE, ownFacts, TOPICS, KNOWN, orderedSections, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, machineIncome };
+  return { initial, reduce, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, PICK, pickOffers, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, MINE, ownFacts, TOPICS, KNOWN, orderedSections, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, partCost, machineIncome };
 })();
 </script>
 
@@ -2290,8 +2316,8 @@ FI.render = (() => {
   function chestStop(s, c, n, last) {
     const E = FI.engine; const opened = s.pathChests[c.id]; const ready = s.lit[c.id] && !opened;
     const won = s.pathWon && s.pathWon.id === c.id ? `<p class="chestwon" aria-live="polite">+<span class="cn">${num(s.pathWon.won, s.mode)}</span> ${ICONS.coin}</p>` : '';
-    const range = `${num(E.PATH_CHEST[0], s.mode)}\u2013${num(E.PATH_CHEST[1], s.mode)}`;
-    const body = ready ? `<button class="cbtn ready" ${A({ type: 'OPEN_PATH_CHEST', circle: c.id })} aria-label="${t('openChest', s.mode)} · ${range}">${ICONS.chest}</button><span class="planned">${t('openChest', s.mode)} · ${range} ${ICONS.coin}</span>`
+    const pays = num(E.PATH_CHEST, s.mode);
+    const body = ready ? `<button class="cbtn ready" ${A({ type: 'OPEN_PATH_CHEST', circle: c.id })} aria-label="${t('openChest', s.mode)} · ${pays} ${t('coins', s.mode)}">${ICONS.chest}</button><span class="planned">${t('openChest', s.mode)} · ${pays} ${ICONS.coin}</span>`
       : opened ? `<span class="cbtn open" role="img" aria-label="${t('pathChest', s.mode)}: ${t('pathChestDone', s.mode)}">${ICONS.chestOpen}</span>${won || `<span class="planned">${t('pathChestDone', s.mode)}</span>`}`
         : `<span class="cbtn shut" role="img" aria-label="${t('pathChestLocked', s.mode)}" title="${t('pathChestLocked', s.mode)}">${ICONS.chest}</span>`;
     return `<li class="node cheststop ${ready ? 'ready' : opened ? 'opened' : 'shut'}" data-chest="${esc(c.id)}" style="--x:${Math.round((wave(n - 1, s.mode === 'FA') + (last ? wave(n - 1, s.mode === 'FA') : wave(n, s.mode === 'FA'))) / 2)}px">${body}</li>`;
@@ -2350,13 +2376,14 @@ FI.render = (() => {
   function machineScreen(s) {
     const E = FI.engine;
     const rows = E.PART_KINDS.map((k) => {
-      const owned = s.machine.parts[k]; const price = E.partPrice(k, owned); const can = s.coins >= price;
-      return `<div class="part" data-part="${k}"><div class="parttext"><b>${t(`part_${k}`, s.mode)}</b><small>${tf(s, 'partPays', { n: E.PARTS[k].pay })} · ${tf(s, 'partOwned', { n: owned })}</small></div><button class="btn small${can ? ' primary' : ''}" ${A({ type: 'BUY_PART', value: k })}${can ? '' : ' disabled'}>${tf(s, 'partBuy', { n: price })}</button></div>`;
+      const owned = s.machine.parts[k]; const price = E.partCost(s, k); const can = s.coins >= price;
+      const was = s.discount ? `<s>${num(E.partPrice(k, owned), s.mode)}</s> ` : '';
+      return `<div class="part" data-part="${k}"><div class="parttext"><b>${t(`part_${k}`, s.mode)}</b><small>${tf(s, 'partPays', { n: E.PARTS[k].pay })} · ${tf(s, 'partOwned', { n: owned })}</small></div><button class="btn small${can ? ' primary' : ''}" ${A({ type: 'BUY_PART', value: k })}${can ? '' : ' disabled'}>${was}${tf(s, 'partBuy', { n: price })}</button></div>`;
     }).join('');
     return `<main class="station tools machine" data-theme="teal">
       <div class="shead"><button class="icon" ${A({ type: 'BACK_TO_PATH' })} aria-label="${t('back', s.mode)}">${ICONS.close}</button><h2 class="ttitle">${t('machine', s.mode)}</h2></div>
       <section class="panel"><p class="kicker">${t('gauge', s.mode)}</p>${gauge(s)}</section>
-      <section class="panel"><p class="kicker">${t('parts', s.mode)}</p><p class="help">${t('machineSub', s.mode)}</p><div class="parts">${rows}</div><p class="help">${tf(s, 'machineRule', { n: E.MACHINE_AWAY_MAX })}</p></section>
+      <section class="panel"><p class="kicker">${t('parts', s.mode)}</p><p class="help">${t('machineSub', s.mode)}</p>${s.discount ? `<p class="discountline">${tf(s, 'partDiscount', { n: s.discount })}</p>` : ''}<div class="parts">${rows}</div><p class="help">${tf(s, 'machineRule', { n: E.MACHINE_AWAY_MAX })}</p></section>
     </main>`;
   }
   // What the machine earned while the player was away: shown once, on the first move of a new day.
@@ -2943,7 +2970,7 @@ FI.render = (() => {
       const burst = s.events.includes('section') || s.events.includes('circle') || (s.events.includes('lit') && !st.book) ? confetti() : '';
       const back = (cls) => `<button class="btn primary${cls}" ${A({ type: 'CONTINUE' })} data-focus>${t('back', s.mode)}</button>`;
       const notesBtn = sec && s.lit[sec.id] ? `<button class="btn soft wide" ${A({ type: 'OPEN_NOTES', value: sec.bookId })}>${ICONS.note}${t('notesInvite', s.mode)}</button>` : '';
-      // Spec 14: scoreboard, then the chest, then the onward screen. One tap passes each.
+      // Spec 14: scoreboard, then the Pick, then the onward screen. One tap passes each.
       const e = s.end || { step: 'onward', replay: true };
       const fill = (key, vals) => Object.keys(vals).reduce((txt, k) => txt.replace(`{${k}}`, num(vals[k], s.mode)), t(key, s.mode));
       const go = `<button class="btn primary wide" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button>`;
@@ -2960,13 +2987,25 @@ FI.render = (() => {
         const board = `<div class="scoreboard">${cells.map(([label, v], i) => `<div class="scorecell" style="--i:${i}"><span>${label}</span><b>${v}</b></div>`).join('')}</div>`;
         return `<section class="panel result">${burst}<div class="big">${ICONS.badge}</div><h2>${t('farePassed', s.mode)}</h2>${note}${board}<p class="praise ${e.clean ? 'gold' : ''}" style="--i:${cells.length}">${praise}</p><div class="actions col">${go}</div></section>`;
       }
-      if (e.step === 'chest' && e.chest) {
-        const c = e.chest;
-        const range = `${fill('chestRange', { lo: c.lo, hi: c.hi })}${c.gold ? ` ${t('chestShard', s.mode)}` : ''}`;
-        const body = c.open
-          ? `<div class="chest ${c.gold ? 'gold' : 'plain'} open" aria-hidden="true">${ICONS.chestOpen}</div><p class="chestwon" aria-live="polite">+<span class="cn">${num(c.won, s.mode)}</span> ${ICONS.coin}</p>${c.gold ? `<p class="shardwon">◆ ${t('shardWon', s.mode)}</p>` : ''}<div class="actions col">${go}</div>`
-          : `<div class="chest ${c.gold ? 'gold' : 'plain'}" aria-hidden="true">${ICONS.chest}</div><p>${range}</p><div class="actions col"><button class="btn primary wide" ${A({ type: 'OPEN_CHEST' })} data-focus>${t('openChest', s.mode)}</button></div>`;
-        return `<section class="panel result"><h2>${t(c.gold ? 'chestGold' : 'chestPlain', s.mode)}</h2>${body}</section>`;
+      if (e.step === 'pick' && e.pick) {
+        const icon = (o) => (o.kind === 'coins' ? ICONS.coin : o.kind === 'discount' ? `${num(o.n, s.mode)}${s.mode === 'FA' ? '٪' : '%'}` : o.kind === 'shard' ? '\u25c6' : ICONS.heart);
+        const got = e.pick.taken;
+        if (got) {
+          const won = got.kind === 'coins' ? `<p class="chestwon" aria-live="polite">+<span class="cn">${num(got.n, s.mode)}</span> ${ICONS.coin}</p>`
+            : `<p class="chestwon words" aria-live="polite">${got.kind === 'discount' ? fill('pickDiscount', { n: got.n }) : got.kind === 'shard' ? t('shardWon', s.mode) : fill('heartsInfo', { n: s.hearts.n })}</p>`;
+          return `<section class="panel result"><h2>${t('pickTaken', s.mode)}</h2><div class="picktaken ${got.kind}" aria-hidden="true">${icon(got)}</div>${won}<div class="actions col">${go}</div></section>`;
+        }
+        const words = {
+          coins: (o) => [fill('pickCoins', { n: o.n }), t('pickCoinsSub', s.mode)],
+          discount: (o) => [fill('pickDiscount', { n: o.n }), o.ok ? t('pickDiscountSub', s.mode) : fill('pickDiscountHeld', { n: s.discount })],
+          shard: () => [t('pickShard', s.mode), t('pickShardSub', s.mode)],
+          heart: () => [t('pickHeart', s.mode), fill('heartsInfo', { n: s.hearts.n })],
+        };
+        const cards = FI.engine.pickOffers(s).map((o, i) => {
+          const [title, sub] = words[o.kind](o);
+          return `<button class="btn wide pickcard" ${o.ok === false ? 'disabled' : A({ type: 'TAKE_PICK', value: o.kind })}${i === 0 ? ' data-focus' : ''}><span class="pickico ${o.kind}" aria-hidden="true">${icon(o)}</span><span class="picktext"><b>${title}</b><small>${sub}</small></span></button>`;
+        }).join('');
+        return `<section class="panel result"><h2>${t('pickTitle', s.mode)}</h2><p>${t(e.pick.clean ? 'pickClean' : 'pickPlain', s.mode)}</p><div class="actions col picks">${cards}</div></section>`;
       }
       if (e.step === 'level' && e.level !== null && e.level !== undefined) {
         return `<section class="panel result levelup">${burst}<p class="kicker">${t('levelUp', s.mode)}</p><div class="levelbig"><b>${num(e.level + 1, s.mode)}</b></div><h2>${t(`lv${e.level}`, s.mode)}</h2>${levelPanel(s)}<div class="actions col">${go}</div></section>`;
@@ -2998,7 +3037,7 @@ FI.render = (() => {
   function stationScreen(s, content) {
     const st = content.station(s.stationId);
     const total = st.items.length;
-    const pos = s.fare ? total : Math.max(0, st.items.findIndex((i) => i.id === s.current));
+    const pos = s.fare || s.phase === 'fare-passed' ? total : Math.max(0, st.items.findIndex((i) => i.id === s.current));
     const pct = Math.round((pos / total) * 100);
     const item = content.item(s.stationId, s.current);
     let inner = '';
@@ -3450,7 +3489,8 @@ FI.fx = (() => {
     if (has('collected')) sound('coin');
     if (has('chest')) {
       // The Coins are counted up on screen while the sound pours: more Coins, a longer pour.
-      const won = coinGain > 0 ? coinGain : state.end && state.end.chest ? state.end.chest.won : state.paid;
+      // A Pick that is not Coins has nothing to count: the short sound, the flash and the sparks.
+      const won = coinGain > 0 ? coinGain : state.paid;
       const dur = Math.min(2.8, Math.max(1.1, 0.5 + won * 0.06));
       sound('chest', { shard: has('shard'), dur, clinks: Math.min(48, Math.max(6, won)) });
       buzz([15, 30, 15, 30, 60], state); flashScreen('gold', 0.22);
@@ -3625,7 +3665,7 @@ FI.fx = (() => {
     if (uiResult === 'path') { state = engine.reduce(state, { type: 'BACK_TO_PATH' }, content); render.setSaveFailed(!store.save(storage, state)); paint(); return; }
     const before = { xp: state.xp, coins: state.coins };
     if (action.at === undefined) action = { ...action, at: Date.now() }; // hearts return by the hour: every move carries the time (ADR-0012)
-    if (action.type === 'OPEN_CHEST' || action.type === 'OPEN_QUEST_CHEST' || action.type === 'OPEN_PATH_CHEST') action = { ...action, value: Math.random() };
+    if (action.type === 'OPEN_QUEST_CHEST') action = { ...action, value: Math.random() };
     else if (action.type === 'RESET' || action.type === 'RESTORE') action = { ...action, roll: Math.random() }; // the Quests are dealt again
     state = engine.reduce(state, action, content);
     if (action.type === 'RESET') { store.clear(storage); render.setSaveFailed(false); } else render.setSaveFailed(!store.save(storage, state));

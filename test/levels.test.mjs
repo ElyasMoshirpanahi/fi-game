@@ -41,13 +41,13 @@ describe('Levels', () => {
     expect(E.DURABLE).not.toContain('level');
   });
 
-  it('a Lesson that crosses a threshold adds a level-up screen after the chest', () => {
+  it('a Lesson that crosses a threshold adds a level-up screen after the Pick', () => {
     let s = lesson(start(), 's1'); // 50 XP: still level 1
     expect(E.levelOf(s.xp)).toBe(0);
     s = pass(s, 's2'); // 100 XP: level 2
     expect(s.end.level).toBe(1);
     expect(s.events).toContain('level-up');
-    s = R(s, cont, { type: 'OPEN_CHEST', value: 0 }, cont);
+    s = R(s, cont, { type: 'TAKE_PICK', value: 'coins' }, cont);
     expect(s.end.step).toBe('level');
     const out = html(s);
     expect(out).toContain('Level up');
@@ -58,7 +58,7 @@ describe('Levels', () => {
   it('a Lesson that crosses nothing has no level-up screen', () => {
     const s = pass(start(), 's1');
     expect(s.end.level).toBe(null);
-    expect(R(s, cont, { type: 'OPEN_CHEST', value: 0 }, cont).end.step).toBe('streak');
+    expect(R(s, cont, { type: 'TAKE_PICK', value: 'coins' }, cont).end.step).toBe('streak');
   });
 
   it('a returning player is placed at once: the Profile names the level for the XP held', () => {
@@ -113,20 +113,20 @@ describe('Records', () => {
 describe('The chest of a Circle', () => {
   const circle = () => FI.content.sections.find((sec) => sec.circles).circles[0];
 
-  it('is shut until the Circle is finished, opens once, and pays 20 to 45 Coins', () => {
+  it('is shut until the Circle is finished, opens once, and pays 30 Coins whatever is sent with it', () => {
     const c = circle();
     let s = start();
     expect(R(s, { type: 'OPEN_PATH_CHEST', circle: c.id, value: 0.5 }).coins).toBe(0);
     s = { ...s, lit: { ...s.lit, [c.id]: true } }; // finished before this release: the chest waits
     expect(html(s)).toContain(q({ type: 'OPEN_PATH_CHEST', circle: c.id }));
-    const lo = R(s, { type: 'OPEN_PATH_CHEST', circle: c.id, value: 0 });
-    const hi = R(s, { type: 'OPEN_PATH_CHEST', circle: c.id, value: 0.9999 });
-    expect(lo.coins).toBe(E.PATH_CHEST[0]);
-    expect(hi.coins).toBe(E.PATH_CHEST[1]);
-    expect(lo.pathChests[c.id]).toBe(true);
-    expect(lo.events).toContain('chest');
-    expect(html(lo)).toContain(`+<span class="cn">${E.PATH_CHEST[0]}</span>`);
-    expect(R(lo, { type: 'OPEN_PATH_CHEST', circle: c.id, value: 0.9 }).coins).toBe(lo.coins);
+    expect(E.PATH_CHEST).toBe(30);
+    const open = { type: 'OPEN_PATH_CHEST', circle: c.id };
+    for (const value of [undefined, 0, 0.5, 0.9999]) expect(R(s, { ...open, value }).coins).toBe(30);
+    const once = R(s, open);
+    expect(once.pathChests[c.id]).toBe(true);
+    expect(once.events).toContain('chest');
+    expect(html(once)).toContain('+<span class="cn">30</span>');
+    expect(R(once, open).coins).toBe(30);
   });
 
   it('refuses an id that is not a Circle', () => {

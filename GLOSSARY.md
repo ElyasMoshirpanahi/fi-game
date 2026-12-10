@@ -61,19 +61,27 @@ The last step of a Section, after its last Lesson: up to 12 questions from the w
 _Avoid_: final exam, boss, test, summary (a Recap asks, it does not retell)
 
 **Coin**:
-The short-term reward. A correct Check answer pays Coins by the Combo (1, 1, 2, 2, 3 and so on, up to 5), a Lesson with no wrong answer pays 10 more, a Chest pays a random amount inside a shown range, and each step a Card climbs in Review pays one. A Coin is paid once: repeating the same Check, Lesson or Review step pays nothing. The game keeps two numbers: Coins held, which spending will lower, and Coins earned, which never decreases (ADR-0012).
+The short-term reward. A correct Check answer pays Coins by the Combo (1, 1, 2, 2, 3 and so on, up to 5), a Lesson with no wrong answer pays 10 more, the Pick at the Lesson end can pay 15 or 25, the Chest of a Circle pays 30, the Quest Chest pays a random amount inside a shown range, and each step a Card climbs in Review pays one. A Coin is paid once: repeating the same Check, Lesson or Review step pays nothing. The game keeps two numbers: Coins held, which spending will lower, and Coins earned, which never decreases (ADR-0012).
 _Avoid_: point, gem, star
 
 **Chest**:
-A reward opened by the player. The Lesson Chest comes once, after a Lesson's Fare is first passed: gold if no Check was answered wrong, plain otherwise. Its range of Coins is shown before it is opened. A Chest won and not opened is paid at its low end when the player leaves. A finished Circle has a Chest of its own on the Path, opened once; the day's Quests have another.
+A reward of Coins opened by the player. There are two. A finished Circle has a Chest on the Path, opened once, that pays a fixed 30 Coins. The day's Quests have the Quest Chest: 30 to 60 Coins, drawn at random, with the range shown before it is opened. A finished Lesson has no Chest; it has a Pick.
 _Avoid_: loot box, prize, gift
 
+**Pick**:
+The reward at the end of a Lesson, offered once, after its Fare is first passed: the player takes one of up to three cards. Coins (15, or 25 after a Lesson with no wrong answer), a Part discount (20%, or 35%), and a third card: a Shard after a Lesson with no wrong answer, otherwise a Heart when Hearts are on and one is missing. Nothing in it is random. A Pick left open is offered again after a reload, and pays its Coins when the player leaves.
+_Avoid_: Lesson Chest, choice, draw, bonus
+
+**Part discount**:
+A percentage off the next Part the player buys, taken from a Pick. It is used once, by the next purchase of a Part and by nothing else, and the lower price is rounded up. One is held at a time: a better one replaces it, and one no better than the one held cannot be taken.
+_Avoid_: coupon, voucher, sale
+
 **Shard**:
-What a gold Chest always gives and a plain Chest never does. Five Shards make a Path colour.
+A card of the Pick after a Lesson with no wrong answer, and only then. Five Shards make a Path colour.
 _Avoid_: gem, crystal, token
 
 **Lesson end**:
-The screens after a Fare is first passed, one tap each: the scoreboard (accuracy, time, best Combo, earned), the Chest, then the onward screen (place in the Circle, the missed Cards and the day they return, the next Lesson). A replayed Lesson shows the onward screen only.
+The screens after a Fare is first passed, one tap each: the scoreboard (accuracy, time, best Combo, earned), the Pick, a new Level and the Streak when they grew, then the onward screen (place in the Circle, the missed Cards and the day they return, the next Lesson). A replayed Lesson shows the onward screen only.
 _Avoid_: results, summary page, victory screen
 
 **Fare wording**:
@@ -116,7 +124,7 @@ A figure or word the player gives about themselves: their name, capital, yearly 
 _Avoid_: profile data, personalisation, dynamic value
 
 **Heart**:
-What a wrong answer costs in a new Lesson or its Fare. Five at most. The first three Lessons cost none; Review and a replayed Lesson never cost one. At zero a Lesson in progress pauses and keeps its place, and new Lessons are locked. Hearts return one every four hours and all five at the day change; a finished Review and a replayed old Lesson each give one back. Coins buy a full refill only: all missing Hearts at once, at one price for each missing Heart.
+What a wrong answer costs in a new Lesson or its Fare. Five at most. The first three Lessons cost none; Review and a replayed Lesson never cost one. At zero a Lesson in progress pauses and keeps its place, and new Lessons are locked. Hearts return one every four hours and all five at the day change; a finished Review and a replayed old Lesson each give one back, and so can a Pick. Coins buy a full refill only: all missing Hearts at once, at one price for each missing Heart.
 _Avoid_: life, energy, health
 
 **Freeze**:
@@ -132,7 +140,7 @@ What Coins can be invested in. The player buys Parts with Coins held, and the Pa
 _Avoid_: factory, business, portfolio (a portfolio is real money; the machine is a game)
 
 **Part**:
-One piece of the Money Machine: an Index fund, a Rented flat or a Small business. Each has a price and pays a fixed number of Coins a day, from the day after it is bought. Its price rises 15% for each one already owned. A Part is never sold or lost.
+One piece of the Money Machine: an Index fund, a Rented flat or a Small business. Each has a price and pays a fixed number of Coins a day, from the day after it is bought. Its price rises 15% for each one already owned, and a Part discount lowers it once. A Part is never sold or lost.
 _Avoid_: asset, investment, upgrade
 
 **Gauge**:

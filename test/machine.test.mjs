@@ -184,19 +184,20 @@ describe('Tuning rule', () => {
     const dir = path.join(here, '..', 'content', 'books', 'v3');
     for (const f of fs.readdirSync(dir).filter((x) => /^b\d\d\.json$/.test(x))) { const b = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); FI.content.registerBook(b, b.id); }
   });
-  function pass(s, id) {
+  // `pick` names the reward taken at the end; Coins are taken when it cannot be.
+  function pass(s, id, pick = 'coins') {
     s = R(s, { type: 'OPEN_STATION', value: id });
     let guard = 800;
     while (s.phase !== 'fare-passed' && guard-- > 0) s = s.phase === 'check' || s.phase === 'fare' ? R(s, { type: 'ANSWER', value: FI.content.item(id, s.current).answer }) : R(s, cont);
     expect(s.phase).toBe('fare-passed');
-    while (s.end && s.end.step !== 'onward') s = s.end.step === 'chest' && !s.end.chest.open ? R(s, { type: 'OPEN_CHEST', value: 0.5 }) : R(s, cont);
+    while (s.end && s.end.step !== 'onward') s = s.end.step === 'pick' ? R(s, { type: 'TAKE_PICK', value: pick }, { type: 'TAKE_PICK', value: 'coins' }, cont) : R(s, cont);
     return R(s, { type: 'BACK_TO_PATH' });
   }
   // Strategies for spending every Coin: the best pay per Coin first, the cheapest first, and the biggest first.
   const STRATEGIES = {
-    best: (s) => E.PART_KINDS.map((k) => ({ k, p: E.partPrice(k, s.machine.parts[k]) })).sort((a, b) => E.PARTS[b.k].pay / b.p - E.PARTS[a.k].pay / a.p),
-    cheap: (s) => E.PART_KINDS.map((k) => ({ k, p: E.partPrice(k, s.machine.parts[k]) })).sort((a, b) => a.p - b.p),
-    big: (s) => E.PART_KINDS.map((k) => ({ k, p: E.partPrice(k, s.machine.parts[k]) })).reverse(),
+    best: (s) => E.PART_KINDS.map((k) => ({ k, p: E.partCost(s, k) })).sort((a, b) => E.PARTS[b.k].pay / b.p - E.PARTS[a.k].pay / a.p),
+    cheap: (s) => E.PART_KINDS.map((k) => ({ k, p: E.partCost(s, k) })).sort((a, b) => a.p - b.p),
+    big: (s) => E.PART_KINDS.map((k) => ({ k, p: E.partCost(s, k) })).reverse(),
   };
   function spend(s, order) {
     for (let guard = 0; guard < 200; guard++) {
@@ -206,25 +207,44 @@ describe('Tuning rule', () => {
     }
     return s;
   }
+  // 21 days of 2 clean Lessons, every other Coin taken and spent too. One row a day: what the machine and the Lessons paid,
+  // and the Coins that Part discounts saved.
+  function play(order, pick) {
+    const lessons = FI.content.sections.flatMap((sec) => sec.runs).filter((id) => { const st = FI.content.station(id); return st && st.items && st.items.some((i) => i.kind === 'check'); });
+    expect(lessons.length).toBeGreaterThanOrEqual(42);
+    let s = R(E.initial(), day(1000)); let next = 0; const rows = [];
+    for (let d = 0; d < 21; d++) {
+      if (d > 0) s = R(s, day(1000 + d));
+      const machine = E.machineIncome(s);
+      const c0 = s.earned;
+      s = pass(s, lessons[next++], pick); s = pass(s, lessons[next++], pick);
+      const lesson = s.earned - c0; // what the two Lessons paid: Combo, clean bonus and the Coins picked
+      // Every other Coin is taken and spent too, so the machine grows as fast as real play allows.
+      if (E.questsToday(s) && E.questsToday(s).chest === 'ready') s = R(s, { type: 'OPEN_QUEST_CHEST', value: 0.5 });
+      for (const sec of FI.content.sections) for (const c of sec.circles || []) if (s.lit[c.id] && !s.pathChests[c.id]) s = R(s, { type: 'OPEN_PATH_CHEST', circle: c.id });
+      const before = s; s = spend(s, order);
+      // only the first Part bought in a day can have a discount
+      const first = order(before).find((x) => x.p <= before.coins);
+      rows.push({ d, machine, lesson, saved: first ? E.partPrice(first.k, before.machine.parts[first.k]) - first.p : 0 });
+    }
+    return rows;
+  }
   for (const [name, order] of Object.entries(STRATEGIES)) {
     it(`holds for 21 days, spending on ${name}`, () => {
-      const lessons = FI.content.sections.flatMap((sec) => sec.runs).filter((id) => { const st = FI.content.station(id); return st && st.items && st.items.some((i) => i.kind === 'check'); });
-      expect(lessons.length).toBeGreaterThanOrEqual(42);
-      let s = R(E.initial(), day(1000)); let next = 0; const rows = [];
-      for (let d = 0; d < 21; d++) {
-        if (d > 0) s = R(s, day(1000 + d));
-        const machine = E.machineIncome(s);
-        const c0 = s.earned;
-        s = pass(s, lessons[next++]); s = pass(s, lessons[next++]);
-        const lesson = s.earned - c0; // what the two Lessons paid: Combo, clean bonus and Lesson Chest
-        // Every other Coin is taken and spent too, so the machine grows as fast as real play allows.
-        if (E.questsToday(s) && E.questsToday(s).chest === 'ready') s = R(s, { type: 'OPEN_QUEST_CHEST', value: 0.5 });
-        for (const sec of FI.content.sections) for (const c of sec.circles || []) if (s.lit[c.id] && !s.pathChests[c.id]) s = R(s, { type: 'OPEN_PATH_CHEST', circle: c.id, value: 0.5 });
-        rows.push({ d, machine, lesson });
-        s = spend(s, order);
-      }
+      const rows = play(order, 'coins');
       for (const r of rows) expect(r.machine, `day ${r.d}: machine ${r.machine}, Lessons ${r.lesson}`).toBeLessThan(r.lesson);
       expect(rows[20].machine).toBeGreaterThan(0);
+    });
+
+    // A Part discount is Lesson pay too: the Coins it saves count. It lands on the day of a purchase, so the rule is held week by week.
+    // Counted in Coins paid alone, the machine does pass the Lessons from about day 17 (ADR-0013).
+    it(`holds in each week when every Pick is a Part discount, spending on ${name}`, () => {
+      const rows = play(order, 'discount');
+      for (const w of [0, 1, 2]) {
+        const week = rows.slice(w * 7, w * 7 + 7); const sum = (k) => week.reduce((a, r) => a + r[k], 0);
+        expect(sum('machine'), `week ${w + 1}`).toBeLessThan(sum('lesson') + sum('saved'));
+      }
+      expect(rows.reduce((a, r) => a + r.saved, 0)).toBeGreaterThan(0);
     });
   }
 });

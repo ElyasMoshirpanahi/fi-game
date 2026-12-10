@@ -54,7 +54,7 @@ await run(`
     if (!missed && !q('.kicker.fare')) { await tap(find('ANSWER', wrongOf(k)), 1300); caption('The Hint, then a second try.'); await tap(find('ANSWER', k.answer), 900); missed = 'now'; }
     else await tap(find('ANSWER', k.answer), 300);
   }`);
-await run(`caption('The same fixed button on every screen at the end of a Lesson.'); await wait(2200); await tap(act('CONTINUE'), 500); await tap(act('OPEN_CHEST'), 3000); await tap(act('CONTINUE'), 500); if (q('.streakbig')) { await wait(900); await tap(act('CONTINUE'), 500); }`);
+await run(`caption('The same fixed button on every screen at the end of a Lesson.'); await wait(2200); await tap(act('CONTINUE'), 500); await tap(act('TAKE_PICK', 'coins'), 3000); await tap(act('CONTINUE'), 500); if (q('.streakbig')) { await wait(900); await tap(act('CONTINUE'), 500); }`);
 await run(`caption('The missed Card is named. And this was the last Lesson: the button leads into the Recap.'); await wait(4200); await tap(find('OPEN_RECAP', FI.content.sections[0].id), 900)`);
 await run(`
   caption('The Recap: questions from the whole Section, the missed Card first.');

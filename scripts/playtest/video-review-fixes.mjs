@@ -1,6 +1,6 @@
 // One end-to-end video of the review fixes of 2026-11-14, with the game's sound, on a desktop window (1366x768):
 //   6-review-fixes.mp4   Freezes that cannot cover the gap are kept; the Milestone is a Badge on the Profile;
-//                        a Section row in the rail leads to the Path; a miss before a reload still costs the gold chest
+//                        a Section row in the rail leads to the Path; a miss before a reload still costs the clean Pick
 // node scripts/playtest/video-review-fixes.mjs <outDir> <debugPort>
 // Needs ffmpeg on the PATH. Serve the repo first: python -m http.server 8766. GAME_URL overrides the address.
 // <outDir> is created fresh: use a folder outside the repo. It edits localStorage inside its own fresh profile only.
@@ -59,8 +59,8 @@ await run(`caption('A wrong answer, then a reload in the middle of the Lesson.')
 await run(`let guard = 60; while (guard-- > 0) { const cont = act('CONTINUE'); const prompt = q('h2.prompt'); if (prompt && !cont) { const k = checkFor('s2', norm(prompt.innerText)); if (k.type !== 'order') { await tap(find('ANSWER', wrongOf(k)), 1400); break; } for (const i of k.answer) await tap(find('UI_ORDER_ADD', i), 100); await tap(qa('.station.run .actions .btn.primary')[0], 420); continue; } await tap(cont, 220); }`);
 await rec.go(U + Date.now()); await b.sleep(700);
 await run(`caption('After the reload the game no longer forgets the miss: the Lesson is not judged clean.'); await wait(1800); await play('s2')`);
-await run(`caption('So the chest is a plain one, not gold, and there is no clean bonus.'); await wait(1600); await tap(act('CONTINUE'), 700); await wait(2600); await tap(act('OPEN_CHEST'), 3000); caption('')`);
-facts.afterReload = await b.js(`return { goldChest: !!q('.chest.gold'), plainChest: !!q('.chest.plain') };`);
+await run(`caption('So the Pick is the smaller one, and there is no clean bonus.'); await wait(1600); await tap(act('CONTINUE'), 700); await wait(2600); await tap(act('TAKE_PICK', 'coins'), 3000); caption('')`);
+facts.afterReload = await b.js(`return { coinsPicked: q('.chestwon .cn') ? q('.chestwon .cn').textContent : null };`);
 const file = path.join(out, '6-review-fixes.mp4');
 const made = await rec.finish(file);
 console.log(JSON.stringify({ file, ...made, failedSteps: log, pageErrors: b.errors, facts }, null, 1));

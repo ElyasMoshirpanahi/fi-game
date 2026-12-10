@@ -19,3 +19,9 @@ Status: accepted (2026-12-02, issue #41, part of #36). Owner decision on the gam
 - A clock moved back pays nothing, and the day already paid is kept, so moving it forward again pays only new days.
 - Lesson pay is changed by task 2 (issue #42). The tuning test runs on the real engine, so it will fail if that change makes the machine outpay the Lessons, and the values here must then be tuned again.
 - Prestige, more Parts and selling Parts are out of scope; each would be a new decision.
+
+## Amendment, 2026-12-11 (issue #42)
+
+- A Pick at the end of a Lesson can give a Part discount of 20% or 35%. It lowers the price of the next Part once, rounded up. The price of later Parts still rises from the full price.
+- With Coins taken from every Pick, the tuning rule holds on each of the 21 days with more room than before: 76 Coins a day from the machine on day 21 against 110 from the Lessons.
+- **With a discount taken from every Pick, the rule holds only when the Coins a discount saves count as Lesson pay.** The test checks that for each of the three weeks. Counted in Coins paid alone, the machine passes the two Lessons from day 17: 114 a day against 85 on day 21, spending on the best pay per Coin. The discount is worth more the dearer the Part is: 35% off a Small business saves 175 Coins, against 25 from the Coins card. The percentages are the owner's, so they were kept; lowering them is the way to tune this.

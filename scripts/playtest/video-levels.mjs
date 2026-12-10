@@ -1,5 +1,5 @@
 // Spec 14, release 4: one end-to-end video on a small phone (360x640), with the game's sound.
-//   8-levels-records-chests-colours.mp4   a Lesson crosses into level 2 (level-up screen after the chest); the chest of a
+//   8-levels-records-chests-colours.mp4   a Lesson crosses into level 2 (level-up screen after the Pick); the chest of a
 //                                         finished Circle is opened on the Path; the Profile shows the level, this week
 //                                         against last week and the records; five shards buy a Path colour
 // node scripts/playtest/video-levels.mjs <outDir> <debugPort>
@@ -56,13 +56,13 @@ await rec.go(U + Date.now()); await b.sleep(700);
 rec.start();
 await fact('start', `const d = JSON.parse(localStorage.getItem('fi-roadmap-v1')); return { xp: d.xp, level: FI.engine.levelOf(d.xp) + 1, shards: d.shards, hscroll: document.documentElement.scrollWidth > document.documentElement.clientWidth };`);
 await run(`caption('55 XP: level 1, Saver. This Lesson is worth 50 XP and level 2 starts at 100.'); await wait(3000); await tap(act('OPEN_STATION', 's1'), 900); await play('s1')`);
-await run(`caption('A clean Lesson: a gold chest, and the fifth shard.'); await wait(1800); await tap(act('CONTINUE'), 600); await tap(act('OPEN_CHEST'), 3200); await tap(act('CONTINUE'), 700)`);
+await run(`caption('A clean Lesson: the Pick offers the fifth shard.'); await wait(1800); await tap(act('CONTINUE'), 600); await tap(act('TAKE_PICK', 'shard'), 3200); await tap(act('CONTINUE'), 700)`);
 await fact('levelScreen', `return { shown: !!q('.levelup'), title: q('.levelup h2') ? q('.levelup h2').innerText : null };`);
 await run(`if (!q('.levelup')) throw new Error('no level-up screen'); caption('Level up: level 2, Planner. The screen comes once, when a Lesson crosses the line.'); await wait(4200); await tap(act('CONTINUE'), 700)`);
 await run(`if (q('.streakbig')) { caption('Then the streak, then onward.'); await wait(1800); await tap(act('CONTINUE'), 700); } await wait(1200); await tap(act('BACK_TO_PATH'), 900)`);
 await run(`caption('On the Path every Circle has a chest. This Circle was finished earlier: its chest waits.'); const c = q('.cheststop.ready .cbtn'); if (!c) throw new Error('no ready chest'); c.scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(3200)`);
 await fact('coinsBeforePathChest', `return q('.coins .n').textContent;`);
-await run(`caption('It opens once: 20 to 45 Coins, counted up.'); await tap(q('.cheststop.ready .cbtn'), 3400)`);
+await run(`caption('It opens once: 30 Coins, counted up.'); await tap(q('.cheststop.ready .cbtn'), 3400)`);
 await fact('pathChest', `const d = JSON.parse(localStorage.getItem('fi-roadmap-v1')); return { coins: q('.coins .n').textContent, opened: Object.keys(d.pathChests), stillReady: qa('.cheststop.ready').length, shut: qa('.cheststop.shut').length };`);
 await run(`caption('The Profile: the level and the XP to the next one.'); await tap(act('OPEN_PROFILE'), 700); const p = q('.levelpanel'); p.scrollIntoView({ block: 'start', behavior: 'smooth' }); await wait(3400)`);
 await run(`caption('This week against last week, up to the same weekday. And the records.'); q('.weekpanel').scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(3600); const r = qa('.panel').find((x) => x.innerText.includes('Records')); r.scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(3600)`);
