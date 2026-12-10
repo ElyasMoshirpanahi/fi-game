@@ -1494,7 +1494,7 @@ FI.engine = (() => {
     run: (v) => v === null || (isMap(v) && isText(v.stationId) && isCount(v.pos)),
     checklists: mapOf(listOf(isFlag)), journal: mapOf(isText), habits: mapOf(listOf(isFlag)), habitsWeek: isText,
     shelf: mapOf(isText), sliders: mapOf(isCount),
-    mine: (v) => isMap(v) && Object.keys(v).every((k) => isMine(k, v[k])),
+    mine: (v) => isMap(v) && Object.keys(v).every((k) => isMine(k, v[k]) || (k === 'fuMoney' && isCount(v[k]))), // fuMoney: a key of the first release, dropped on load
     onboard: (v) => isMap(v) && Object.keys(v).length === 3 && isFlag(v.done) && (v.level === null || Object.keys(KNOWN).includes(v.level))
       && Array.isArray(v.likes) && v.likes.every((x) => Object.values(TOPICS).includes(x)) && new Set(v.likes).size === v.likes.length,
     bookmarks: listOf((b) => isMap(b) && isText(b.stationId) && isText(b.cardId) && (b.text === undefined || isPair(b.text))),
@@ -1682,6 +1682,7 @@ FI.engine = (() => {
           if (k === 'sliders' || k === 'checklists') s[k] = { ...s[k], ...d[k] }; else s[k] = d[k];
         }
         if (!MODES.includes(s.mode)) s.mode = 'EN';
+        delete s.mine.fuMoney;
         migrateLegacy(s, content);
         // A save from before Coins could be spent holds one number: it is both what is held and what was earned (ADR-0012).
         if (d.earned === undefined || bad.includes('earned') || s.earned < s.coins) s.earned = s.coins;

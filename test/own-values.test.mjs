@@ -64,6 +64,12 @@ describe('Holding the values', () => {
     expect(E.badKeys({ ...E.initial(), mine: { capital: '5000' } })).toContain('mine');
     expect(E.badKeys({ ...E.initial(), mine: { other: 1 } })).toContain('mine');
   });
+
+  it('a save from the first release, which held an F-You Money amount, loads without it', () => {
+    const old = { ...E.initial(), mine: { capital: 5000, fuMoney: 9000 } };
+    expect(E.badKeys(old)).not.toContain('mine');
+    expect(R(E.initial(), { type: 'HYDRATE', value: old }).mine).toEqual({ capital: 5000 });
+  });
 });
 
 describe('What follows from them', () => {
