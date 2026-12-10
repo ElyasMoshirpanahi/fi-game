@@ -243,6 +243,13 @@ bdi.nw { white-space: nowrap; }
 .ownrow input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .ownfacts p, .ownline { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--accent-strong); }
 .ownline span { margin-inline-end: 6px; font-size: 12px; color: var(--muted); }
+/* #51 onboarding; .onbdone keeps the buttons in reach */
+.onboardwall { width: min(440px, 100%); max-height: calc(100dvh - 40px); overflow: auto; text-align: start; }
+.onboardwall h2 { margin: 0 0 6px; } .onboardwall .kicker { margin: 16px 0 0; }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+.picks .chip { min-height: 44px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.onboardwall .onbdone { position: sticky; bottom: -22px; margin: 14px -4px -8px; padding: 10px 4px 8px; background: var(--card); } .onboardwall .onbdone .actions { margin: 0; } .onboardwall .linkish { display: block; margin: 4px auto 0; min-height: 44px; }
+.orderednote { margin: 0 0 10px; }
 .srow input { grid-column: 1 / -1; width: 100%; min-height: 44px; accent-color: var(--accent); }
 .sliders .out { margin: 6px 0 14px; } .sliders .out b { display: block; font-size: 28px; font-weight: 700; letter-spacing: -.01em; } .sliders .out small { color: var(--muted); font-weight: 600; }
 .habitgrid { width: 100%; border-collapse: collapse; table-layout: fixed; }
@@ -723,6 +730,8 @@ FI.content = (() => {
       lv0: 'Saver', lv1: 'Planner', lv2: 'Investor', lv3: 'Owner', lv4: 'Compounder', lv5: 'Allocator', lv6: 'Independent', level: 'Level', levelN: 'Level {n}', levelUp: 'Level up', levelTo: '{n} XP to the next level', levelTop: 'The top level', weekNow: 'This week', weekThen: 'Last week by this day', weekAhead: '{n} XP ahead of last week', weekBehind: '{n} XP behind last week', weekEven: 'Level with last week', records: 'Records', recLessons: 'Most Lessons in a day', recWeek: 'Best week, XP', recCards: 'Most Review Cards in a week', pathChest: 'Circle chest', pathChestLocked: 'Finish this Circle to open its chest', pathChestDone: 'Opened', colours: 'Path colours', coloursHelp: 'Five shards make one colour. A clean Lesson gives a shard.', shardsHave: '{n} of 5 shards', colNeon: 'Neon', colGold: 'Gold', colRose: 'Rose', colViolet: 'Violet', colLime: 'Lime', colourGet: 'Get', colourUse: 'Use', colourOn: 'In use',
       hearts: 'Hearts', heartsOutTitle: 'Out of hearts', heartsTitle: 'Hearts', heartsInfo: 'You have {n} of 5 hearts.', heartsRule: 'A wrong answer in a new Lesson costs a heart. Review and replay never do.', heartNext: 'Next heart in', heartsTomorrow: 'All five return tomorrow.', heartsFull: 'Your hearts are full.', heartReview: 'Finish a Review', heartReplay: 'Replay an old Lesson', heartBuy: 'Refill all hearts · {n} Coins', heartPlus: '+1', heartsLeft: 'Hearts left', heartNoReview: 'No Card is due today', heartNoReplay: 'No Lesson passed yet', heartsClose: 'Close',
       ownTitle: 'Your own numbers', ownHelp: 'Saved on this device only. Lessons use them next to the example figures. Leave a field empty to skip it.', ownName: 'Your name', ownCapital: 'Your capital today, in €', ownExpenses: 'What you spend in a year, in €', ownFuMoney: 'Your F-You Money number, in €', ownTarget: '25 times your yearly spending: €{target}. That is your own number.', ownMonths: 'Your capital covers {months} months of your spending.', ownYours: 'For you',
+      onbTitle: 'Make the Path yours', onbHelp: 'Your answers set the order of the books. Every book stays open. Change the answers on the Profile.', onbLevel: 'How much do you know about money?', onbLikes: 'What do you want to learn first? Pick any.', onbGo: 'Show my Path', onbSkip: 'Skip', onbPanel: 'Your Path order', onbChange: 'Change my answers', onbNone: 'The books are in the standard order.', onbFirst: 'First for you:', onbLast: 'What you already know comes last.',
+      onbL_new: 'I am new to it', onbL_saver: 'I save and budget', onbL_investor: 'I already invest', onbT_mindset: 'Money mindset', onbT_index: 'Index investing', onbT_business: 'Reading a business', onbT_startup: 'Startups and ownership', onbT_habits: 'Habits and focus',
       last7: 'The last 7 days', weekLabel: 'This week of your streak: {n} of 7 days done', freezes: 'Streak freezes', freezeHelp: 'A freeze saves your streak on a day you miss. It is used by itself.', buyFreeze: 'Buy a freeze · {n} Coins',
       noteFrozen: 'A freeze covered the time you were away. Your streak is safe.', noteLost: 'Your {n} day streak ended. A new one starts with your next Lesson.', ok: 'OK', later: 'Later',
       nudge7: 'Seven days in a row. Your progress lives only in this browser: back it up so a lost phone cannot end it, and add the game to your home screen so the browser keeps it.',
@@ -780,6 +789,8 @@ FI.content = (() => {
       lv0: 'پس‌اندازکننده', lv1: 'برنامه‌ریز', lv2: 'سرمایه‌گذار', lv3: 'مالک', lv4: 'مرکب‌ساز', lv5: 'تخصیص‌دهنده', lv6: 'مستقل', level: 'سطح', levelN: 'سطح {n}', levelUp: 'سطح بالاتر', levelTo: '{n} امتیاز تا سطح بعد', levelTop: 'بالاترین سطح', weekNow: 'این هفته', weekThen: 'هفته پیش تا همین روز', weekAhead: '{n} امتیاز جلوتر از هفته پیش', weekBehind: '{n} امتیاز عقب‌تر از هفته پیش', weekEven: 'برابر با هفته پیش', records: 'رکوردها', recLessons: 'بیشترین درس در یک روز', recWeek: 'بهترین هفته، امتیاز', recCards: 'بیشترین کارت مرور در یک هفته', pathChest: 'صندوق حلقه', pathChestLocked: 'این حلقه را تمام کن تا صندوقش باز شود', pathChestDone: 'باز شد', colours: 'رنگ‌های مسیر', coloursHelp: 'پنج تکه یک رنگ می‌سازد. درس بدون خطا یک تکه می‌دهد.', shardsHave: '{n} تکه از ۵ تکه', colNeon: 'نئون', colGold: 'طلایی', colRose: 'صورتی', colViolet: 'بنفش', colLime: 'لیمویی', colourGet: 'بگیر', colourUse: 'استفاده', colourOn: 'در حال استفاده',
       hearts: 'قلب‌ها', heartsOutTitle: 'قلب نداری', heartsTitle: 'قلب‌ها', heartsInfo: '{n} قلب از ۵ قلب داری.', heartsRule: 'جواب غلط در درس تازه یک قلب کم می‌کند. مرور و تکرار درس قدیمی هیچ‌وقت قلب کم نمی‌کنند.', heartNext: 'قلب بعدی تا', heartsTomorrow: 'فردا هر پنج قلب برمی‌گردد.', heartsFull: 'قلب‌هایت پر است.', heartReview: 'یک مرور را تمام کن', heartReplay: 'یک درس قدیمی را دوباره برو', heartBuy: 'پر کردن همه قلب‌ها · {n} سکه', heartPlus: '+۱', heartsLeft: 'قلب مانده', heartNoReview: 'امروز کارتی برای مرور نیست', heartNoReplay: 'هنوز درسی نگذرانده‌ای', heartsClose: 'بستن',
       ownTitle: 'عددهای خودت', ownHelp: 'فقط روی همین دستگاه ذخیره می‌شود. درس‌ها آن‌ها را کنار عددهای نمونه نشان می‌دهند. هر خانه را می‌توانی خالی بگذاری.', ownName: 'نام تو', ownCapital: 'سرمایه امروزت، به یورو', ownExpenses: 'خرج یک سالت، به یورو', ownFuMoney: 'عدد «پول استقلال» تو، به یورو', ownTarget: '۲۵ برابر خرج سالانه‌ات: {target} یورو. این عدد خودِ توست.', ownMonths: 'سرمایه‌ات {months} ماه از خرجت را پوشش می‌دهد.', ownYours: 'برای تو',
+      onbTitle: 'مسیر را مال خودت کن', onbHelp: 'جواب‌هایت ترتیب کتاب‌ها را تعیین می‌کند. همه کتاب‌ها باز می‌مانند. جواب‌ها در نمایه عوض می‌شوند.', onbLevel: 'چقدر با پول آشنایی؟', onbLikes: 'اول چه چیزی یاد بگیری؟ هر چندتا خواستی انتخاب کن.', onbGo: 'مسیرم را نشان بده', onbSkip: 'رد شو', onbPanel: 'ترتیب مسیر تو', onbChange: 'تغییر جواب‌ها', onbNone: 'کتاب‌ها به ترتیب استاندارد هستند.', onbFirst: 'اول برای تو:', onbLast: 'چیزهایی که بلدی آخر می‌آیند.',
+      onbL_new: 'تازه‌کارم', onbL_saver: 'پس‌انداز و بودجه دارم', onbL_investor: 'از قبل سرمایه‌گذاری می‌کنم', onbT_mindset: 'ذهنیت پول', onbT_index: 'سرمایه‌گذاری شاخصی', onbT_business: 'فهم کسب‌وکار', onbT_startup: 'استارتاپ و مالکیت', onbT_habits: 'عادت و تمرکز',
       last7: '۷ روز گذشته', weekLabel: 'این هفته از زنجیره‌ات: {n} روز از ۷ روز', freezes: 'یخ‌های زنجیره', freezeHelp: 'یخ، زنجیره‌ات را در روزی که جا می‌اندازی نگه می‌دارد. خودش مصرف می‌شود.', buyFreeze: 'خرید یخ · {n} سکه',
       noteFrozen: 'یخ، روزهای نبودنت را پوشش داد. زنجیره‌ات سالم است.', noteLost: 'زنجیره {n} روزه‌ات تمام شد. با درس بعدی یکی تازه شروع می‌شود.', ok: 'باشه', later: 'بعداً',
       nudge7: 'هفت روز پشت سر هم. پیشرفت تو فقط در همین مرورگر است: پشتیبان بگیر تا گم‌شدن گوشی آن را از بین نبرد، و بازی را به صفحه اصلی گوشی اضافه کن تا مرورگر نگهش دارد.',
@@ -1174,7 +1185,7 @@ FI.engine = (() => {
   const SHELF_STATES = ['toread', 'reading', 'read'];
   const LEGACY_BOOK = /^b\d\d(u\d)?$/; // v1 named whole books, v2 named Units; v3 names Lessons (b01c1l1) (ADR-0010)
   // The one list of what survives a reload. store reads it; HYDRATE iterates it (ADR-0003).
-  const DURABLE = ['mode', 'muted', 'coins', 'awarded', 'rings', 'lit', 'farePassed', 'xp', 'run', 'checklists', 'journal', 'habits', 'habitsWeek', 'shelf', 'sliders', 'milestone', 'bookmarks', 'deck', 'reviewed', 'lastBackup', 'notes', 'lastSection', 'earned', 'shards', 'owed', 'streak', 'freezes', 'marks', 'quests', 'nudge7', 'recaps', 'hearts', 'paused', 'days', 'records', 'pathChests', 'colours', 'machine', 'mine'];
+  const DURABLE = ['mode', 'muted', 'coins', 'awarded', 'rings', 'lit', 'farePassed', 'xp', 'run', 'checklists', 'journal', 'habits', 'habitsWeek', 'shelf', 'sliders', 'milestone', 'bookmarks', 'deck', 'reviewed', 'lastBackup', 'notes', 'lastSection', 'earned', 'shards', 'owed', 'streak', 'freezes', 'marks', 'quests', 'nudge7', 'recaps', 'hearts', 'paused', 'days', 'records', 'pathChests', 'colours', 'machine', 'mine', 'onboard'];
 
   const initial = () => ({
     mode: 'EN', muted: false,
@@ -1184,6 +1195,8 @@ FI.engine = (() => {
     coins: 0, awarded: {}, rings: {}, lit: {}, farePassed: {}, xp: 0,
     sliders: { capital: 40000, ret: 5, expenses: 30000 },
     mine: {}, // issue #49: the player's own values, by key; a key that was never given is absent
+    // issue #51: the onboarding answers. done: answered or skipped. onboardOpen: the questions are open again (not saved).
+    onboard: { done: false, level: null, likes: [] }, onboardOpen: false,
     habits: {}, habitsWeek: '', journal: { text: '', reviewDate: '' },
     checklists: { before: [false, false, false], after: [false, false, false] },
     shelf: {}, milestone: false, bookmarks: [], deck: {}, reviewed: null, lastBackup: null, notes: {}, lastSection: null,
@@ -1218,9 +1231,19 @@ FI.engine = (() => {
   // Continue (spec 7): the first Lesson still to play in the Section last played, else the first in Path order, else null.
   // A Station whose Fare is passed is not offered again even while it waits to light (the Library lights with the Reading Order).
   const sectionIdOf = (content, stationId) => { const sec = content.sections.find((x) => x.runs.includes(stationId)); return sec ? sec.id : null; };
+  // ---- Issue #51: onboarding orders the book Sections: picked topics first, topics the experience covers last. Basics stays first.
+  const TOPICS = { 1: 'mindset', 2: 'index', 3: 'business', 5: 'startup', 6: 'habits' }; // by a book's stage
+  const KNOWN = { new: [], saver: [1], investor: [1, 2] }; // the stages an experience level already covers
+  function orderedSections(s, content) {
+    const o = s.onboard;
+    if (!o || (!o.level && !o.likes.length)) return content.sections;
+    const known = KNOWN[o.level] || [];
+    const group = (sec) => (sec.kind !== 'book' ? -1 : o.likes.includes(TOPICS[sec.stage]) ? 0 : known.includes(sec.stage) ? 2 : 1);
+    return content.sections.map((sec, i) => ({ sec, i, g: group(sec) })).sort((a, b) => a.g - b.g || a.i - b.i).map((x) => x.sec);
+  }
   function continueTarget(s, content) {
     const last = content.sections.find((sec) => sec.id === s.lastSection);
-    for (const sec of [last, ...content.sections]) {
+    for (const sec of [last, ...orderedSections(s, content)]) {
       const stationId = sec && sec.runs.find((id) => !(s.lit[id] || s.farePassed[id]));
       if (stationId) return { stationId, sectionId: sec.id };
     }
@@ -1295,11 +1318,11 @@ FI.engine = (() => {
   const HEART_MAX = 5;
   const HEART_MS = 4 * 60 * 60 * 1000; // one heart returns every four hours
   const HEART_PRICE = 30; // one missing heart; about what one Lesson earns
-  // ---- Issue #49: the player's own values. A Lesson asks for one where its source asks the reader to work with their own figure.
+  // ---- Issue #49: the player's own values, asked where a source tells the reader to use their own figure.
   const MINE = { name: 'text', capital: 'money', expenses: 'money', fuMoney: 'money' };
   const MINE_TEXT_MAX = 40; const MINE_MONEY_MAX = 1e12;
   const isMine = (key, v) => (MINE[key] === 'text' ? typeof v === 'string' && v.length > 0 && v.length <= MINE_TEXT_MAX : MINE[key] === 'money' && Number.isInteger(v) && v >= 0 && v <= MINE_MONEY_MAX);
-  // What follows from the values held. A fact whose inputs are missing is absent, so a line that needs it is not shown.
+  // What follows from the values held. A fact with a missing input is absent.
   function ownFacts(s) {
     const m = s.mine; const f = { ...m };
     if (m.capital !== undefined) { f.low = Math.round(m.capital * 0.05); f.high = Math.round(m.capital * 0.08); }
@@ -1459,6 +1482,8 @@ FI.engine = (() => {
     checklists: mapOf(listOf(isFlag)), journal: mapOf(isText), habits: mapOf(listOf(isFlag)), habitsWeek: isText,
     shelf: mapOf(isText), sliders: mapOf(isCount),
     mine: (v) => isMap(v) && Object.keys(v).every((k) => isMine(k, v[k])),
+    onboard: (v) => isMap(v) && Object.keys(v).length === 3 && isFlag(v.done) && (v.level === null || Object.keys(KNOWN).includes(v.level))
+      && Array.isArray(v.likes) && v.likes.every((x) => Object.values(TOPICS).includes(x)) && new Set(v.likes).size === v.likes.length,
     bookmarks: listOf((b) => isMap(b) && isText(b.stationId) && isText(b.cardId) && (b.text === undefined || isPair(b.text))),
     deck: mapOf((e) => isMap(e) && isText(e.stationId) && isText(e.cardId) && isPair(e.text) && isCheck(e.check) && isCount(e.box) && isCount(e.due) && isFlag(e.missed) && isFlag(e.marked)),
     reviewed: (v) => v === null || (isMap(v) && isCount(v.day) && isCount(v.n)),
@@ -1945,6 +1970,21 @@ FI.engine = (() => {
         s.events.push('chest');
         return s;
       }
+      case 'ONBOARD_LEVEL':
+        if (Object.keys(KNOWN).includes(action.value)) s.onboard.level = action.value;
+        return s;
+      case 'ONBOARD_LIKE': { // a second tap takes the topic off
+        if (!Object.values(TOPICS).includes(action.value)) return s;
+        const at = s.onboard.likes.indexOf(action.value);
+        if (at < 0) s.onboard.likes.push(action.value); else s.onboard.likes.splice(at, 1);
+        return s;
+      }
+      case 'ONBOARD_DONE': // answered or skipped: the questions do not come up by themselves again
+        s.onboard.done = true; s.onboardOpen = false;
+        return s;
+      case 'OPEN_ONBOARD':
+        s.onboardOpen = true;
+        return s;
       case 'SET_MINE': { // an empty value forgets the key
         const { key, value } = action.value || {};
         if (!MINE[key]) return s;
@@ -2007,7 +2047,7 @@ FI.engine = (() => {
     const st = reduce(initial(), { type: 'HYDRATE', value: { ...data, run: null } }, content);
     return { xp: st.xp, coins: st.coins, lit: Object.keys(st.lit).filter((k) => st.lit[k]).length, deck: Object.keys(st.deck).length, notes: Object.keys(st.notes).length };
   };
-  return { initial, reduce, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, CHEST, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, MINE, ownFacts, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, machineIncome };
+  return { initial, reduce, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, CHEST, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, MINE, ownFacts, TOPICS, KNOWN, orderedSections, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, machineIncome };
 })();
 </script>
 
@@ -2218,7 +2258,7 @@ FI.render = (() => {
     return `<div class="stats">${cell(num(s.xp, s.mode), t('xp', s.mode))}${cell(num(s.coins, s.mode), t('statCoins', s.mode))}${cell(`${num(secs.filter((sec) => isComplete(s, sec)).length, s.mode)}/${num(secs.length, s.mode)}`, t('statSections', s.mode))}${cell(`${num(runs.filter((u) => s.lit[u]).length, s.mode)}/${num(runs.length, s.mode)}`, t('statLessons', s.mode))}</div>${s.shards ? `<p class="shardcount">◆ ${num(s.shards, s.mode)} ${t(s.shards === 1 ? 'shardOne' : 'shards', s.mode)}</p>` : ''}${s.earned > s.coins ? `<p class="shardcount earnedline">${t('coinsEarned', s.mode)}: ${num(s.earned, s.mode)}</p>` : ''}`;
   }
   // One row per Section: the jump sheet on a phone, the rail list on a desktop.
-  const sectionRows = (s, content, onId, coverCls) => content.sections.map((sec, i) => `<button class="row ${sec.id === onId ? 'on' : ''}" data-sec="${esc(sec.id)}" ${A({ type: 'UI_JUMP_SECTION', value: sec.id })}>${sec.kind === 'book' ? cover(sec, coverCls) : `<span class="n">${num(i + 1, s.mode)}</span>`}<span class="t">${sec.kind === 'basics' ? pair(sec.name, one(s.mode)) : `<span class="t-en" lang="en">${esc(sec.title)}</span>`}</span><span class="p">${num(sec.runs.filter((u) => s.lit[u]).length, s.mode)}/${num(sec.runs.length, s.mode)}</span></button>`).join('');
+  const sectionRows = (s, content, onId, coverCls) => FI.engine.orderedSections(s, content).map((sec, i) => `<button class="row ${sec.id === onId ? 'on' : ''}" data-sec="${esc(sec.id)}" ${A({ type: 'UI_JUMP_SECTION', value: sec.id })}>${sec.kind === 'book' ? cover(sec, coverCls) : `<span class="n">${num(i + 1, s.mode)}</span>`}<span class="t">${sec.kind === 'basics' ? pair(sec.name, one(s.mode)) : `<span class="t-en" lang="en">${esc(sec.title)}</span>`}</span><span class="p">${num(sec.runs.filter((u) => s.lit[u]).length, s.mode)}/${num(sec.runs.length, s.mode)}</span></button>`).join('');
   // lean: the Profile already shows the numbers and the streak, so its rail leaves them out.
   // Release 4: the level, this week against last week, the records, the Path colours.
   function levelPanel(s) {
@@ -2257,6 +2297,28 @@ FI.render = (() => {
     return `<li class="node cheststop ${ready ? 'ready' : opened ? 'opened' : 'shut'}" data-chest="${esc(c.id)}" style="--x:${Math.round((wave(n - 1, s.mode === 'FA') + (last ? wave(n - 1, s.mode === 'FA') : wave(n, s.mode === 'FA'))) / 2)}px">${body}</li>`;
   }
   // The hearts screen: shown when the hearts run out, and when the player taps the hearts in the header.
+  // Issue #51. The onboarding questions: by themselves for a player with no progress yet, and again from the Profile.
+  const onboardShown = (s) => s.onboardOpen || (!s.onboard.done && s.screen === 'path' && s.xp === 0 && !Object.keys(s.lit).length && !Object.keys(s.farePassed).length);
+  function onboardWall(s) {
+    if (!onboardShown(s)) return '';
+    const E = FI.engine; const o = s.onboard;
+    const pick = (type, value, on, label) => `<button class="chip ${on ? 'on' : ''}" ${A({ type, value })} aria-pressed="${on}">${t(label, s.mode)}</button>`;
+    return `<div class="overlay heartoverlay"><section class="panel onboardwall" role="dialog" aria-modal="true" aria-label="${t('onbTitle', s.mode)}">
+      <h2>${t('onbTitle', s.mode)}</h2><p class="help">${t('onbHelp', s.mode)}</p>
+      <label class="ownrow"><span>${t('ownName', s.mode)}</span><input type="text" data-mine="name" maxlength="40" autocomplete="off" dir="auto" value="${s.mine.name === undefined ? '' : esc(s.mine.name)}"></label>
+      <p class="kicker">${t('onbLevel', s.mode)}</p><div class="picks">${Object.keys(E.KNOWN).map((k) => pick('ONBOARD_LEVEL', k, o.level === k, 'onbL_' + k)).join('')}</div>
+      <p class="kicker">${t('onbLikes', s.mode)}</p><div class="picks">${Object.values(E.TOPICS).map((k) => pick('ONBOARD_LIKE', k, o.likes.includes(k), 'onbT_' + k)).join('')}</div>
+      <div class="onbdone"><div class="actions"><button class="btn primary wide" ${A({ type: 'ONBOARD_DONE' })}>${t('onbGo', s.mode)}</button></div>
+      <button class="linkish" ${A({ type: 'ONBOARD_DONE' })}>${t('onbSkip', s.mode)}</button></div>
+    </section></div>`;
+  }
+  // What the answers did to the order, in words: on the Path and on the Profile.
+  function orderNote(s) {
+    const E = FI.engine; const o = s.onboard;
+    const first = o.likes.length ? `${t('onbFirst', s.mode)} ${Object.values(E.TOPICS).filter((k) => o.likes.includes(k)).map((k) => t('onbT_' + k, s.mode)).join(', ')}.` : '';
+    const last = (E.KNOWN[o.level] || []).some((st) => !o.likes.includes(E.TOPICS[st])) ? t('onbLast', s.mode) : '';
+    return [first, last].filter(Boolean).join(' ');
+  }
   function heartWall(s, content) {
     if (!s.heartWall) return '';
     const E = FI.engine; const h = s.hearts; const out = h.n === 0;
@@ -2516,7 +2578,7 @@ FI.render = (() => {
     return `<div class="backup">${note}<div class="brow"><button class="footbtn" ${A({ type: 'BACKUP' })}>${t('backup', s.mode)}</button><button class="footbtn" ${A({ type: ui.restoreOpen ? 'UI_RESTORE_CLOSE' : 'UI_RESTORE_OPEN' })} aria-expanded="${ui.restoreOpen}">${t('restore', s.mode)}</button></div>${panel}</div>`;
   }
   function pathScreen(s, content) {
-    const secs = content.sections;
+    const secs = FI.engine.orderedSections(s, content); // issue #51: the player's own order
     const litBooks = litReadingOrder(s, content);
     // One GO marker on the whole Path: the node that Continue would start (spec 13).
     const target = FI.engine.continueTarget(s, content);
@@ -2541,6 +2603,7 @@ FI.render = (() => {
       ${streakNotes(s)}${questsPanel(s, 'inmain')}
       <div class="find"><div class="findrow"><input type="search" data-find placeholder="${t('find', s.mode)}" value="${esc(ui.find)}" aria-label="${t('find', s.mode)}" autocomplete="off" maxlength="80"><button class="picker" ${A({ type: 'UI_PICKER' })} aria-expanded="${!!ui.picker}" aria-label="${t('jumpTo', s.mode)}">${t('sections', s.mode)}${ICONS.chevron}</button></div><div class="foundwrap">${foundList(s, content)}</div></div>
       ${machinePanel(s, 'inmain')}
+      ${orderNote(s) ? `<p class="help orderednote">${orderNote(s)}</p>` : ''}
       <div class="sections">${list}</div>${milestone}
       ${sheet}
     </main>${rail(s, content, onId)}`;
@@ -2565,6 +2628,7 @@ FI.render = (() => {
       <section class="panel"><p class="kicker">${t('badges', s.mode)} · ${num(earned.length, s.mode)}</p>${badges}</section>
       <section class="panel"><p class="kicker">${t('colours', s.mode)}</p>${coloursPanel(s)}</section>
       <section class="panel"><p class="kicker">${t('ownTitle', s.mode)}</p>${ownWidget(s, content)}</section>
+      <section class="panel"><p class="kicker">${t('onbPanel', s.mode)}</p><p class="help">${orderNote(s) || t('onbNone', s.mode)}</p><div class="actions"><button class="btn soft wide" ${A({ type: 'OPEN_ONBOARD' })}>${t('onbChange', s.mode)}</button></div></section>
       <section class="panel"><p class="kicker">${t('settings', s.mode)}</p>
         <div class="setrow"><span>${t('language', s.mode)}</span>${modeGroup(s)}</div>
         <div class="setrow"><span>${t('sound', s.mode)}</span><button class="footbtn" ${A({ type: 'TOGGLE_MUTE' })} aria-pressed="${!s.muted}">${s.muted ? ICONS.muted : ICONS.sound}<span>${s.muted ? t('mute', s.mode) : t('unmute', s.mode)}</span></button></div>
@@ -2982,7 +3046,7 @@ FI.render = (() => {
     const fresh = !ui.coinShown; // this events array is being shown for the first time
     ui.xpGain = fresh && ui.lastXp !== undefined && s.xp > ui.lastXp;
     const unsaved = `<p class="savewarn" role="alert"${ui.saveFailed ? '' : ' hidden'}>${t('saveFailed', s.mode)}</p>`;
-    root.innerHTML = topBar(s, content) + unsaved + navBar(s) + body + comboChip(s, fresh && s.events.includes('combo')) + heartWall(s, content) + machineReturn(s) + busy + err + disclaimer(s);
+    root.innerHTML = topBar(s, content) + unsaved + navBar(s) + body + comboChip(s, fresh && s.events.includes('combo')) + heartWall(s, content) + onboardWall(s) + machineReturn(s) + busy + err + disclaimer(s);
     const discEl = root.querySelector('.disc'); // spec 16: the forward block on a phone rests on the Disclaimer
     if (discEl && discEl.offsetHeight && document.documentElement.style) document.documentElement.style.setProperty('--disc-h', `${discEl.offsetHeight}px`);
     // The bar is rebuilt on every paint, so a gain is replayed from the old width for the fill to be seen.

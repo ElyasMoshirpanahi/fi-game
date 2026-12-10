@@ -107,6 +107,10 @@ _Avoid_: high score, achievement, leaderboard
 A colour for the Path, made from five Shards. Four exist beside the starting Neon. Shards are the only way to get one.
 _Avoid_: theme, skin
 
+**Onboarding**:
+The three questions a new player gets on the Path: their name, how much they know about money, and the topics they want first. The answers set the order of the book Sections: picked topics first, topics the experience already covers last, the rest in the standard order. It can be skipped, and the answers are changed on the Profile.
+_Avoid_: setup wizard, quiz, placement test
+
 **Own value**:
 A figure or word the player gives about themselves: their name, capital, yearly spending or F-You Money number. A Lesson asks for one where its source asks the reader to work with their own figure. It is saved on the device with the progress, can be left empty, and is changed on the Profile. A Card may show an own line next to its example figure.
 _Avoid_: profile data, personalisation, dynamic value
