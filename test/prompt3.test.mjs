@@ -49,6 +49,9 @@ describe('Widgets: sliders, habits, journal, checklists, shelf', () => {
     let guard = 50;
     while (s.phase !== 'widget' && guard-- > 0) s = R(s, s.phase === 'card' ? { type: 'RATE', value: 'knew' } : s.phase === 'check' ? right('s1', s.current) : { type: 'CONTINUE' });
     expect(s.phase).toBe('widget');
+    expect(content.item('s1', s.current).widget).toBe('own'); // issue #49: the player's own numbers come first
+    s = R(s, { type: 'CONTINUE' });
+    expect(s.phase).toBe('widget');
     expect(content.item('s1', s.current).widget).toBe('sliders');
     s = R(s, { type: 'CONTINUE' });
     expect(['card', 'check', 'fare']).toContain(s.phase);

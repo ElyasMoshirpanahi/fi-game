@@ -621,6 +621,10 @@
             {
               "kind": "card",
               "id": "b02c1l3p10",
+              "mine": {
+                "en": "Your {capital} covers {months} months of your spending.",
+                "fa": "{capital} تو {months} ماه از خرجت را پوشش می‌دهد."
+              },
               "text": {
                 "en": "For a CTO, F-You Money is runway: freedom to leave a bad role or to build your own product. Count how many months your €40k covers before calling any of it a bet.",
                 "fa": "برای یک CTO، F-You Money همان ذخیرهٔ پرواز است: آزادی ترک یک نقش بد یا ساختن محصول خودت. پیش از آنکه بخشی از ۴۰ هزار یورو را شرط‌بندی بدانی، بشمار چند ماه را پوشش می‌دهد."
@@ -669,6 +673,17 @@
               "text": {
                 "en": "Write your F-You number in your quarterly net-worth log: months of expenses you could live on today. Watch it grow each quarter.",
                 "fa": "عدد F-You خودت را در گزارش فصلی دارایی خالص بنویس: چند ماه هزینه را امروز می‌توانی پوشش دهی. ببین هر فصل چطور رشد می‌کند."
+              }
+            },
+            {
+              "kind": "widget",
+              "id": "b02c1l3w1",
+              "widget": "own",
+              "asks": ["fuMoney", "expenses", "capital"],
+              "source": "ch. Why You Need F-You Money",
+              "title": {
+                "en": "Your F-You number",
+                "fa": "عدد «پول استقلال» تو"
               }
             },
             {

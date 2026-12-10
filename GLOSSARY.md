@@ -107,6 +107,10 @@ _Avoid_: high score, achievement, leaderboard
 A colour for the Path, made from five Shards. Four exist beside the starting Neon. Shards are the only way to get one.
 _Avoid_: theme, skin
 
+**Own value**:
+A figure or word the player gives about themselves: their name, capital, yearly spending or F-You Money number. A Lesson asks for one where its source asks the reader to work with their own figure. It is saved on the device with the progress, can be left empty, and is changed on the Profile. A Card may show an own line next to its example figure.
+_Avoid_: profile data, personalisation, dynamic value
+
 **Heart**:
 What a wrong answer costs in a new Lesson or its Fare. Five at most. The first three Lessons cost none; Review and a replayed Lesson never cost one. At zero a Lesson in progress pauses and keeps its place, and new Lessons are locked. Hearts return one every four hours and all five at the day change; a finished Review and a replayed old Lesson each give one back. Coins buy a full refill only: all missing Hearts at once, at one price for each missing Heart.
 _Avoid_: life, energy, health

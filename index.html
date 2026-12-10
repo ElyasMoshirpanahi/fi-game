@@ -237,6 +237,12 @@ bdi.nw { white-space: nowrap; }
 .widget { margin-top: 6px; }
 .srow { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; margin: 12px 0 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .srow output { font-weight: 700; color: var(--text); }
+/* issue #49: the player's own values */
+.ownrow { display: grid; gap: 6px; margin: 12px 0 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.ownrow input { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; }
+.ownrow input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ownfacts p, .ownline { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--accent-strong); }
+.ownline span { margin-inline-end: 6px; font-size: 12px; color: var(--muted); }
 .srow input { grid-column: 1 / -1; width: 100%; min-height: 44px; accent-color: var(--accent); }
 .sliders .out { margin: 6px 0 14px; } .sliders .out b { display: block; font-size: 28px; font-weight: 700; letter-spacing: -.01em; } .sliders .out small { color: var(--muted); font-weight: 600; }
 .habitgrid { width: 100%; border-collapse: collapse; table-layout: fixed; }
@@ -716,6 +722,7 @@ FI.content = (() => {
       streak: 'Streak', streakDays: '{n} day streak', streakBest: 'Best: {n}', streakKeep: 'One Lesson or one Review a day keeps it going.', streakMilestone: '{n} days in a row. That is a habit.', streakNow: 'Streak: {n}.',
       lv0: 'Saver', lv1: 'Planner', lv2: 'Investor', lv3: 'Owner', lv4: 'Compounder', lv5: 'Allocator', lv6: 'Independent', level: 'Level', levelN: 'Level {n}', levelUp: 'Level up', levelTo: '{n} XP to the next level', levelTop: 'The top level', weekNow: 'This week', weekThen: 'Last week by this day', weekAhead: '{n} XP ahead of last week', weekBehind: '{n} XP behind last week', weekEven: 'Level with last week', records: 'Records', recLessons: 'Most Lessons in a day', recWeek: 'Best week, XP', recCards: 'Most Review Cards in a week', pathChest: 'Circle chest', pathChestLocked: 'Finish this Circle to open its chest', pathChestDone: 'Opened', colours: 'Path colours', coloursHelp: 'Five shards make one colour. A clean Lesson gives a shard.', shardsHave: '{n} of 5 shards', colNeon: 'Neon', colGold: 'Gold', colRose: 'Rose', colViolet: 'Violet', colLime: 'Lime', colourGet: 'Get', colourUse: 'Use', colourOn: 'In use',
       hearts: 'Hearts', heartsOutTitle: 'Out of hearts', heartsTitle: 'Hearts', heartsInfo: 'You have {n} of 5 hearts.', heartsRule: 'A wrong answer in a new Lesson costs a heart. Review and replay never do.', heartNext: 'Next heart in', heartsTomorrow: 'All five return tomorrow.', heartsFull: 'Your hearts are full.', heartReview: 'Finish a Review', heartReplay: 'Replay an old Lesson', heartBuy: 'Refill all hearts · {n} Coins', heartPlus: '+1', heartsLeft: 'Hearts left', heartNoReview: 'No Card is due today', heartNoReplay: 'No Lesson passed yet', heartsClose: 'Close',
+      ownTitle: 'Your own numbers', ownHelp: 'Saved on this device only. Lessons use them next to the example figures. Leave a field empty to skip it.', ownName: 'Your name', ownCapital: 'Your capital today, in €', ownExpenses: 'What you spend in a year, in €', ownFuMoney: 'Your F-You Money number, in €', ownTarget: '25 times your yearly spending: €{target}. That is your own number.', ownMonths: 'Your capital covers {months} months of your spending.', ownYours: 'For you',
       last7: 'The last 7 days', weekLabel: 'This week of your streak: {n} of 7 days done', freezes: 'Streak freezes', freezeHelp: 'A freeze saves your streak on a day you miss. It is used by itself.', buyFreeze: 'Buy a freeze · {n} Coins',
       noteFrozen: 'A freeze covered the time you were away. Your streak is safe.', noteLost: 'Your {n} day streak ended. A new one starts with your next Lesson.', ok: 'OK', later: 'Later',
       nudge7: 'Seven days in a row. Your progress lives only in this browser: back it up so a lost phone cannot end it, and add the game to your home screen so the browser keeps it.',
@@ -772,6 +779,7 @@ FI.content = (() => {
       streak: 'زنجیره', streakDays: 'زنجیره {n} روزه', streakBest: 'بهترین: {n}', streakKeep: 'هر روز یک درس یا یک مرور آن را نگه می‌دارد.', streakMilestone: '{n} روز پشت سر هم. این یک عادت است.', streakNow: 'زنجیره: {n}.',
       lv0: 'پس‌اندازکننده', lv1: 'برنامه‌ریز', lv2: 'سرمایه‌گذار', lv3: 'مالک', lv4: 'مرکب‌ساز', lv5: 'تخصیص‌دهنده', lv6: 'مستقل', level: 'سطح', levelN: 'سطح {n}', levelUp: 'سطح بالاتر', levelTo: '{n} امتیاز تا سطح بعد', levelTop: 'بالاترین سطح', weekNow: 'این هفته', weekThen: 'هفته پیش تا همین روز', weekAhead: '{n} امتیاز جلوتر از هفته پیش', weekBehind: '{n} امتیاز عقب‌تر از هفته پیش', weekEven: 'برابر با هفته پیش', records: 'رکوردها', recLessons: 'بیشترین درس در یک روز', recWeek: 'بهترین هفته، امتیاز', recCards: 'بیشترین کارت مرور در یک هفته', pathChest: 'صندوق حلقه', pathChestLocked: 'این حلقه را تمام کن تا صندوقش باز شود', pathChestDone: 'باز شد', colours: 'رنگ‌های مسیر', coloursHelp: 'پنج تکه یک رنگ می‌سازد. درس بدون خطا یک تکه می‌دهد.', shardsHave: '{n} تکه از ۵ تکه', colNeon: 'نئون', colGold: 'طلایی', colRose: 'صورتی', colViolet: 'بنفش', colLime: 'لیمویی', colourGet: 'بگیر', colourUse: 'استفاده', colourOn: 'در حال استفاده',
       hearts: 'قلب‌ها', heartsOutTitle: 'قلب نداری', heartsTitle: 'قلب‌ها', heartsInfo: '{n} قلب از ۵ قلب داری.', heartsRule: 'جواب غلط در درس تازه یک قلب کم می‌کند. مرور و تکرار درس قدیمی هیچ‌وقت قلب کم نمی‌کنند.', heartNext: 'قلب بعدی تا', heartsTomorrow: 'فردا هر پنج قلب برمی‌گردد.', heartsFull: 'قلب‌هایت پر است.', heartReview: 'یک مرور را تمام کن', heartReplay: 'یک درس قدیمی را دوباره برو', heartBuy: 'پر کردن همه قلب‌ها · {n} سکه', heartPlus: '+۱', heartsLeft: 'قلب مانده', heartNoReview: 'امروز کارتی برای مرور نیست', heartNoReplay: 'هنوز درسی نگذرانده‌ای', heartsClose: 'بستن',
+      ownTitle: 'عددهای خودت', ownHelp: 'فقط روی همین دستگاه ذخیره می‌شود. درس‌ها آن‌ها را کنار عددهای نمونه نشان می‌دهند. هر خانه را می‌توانی خالی بگذاری.', ownName: 'نام تو', ownCapital: 'سرمایه امروزت، به یورو', ownExpenses: 'خرج یک سالت، به یورو', ownFuMoney: 'عدد «پول استقلال» تو، به یورو', ownTarget: '۲۵ برابر خرج سالانه‌ات: {target} یورو. این عدد خودِ توست.', ownMonths: 'سرمایه‌ات {months} ماه از خرجت را پوشش می‌دهد.', ownYours: 'برای تو',
       last7: '۷ روز گذشته', weekLabel: 'این هفته از زنجیره‌ات: {n} روز از ۷ روز', freezes: 'یخ‌های زنجیره', freezeHelp: 'یخ، زنجیره‌ات را در روزی که جا می‌اندازی نگه می‌دارد. خودش مصرف می‌شود.', buyFreeze: 'خرید یخ · {n} سکه',
       noteFrozen: 'یخ، روزهای نبودنت را پوشش داد. زنجیره‌ات سالم است.', noteLost: 'زنجیره {n} روزه‌ات تمام شد. با درس بعدی یکی تازه شروع می‌شود.', ok: 'باشه', later: 'بعداً',
       nudge7: 'هفت روز پشت سر هم. پیشرفت تو فقط در همین مرورگر است: پشتیبان بگیر تا گم‌شدن گوشی آن را از بین نبرد، و بازی را به صفحه اصلی گوشی اضافه کن تا مرورگر نگهش دارد.',
@@ -798,7 +806,7 @@ FI.content = (() => {
       name: T('Reality Check', 'واقعیت ریاضی'),
       badge: T('25x rule', 'قاعده ۲۵ برابر'),
       items: [
-        { kind: 'card', id: 's1c1', source: 'section 1, bullet 1',
+        { kind: 'card', id: 's1c1', source: 'section 1, bullet 1', mine: T('{capital} at 5 to 8 percent is about {low} to {high} a year.', '{capital} با بازده ۵ تا ۸ درصد حدود {low} تا {high} در سال می‌شود.'),
           text: T('€40k at a 5 to 8 percent real return is about €2 to 3k a year.',
                   '۴۰ هزار یورو با بازده واقعی ۵–۸٪ ≈ ۲–۳ هزار یورو در سال.') },
         { kind: 'check', id: 's1k1', type: 'tap', source: 's1c1',
@@ -815,9 +823,10 @@ FI.content = (() => {
         { kind: 'card', id: 's1c4', addition: true, cite: 'https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf', source: 'roadmap-facts row 2',
           text: T('The 25x rule is the 4 percent rule from Bengen (1994) and the Trinity study (1998). It was built on US returns, a 30-year horizon and no taxes, so for a European early retiree 25x is a floor, not a target.',
                   'قاعده ۲۵ برابر همان قاعده ۴٪ بنگن (۱۹۹۴) و مطالعه ترینیتی (۱۹۹۸) است. بر پایه بازده آمریکا، افق ۳۰ ساله و بدون مالیات ساخته شده؛ پس برای بازنشسته زودهنگام اروپایی ۲۵ برابر کف است، نه هدف.') },
-        { kind: 'card', id: 's1c5', addition: true, cite: 'docs/research/roadmap-facts.md row 3', source: 'roadmap-facts row 3',
+        { kind: 'card', id: 's1c5', addition: true, cite: 'docs/research/roadmap-facts.md row 3', source: 'roadmap-facts row 3', mine: T('You spend {expenses} a year, so 25x is {target}.', 'سالی {expenses} خرج می‌کنی، پس ۲۵ برابرش {target} می‌شود.'),
           text: T('At 25x, €600k to 1M corresponds to spending €24k to 40k a year. Adjust to your own budget.',
                   'با ۲۵ برابر، ۶۰۰ هزار تا ۱ میلیون یورو یعنی هزینه سالانه ۲۴ تا ۴۰ هزار یورو. با بودجه خودت تنظیم کن.') },
+        { kind: 'widget', id: 's1w2', widget: 'own', asks: ['expenses', 'capital'], source: 'section 1', title: T('Your own numbers', 'عددهای خودت') },
         { kind: 'widget', id: 's1w1', widget: 'sliders', source: 'section 1', title: T('Try the numbers', 'اعداد را امتحان کن') },
         { kind: 'check', id: 's1k3', type: 'tf', source: 's1c3',
           prompt: T('Capital of 10 times annual expenses is enough to live from money from money.', 'سرمایه ۱۰ برابر هزینه سالانه برای زندگی از «پول از پول» کافی است.'), fare: T('Someone who spends €30k a year can live from money from money with €300k of capital.', 'کسی که سالی ۳۰ هزار یورو خرج می‌کند با ۳۰۰ هزار یورو سرمایه می‌تواند از «پول از پول» زندگی کند.'), answer: false },
@@ -1165,7 +1174,7 @@ FI.engine = (() => {
   const SHELF_STATES = ['toread', 'reading', 'read'];
   const LEGACY_BOOK = /^b\d\d(u\d)?$/; // v1 named whole books, v2 named Units; v3 names Lessons (b01c1l1) (ADR-0010)
   // The one list of what survives a reload. store reads it; HYDRATE iterates it (ADR-0003).
-  const DURABLE = ['mode', 'muted', 'coins', 'awarded', 'rings', 'lit', 'farePassed', 'xp', 'run', 'checklists', 'journal', 'habits', 'habitsWeek', 'shelf', 'sliders', 'milestone', 'bookmarks', 'deck', 'reviewed', 'lastBackup', 'notes', 'lastSection', 'earned', 'shards', 'owed', 'streak', 'freezes', 'marks', 'quests', 'nudge7', 'recaps', 'hearts', 'paused', 'days', 'records', 'pathChests', 'colours', 'machine'];
+  const DURABLE = ['mode', 'muted', 'coins', 'awarded', 'rings', 'lit', 'farePassed', 'xp', 'run', 'checklists', 'journal', 'habits', 'habitsWeek', 'shelf', 'sliders', 'milestone', 'bookmarks', 'deck', 'reviewed', 'lastBackup', 'notes', 'lastSection', 'earned', 'shards', 'owed', 'streak', 'freezes', 'marks', 'quests', 'nudge7', 'recaps', 'hearts', 'paused', 'days', 'records', 'pathChests', 'colours', 'machine', 'mine'];
 
   const initial = () => ({
     mode: 'EN', muted: false,
@@ -1174,6 +1183,7 @@ FI.engine = (() => {
     returns: [], fare: null, fareAttempt: 0, run: null,
     coins: 0, awarded: {}, rings: {}, lit: {}, farePassed: {}, xp: 0,
     sliders: { capital: 40000, ret: 5, expenses: 30000 },
+    mine: {}, // issue #49: the player's own values, by key; a key that was never given is absent
     habits: {}, habitsWeek: '', journal: { text: '', reviewDate: '' },
     checklists: { before: [false, false, false], after: [false, false, false] },
     shelf: {}, milestone: false, bookmarks: [], deck: {}, reviewed: null, lastBackup: null, notes: {}, lastSection: null,
@@ -1285,6 +1295,18 @@ FI.engine = (() => {
   const HEART_MAX = 5;
   const HEART_MS = 4 * 60 * 60 * 1000; // one heart returns every four hours
   const HEART_PRICE = 30; // one missing heart; about what one Lesson earns
+  // ---- Issue #49: the player's own values. A Lesson asks for one where its source asks the reader to work with their own figure.
+  const MINE = { name: 'text', capital: 'money', expenses: 'money', fuMoney: 'money' };
+  const MINE_TEXT_MAX = 40; const MINE_MONEY_MAX = 1e12;
+  const isMine = (key, v) => (MINE[key] === 'text' ? typeof v === 'string' && v.length > 0 && v.length <= MINE_TEXT_MAX : MINE[key] === 'money' && Number.isInteger(v) && v >= 0 && v <= MINE_MONEY_MAX);
+  // What follows from the values held. A fact whose inputs are missing is absent, so a line that needs it is not shown.
+  function ownFacts(s) {
+    const m = s.mine; const f = { ...m };
+    if (m.capital !== undefined) { f.low = Math.round(m.capital * 0.05); f.high = Math.round(m.capital * 0.08); }
+    if (m.expenses !== undefined) f.target = m.expenses * 25;
+    if (m.capital !== undefined && m.expenses > 0) f.months = Math.floor(m.capital / (m.expenses / 12));
+    return f;
+  }
   // Coins buy a full refill only: the player pays for every missing heart at once.
   const heartRefillPrice = (s) => (HEART_MAX - s.hearts.n) * HEART_PRICE;
   const HEART_SAFE = 3; // the first three Lessons cost no hearts
@@ -1436,6 +1458,7 @@ FI.engine = (() => {
     run: (v) => v === null || (isMap(v) && isText(v.stationId) && isCount(v.pos)),
     checklists: mapOf(listOf(isFlag)), journal: mapOf(isText), habits: mapOf(listOf(isFlag)), habitsWeek: isText,
     shelf: mapOf(isText), sliders: mapOf(isCount),
+    mine: (v) => isMap(v) && Object.keys(v).every((k) => isMine(k, v[k])),
     bookmarks: listOf((b) => isMap(b) && isText(b.stationId) && isText(b.cardId) && (b.text === undefined || isPair(b.text))),
     deck: mapOf((e) => isMap(e) && isText(e.stationId) && isText(e.cardId) && isPair(e.text) && isCheck(e.check) && isCount(e.box) && isCount(e.due) && isFlag(e.missed) && isFlag(e.marked)),
     reviewed: (v) => v === null || (isMap(v) && isCount(v.day) && isCount(v.n)),
@@ -1922,6 +1945,14 @@ FI.engine = (() => {
         s.events.push('chest');
         return s;
       }
+      case 'SET_MINE': { // an empty value forgets the key
+        const { key, value } = action.value || {};
+        if (!MINE[key]) return s;
+        const raw = typeof value === 'string' ? value.trim() : value;
+        const v = MINE[key] === 'text' ? String(raw === undefined || raw === null ? '' : raw).slice(0, MINE_TEXT_MAX) : raw === '' || raw === null || raw === undefined ? '' : Math.round(Number(raw));
+        if (v === '') delete s.mine[key]; else if (isMine(key, v)) s.mine[key] = v;
+        return s;
+      }
       case 'SET_SLIDER': {
         const { key, value } = action.value || {};
         if (['capital', 'ret', 'expenses'].includes(key) && Number.isFinite(+value)) s.sliders[key] = +value;
@@ -1976,7 +2007,7 @@ FI.engine = (() => {
     const st = reduce(initial(), { type: 'HYDRATE', value: { ...data, run: null } }, content);
     return { xp: st.xp, coins: st.coins, lit: Object.keys(st.lit).filter((k) => st.lit[k]).length, deck: Object.keys(st.deck).length, notes: Object.keys(st.notes).length };
   };
-  return { initial, reduce, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, CHEST, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, machineIncome };
+  return { initial, reduce, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, CHEST, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, MINE, ownFacts, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, machineIncome };
 })();
 </script>
 
@@ -2533,6 +2564,7 @@ FI.render = (() => {
       <section class="panel"><p class="kicker">${t('records', s.mode)}</p>${recordsPanel(s)}</section>
       <section class="panel"><p class="kicker">${t('badges', s.mode)} · ${num(earned.length, s.mode)}</p>${badges}</section>
       <section class="panel"><p class="kicker">${t('colours', s.mode)}</p>${coloursPanel(s)}</section>
+      <section class="panel"><p class="kicker">${t('ownTitle', s.mode)}</p>${ownWidget(s, content)}</section>
       <section class="panel"><p class="kicker">${t('settings', s.mode)}</p>
         <div class="setrow"><span>${t('language', s.mode)}</span>${modeGroup(s)}</div>
         <div class="setrow"><span>${t('sound', s.mode)}</span><button class="footbtn" ${A({ type: 'TOGGLE_MUTE' })} aria-pressed="${!s.muted}">${s.muted ? ICONS.muted : ICONS.sound}<span>${s.muted ? t('mute', s.mode) : t('unmute', s.mode)}</span></button></div>
@@ -2574,6 +2606,23 @@ FI.render = (() => {
       return `<td><button class="cell ${on ? 'on' : ''}" ${A({ type: 'TOGGLE_HABIT', value: { habit: h.id, day: d, week } })} aria-pressed="${!!on}" aria-label="${esc(h.label.en)} ${t('d' + d, s.mode)}">${on ? ICONS.check : ''}</button></td>`;
     }).join('')}</tr>`).join('');
     return `<div class="widget habits" data-widget="habits"><p class="kicker">${t('habitsWeek', s.mode)} · ${esc(week)}</p><table class="habitgrid">${head}${rows}</table></div>`;
+  }
+  // Issue #49. The lines that follow from the player's own values; money is shown with the euro sign.
+  const ownFactsHtml = (s) => { const f = FI.engine.ownFacts(s); return (f.target !== undefined ? `<p>${tf(s, 'ownTarget', { target: f.target })}</p>` : '') + (f.months !== undefined ? `<p>${tf(s, 'ownMonths', { months: f.months })}</p>` : ''); };
+  // A Card's own line: its `mine` text with {key} filled from the player's values. Not shown while one of its keys is missing.
+  function ownLine(s, item) {
+    if (!item.mine) return '';
+    const f = FI.engine.ownFacts(s); const mode = one(s.mode); let missing = false;
+    const text = esc(item.mine[mode === 'FA' ? 'fa' : 'en']).replace(/\{(\w+)\}/g, (_, k) => { if (f[k] === undefined) { missing = true; return ''; } return typeof f[k] === 'number' ? (k === 'months' ? num(f[k], mode) : '€' + num(f[k], mode)) : esc(f[k]); });
+    return missing ? '' : `<p class="ownline" ${mode === 'FA' ? 'dir="rtl" lang="fa"' : 'dir="ltr" lang="en"'}><span>${t('ownYours', s.mode)}</span>${text}</p>`;
+  }
+  // The fields for the player's own values: the ones a Lesson item asks for, or all of them on the Profile.
+  function ownWidget(s, content, inRun, item) {
+    const E = FI.engine; const keys = (item && item.asks) || Object.keys(E.MINE);
+    const label = { name: 'ownName', capital: 'ownCapital', expenses: 'ownExpenses', fuMoney: 'ownFuMoney' };
+    const rows = keys.map((k) => { const v = s.mine[k]; const money = E.MINE[k] === 'money';
+      return `<label class="ownrow"><span>${t(label[k], s.mode)}</span><input type="text" data-mine="${k}" ${money ? 'inputmode="numeric" maxlength="13" dir="ltr"' : 'maxlength="40" autocomplete="off" dir="auto"'} value="${v === undefined ? '' : esc(String(v))}"></label>`; }).join('');
+    return `<div class="widget own" data-widget="own">${rows}<div class="ownfacts" aria-live="polite">${ownFactsHtml(s)}</div><p class="help">${t('ownHelp', s.mode)}</p></div>`;
   }
   function journalWidget(s, content) {
     return `<div class="widget journal" data-widget="journal">
@@ -2635,7 +2684,7 @@ FI.render = (() => {
       <div class="shelfgrid">${shelfGrid(s, content)}</div>
     </div>`;
   }
-  const WIDGET_FN = { sliders: slidersWidget, habits: habitsWidget, journal: journalWidget, checklist: checklistWidget, shelf: shelfWidget };
+  const WIDGET_FN = { sliders: slidersWidget, habits: habitsWidget, journal: journalWidget, checklist: checklistWidget, shelf: shelfWidget, own: ownWidget };
 
   function toolsScreen(s, content) {
     const st = content.station(s.stationId);
@@ -2760,14 +2809,14 @@ FI.render = (() => {
     const mark = `<button class="markbtn ${marked ? 'on' : ''}" ${A({ type: 'TOGGLE_BOOKMARK', value: { stationId: st.id, cardId: item.id } })} aria-pressed="${marked}" aria-label="${marked ? t('bookmarked', s.mode) : t('bookmark', s.mode)}" title="${marked ? t('bookmarked', s.mode) : t('bookmark', s.mode)}">${marked ? ICONS.bookmarkOn : ICONS.bookmark}</button>`;
     return `<section class="panel card${item.callout ? ' callout' : ''}">
       <p class="kicker">${st.book ? (item.frame ? t('whyMatters', s.mode) : pair(st.name, one(s.mode))) : pair(st.name, one(s.mode))}${chip}${mark}</p>
-      <p class="ctext">${body}</p>${add}
+      <p class="ctext">${body}</p>${ownLine(s, item)}${add}
       <div class="actions one">${flip.replace('btn soft wide', 'btn soft')}
         <button class="btn primary${flip ? '' : ' wide'}" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button>
       </div>
     </section>`;
   }
   function widgetPanel(s, content, item, st) {
-    return `<section class="panel"><p class="kicker">${pair(item.title, one(s.mode))}</p>${WIDGET_FN[item.widget](s, content, true)}
+    return `<section class="panel"><p class="kicker">${pair(item.title, one(s.mode))}</p>${WIDGET_FN[item.widget](s, content, true, item)}
       <div class="actions"><button class="btn primary wide" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div></section>`;
   }
   function checkPanel(s, content, k, st) {
@@ -3026,6 +3075,7 @@ FI.render = (() => {
       showPop(root);
       return;
     }
+    if (action.type === 'SET_MINE') { const o = root.querySelector('.ownfacts'); if (o) o.innerHTML = ownFactsHtml(s); return; }
     if (action.type === 'SET_SLIDER') {
       const v = s.sliders; const m = s.mode;
       const set = (k, val) => { const el = root.querySelector(`[data-out="${k}"]`); if (el) el.textContent = val; };
@@ -3128,6 +3178,7 @@ FI.render = (() => {
     root.addEventListener('input', (e) => {
       const el = e.target;
       if (el.matches('[data-slider]')) dispatch({ type: 'SET_SLIDER', value: { key: el.getAttribute('data-slider'), value: el.value }, silent: true });
+      else if (el.matches('[data-mine]')) { const k = el.getAttribute('data-mine'); dispatch({ type: 'SET_MINE', value: { key: k, value: FI.engine.MINE[k] === 'money' ? el.value.replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x06F0).replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660).replace(/\D/g, '') : el.value }, silent: true }); }
       else if (el.matches('[data-search]')) dispatch({ type: 'UI_SEARCH', value: el.value });
       else if (el.matches('[data-find]')) { clearTimeout(findTimer); findTimer = setTimeout(() => dispatch({ type: 'UI_FIND', value: el.value }), 140); }
       else if (el.matches('[data-restore-text]')) dispatch({ type: 'UI_RESTORE_TEXT', value: el.value });
@@ -3285,7 +3336,7 @@ FI.fx = (() => {
   }
 
   // Every move the player makes answers back: a click, a tick in the hand, a few sparks.
-  const QUIET = ['SET_SLIDER', 'UI_SEARCH', 'UI_FIND', 'UI_FOUND', 'UI_RESTORE_TEXT', 'UI_RESTORE_FILE', 'SET_JOURNAL', 'SET_NOTE'];
+  const QUIET = ['SET_SLIDER', 'SET_MINE', 'UI_SEARCH', 'UI_FIND', 'UI_FOUND', 'UI_RESTORE_TEXT', 'UI_RESTORE_FILE', 'SET_JOURNAL', 'SET_NOTE'];
   function tap(action, state) {
     if (!action || action.silent || QUIET.includes(action.type)) return;
     if (!state.muted) SOUNDS.tap();

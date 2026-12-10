@@ -25,6 +25,8 @@ export const RANK_SHARE = 0.45;
 export const RANK_MIN_SET = 6;
 export const LANGS = ['en', 'fa'];
 const wellFormedTap = (k) => k.type === 'tap' && Array.isArray(k.options) && k.options.length >= 3 && k.options.every(isPair) && Number.isInteger(k.answer) && k.answer >= 0 && k.answer < k.options.length;
+// The player's own values a book item may ask for (issue #49). Keep in step with MINE in the engine.
+const OWN_KEYS = ['name', 'capital', 'expenses', 'fuMoney'];
 // How the correct option of one tap Check compares in length with the wrong ones, in one language.
 // Returns { spread: the options differ too much, rank: 'longest' | 'shortest' | 'between' (ties count as between) }.
 export function lengthSignal(check, lang = 'en') {
@@ -110,6 +112,7 @@ export function validateBook(b, errs) {
         uniq(it.id, lid);
         if (it.kind === 'card') {
           if (!isPair(it.text)) errs.push(`${it.id}: text must be {en, fa}`);
+          if (it.mine !== undefined && !isPair(it.mine)) errs.push(`${it.id}: mine must be {en, fa}`);
           else {
             if (sentences(it.text.en) > 2) errs.push(`${it.id}: en text has ${sentences(it.text.en)} sentences, max 2`);
             if (it.text.en.length > 220) errs.push(`${it.id}: en text ${it.text.en.length} chars, max 220`);
@@ -137,7 +140,10 @@ export function validateBook(b, errs) {
               it.options.forEach((o, i) => { if (!isPair(o)) errs.push(`${it.id}: option ${i} must be {en, fa}`); else if (src && !appearsIn(o.en, src.text.en)) errs.push(`${it.id}: option "${o.en}" is not worded in source card ${it.source}`); });
             }
           } else errs.push(`${it.id}: type must be tap, tf or order`);
-        } else errs.push(`${lid} item ${idx}: kind must be card or check`);
+        } else if (it.kind === 'widget' && it.widget === 'own') { // issue #49: asks the player for their own values
+          if (!isPair(it.title)) errs.push(`${it.id}: title must be {en, fa}`);
+          if (!Array.isArray(it.asks) || !it.asks.length || it.asks.some((k) => !OWN_KEYS.includes(k))) errs.push(`${it.id}: asks must list keys from ${OWN_KEYS.join(', ')}`);
+        } else errs.push(`${lid} item ${idx}: kind must be card, check or the own-values widget`);
       });
     });
   });
