@@ -17,6 +17,16 @@ beforeAll(() => {
   root = { innerHTML: '', querySelector: () => null, querySelectorAll: () => [] };
 });
 
+const atOwn = () => {
+  let s = R(E.initial(), { type: 'OPEN_STATION', value: 's1' });
+  let guard = 60;
+  while (!(s.phase === 'widget' && FI.content.item('s1', s.current).widget === 'own') && guard-- > 0) {
+    const k = FI.content.item('s1', s.current);
+    s = R(s, s.phase === 'check' ? { type: 'ANSWER', value: k.answer } : { type: 'CONTINUE' });
+  }
+  return s;
+};
+
 describe('Holding the values', () => {
   it('starts empty and is saved with the progress', () => {
     expect(E.initial().mine).toEqual({});
@@ -31,8 +41,8 @@ describe('Holding the values', () => {
   });
 
   it('forgets a key when the field is emptied', () => {
-    let s = set(set(E.initial(), 'fuMoney', '9000'), 'name', 'Sam');
-    s = set(set(s, 'fuMoney', ''), 'name', '   ');
+    let s = set(set(E.initial(), 'capital', '9000'), 'name', 'Sam');
+    s = set(set(s, 'capital', ''), 'name', '   ');
     expect(s.mine).toEqual({});
   });
 
@@ -40,7 +50,8 @@ describe('Holding the values', () => {
     let s = set(E.initial(), 'salary', '10');
     s = set(s, 'capital', -5);
     s = set(s, 'expenses', 1e13);
-    s = set(s, 'fuMoney', 'lots');
+    s = set(s, 'capital', 'lots');
+    s = set(s, 'fuMoney', 9000); // dropped: the F-You number is the months the capital covers
     expect(s.mine).toEqual({});
   });
 
@@ -69,16 +80,6 @@ describe('What follows from them', () => {
 });
 
 describe('What the player sees', () => {
-  const atOwn = () => {
-    let s = R(E.initial(), { type: 'OPEN_STATION', value: 's1' });
-    let guard = 60;
-    while (!(s.phase === 'widget' && FI.content.item('s1', s.current).widget === 'own') && guard-- > 0) {
-      const k = FI.content.item('s1', s.current);
-      s = R(s, s.phase === 'check' ? { type: 'ANSWER', value: k.answer } : { type: 'CONTINUE' });
-    }
-    return s;
-  };
-
   it('the first Lesson asks for yearly spending and capital, and Continue skips it', () => {
     let s = atOwn();
     const out = html(s);
@@ -92,7 +93,8 @@ describe('What the player sees', () => {
 
   it('shows the player their own number once the spending is given', () => {
     const out = html(set(atOwn(), 'expenses', '24000'));
-    expect(out).toContain('value="24000"');
+    expect(out).toContain('data-own-out="expenses">€24,000<');
+    expect(out).toContain(`value="${E.mineStop('expenses', 24000)}"`);
     expect(out).toContain('€600,000');
   });
 
@@ -105,15 +107,53 @@ describe('What the player sees', () => {
   });
 
   it('a name with markup in it is shown as text', () => {
-    const s = { ...R(E.initial(), { type: 'OPEN_PROFILE' }), mine: { name: '<b>x</b>' } };
-    const out = html(s);
+    const out = html({ ...E.initial(), mine: { name: '<b>x</b>' } }); // the onboarding questions hold the name
     expect(out).toContain('value="&lt;b&gt;x&lt;/b&gt;"');
     expect(out).not.toContain('<b>x</b>');
   });
 
-  it('the Profile holds every value', () => {
-    const out = html(R(E.initial(), { type: 'OPEN_PROFILE' }));
-    for (const k of Object.keys(E.MINE)) expect(out).toContain(`data-mine="${k}"`);
+  it('the Profile does not hold the values: they are asked inside a Lesson', () => {
+    const out = html({ ...R(E.initial(), { type: 'OPEN_PROFILE' }), mine: { capital: 5000 } });
+    expect(out).not.toContain('data-widget="own"');
+    expect(out).not.toContain('data-mine="capital"');
+  });
+});
+
+describe('Setting a value on the slider', () => {
+  it('the stops are round figures from zero to the top, finer where amounts are small', () => {
+    const l = E.mineLadder('expenses');
+    expect(l[0]).toBe(0);
+    expect(l[l.length - 1]).toBe(200000);
+    expect(l.slice(0, 4)).toEqual([0, 500, 1000, 1500]);
+    expect(l.includes(24000) && l.includes(55000) && l.includes(150000)).toBe(true);
+    expect(E.mineLadder('capital')[E.mineLadder('capital').length - 1]).toBe(2000000);
+    expect(l.every((v, i) => i === 0 || v > l[i - 1])).toBe(true);
+  });
+
+  it('an untouched slider rests at a starting place and holds no value', () => {
+    const out = html(atOwn());
+    expect(out).toContain(`data-mine="expenses" min="0" max="${E.mineLadder('expenses').length - 1}" step="1" value="${E.mineStop('expenses', E.MINE_START.expenses)}"`);
+    expect(out).toContain('Drag to set');
+    expect(out).not.toContain('Clear');
+  });
+
+  it('the two buttons move one stop; the first tap takes the starting place', () => {
+    const step = (s, dir) => R(s, { type: 'STEP_MINE', value: { key: 'expenses', dir } });
+    let s = step(atOwn(), 1);
+    expect(s.mine.expenses).toBe(E.MINE_START.expenses);
+    s = step(s, 1);
+    expect(s.mine.expenses).toBe(25000);
+    s = step(step(s, -1), -1);
+    expect(s.mine.expenses).toBe(23000);
+    expect(step({ ...s, mine: { expenses: 0 } }, -1).mine.expenses).toBe(0);
+    expect(step({ ...s, mine: { expenses: 200000 } }, 1).mine.expenses).toBe(200000);
+    expect(R(s, { type: 'STEP_MINE', value: { key: 'name', dir: 1 } }).mine).toEqual(s.mine);
+  });
+
+  it('a held value can be cleared from the step', () => {
+    const s = set(atOwn(), 'expenses', 24000);
+    expect(html(s)).toContain('Clear');
+    expect(set(s, 'expenses', '').mine).toEqual({});
   });
 });
 
@@ -123,14 +163,22 @@ describe('The F-You Money Lesson', () => {
 
   it('asks for the F-You number right after the Card that tells the reader to write it down', () => {
     const at = items.findIndex((i) => i.id === 'b02c1l3p12');
-    expect(items[at + 1]).toMatchObject({ kind: 'widget', widget: 'own', asks: ['fuMoney', 'expenses', 'capital'] });
+    expect(items[at + 1]).toMatchObject({ kind: 'widget', widget: 'own', asks: ['capital', 'expenses'] });
   });
 
-  it('every key a book item asks for or fills is a known one', () => {
-    const facts = Object.keys(E.ownFacts({ mine: { name: 'a', capital: 1, expenses: 1, fuMoney: 1 } }));
-    for (const it of items) {
-      for (const k of it.asks || []) expect(Object.keys(E.MINE)).toContain(k);
-      for (const text of Object.values(it.mine || {})) for (const m of text.matchAll(/\{(\w+)\}/g)) expect(facts).toContain(m[1]);
+  it('every key any book item asks for or fills is a known one, and every own-values step has a title', () => {
+    const facts = Object.keys(E.ownFacts({ mine: { name: 'a', capital: 1, expenses: 1 } }));
+    const dir = new URL('../content/books/v3/', import.meta.url);
+    let seen = 0;
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+      const bk = JSON.parse(fs.readFileSync(new URL(file, dir), 'utf8'));
+      for (const it of bk.circles.flatMap((c) => c.lessons.flatMap((l) => l.items))) {
+        if (it.widget === 'own') { seen += 1; expect(it.title && it.title.en && it.title.fa, it.id).toBeTruthy(); }
+        for (const k of it.asks || []) expect(E.MINE[k], it.id).toBe('money');
+        for (const lang of ['en', 'fa']) if (it.mine) { seen += 1; for (const m of it.mine[lang].matchAll(/\{(\w+)\}/g)) expect(facts, it.id).toContain(m[1]); }
+        if (it.mine) expect([...it.mine.en.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort(), it.id).toEqual([...it.mine.fa.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort());
+      }
     }
+    expect(seen).toBeGreaterThan(10);
   });
 });

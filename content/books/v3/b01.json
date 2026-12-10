@@ -41,10 +41,24 @@
             {
               "kind": "card",
               "id": "b01c1l1p1",
+              "mine": {
+                "en": "You bring {capital}, so habits matter more for you than any spreadsheet.",
+                "fa": "تو {capital} داری؛ پس برای تو هم عادت‌ها از هر جدولی مهم‌ترند."
+              },
               "frame": true,
               "text": {
                 "en": "This Lesson distils the Introduction and chapter 1, No One's Crazy: money is a behaviour skill, not a maths skill. For an engineer moving to the Netherlands with about €40k, habits matter more than any spreadsheet.",
                 "fa": "این درس مقدمه و فصل ۱، «هیچ‌کس دیوانه نیست»، را خلاصه می‌کند: پول مهارتی رفتاری است، نه ریاضی. برای مهندسی که با حدود ۴۰ هزار یورو به هلند می‌رود، عادت‌ها مهم‌تر از هر spreadsheet هستند."
+              }
+            },
+            {
+              "kind": "widget",
+              "id": "b01c1l1w1",
+              "widget": "own",
+              "asks": ["capital", "expenses"],
+              "title": {
+                "en": "Your own numbers",
+                "fa": "عددهای خودت"
               }
             },
             {
@@ -489,6 +503,10 @@
             {
               "kind": "card",
               "id": "b01c1l3p1",
+              "mine": {
+                "en": "With {capital} and decades ahead, time is your biggest lever.",
+                "fa": "با {capital} و چند دهه پیش رو، زمان بزرگ‌ترین اهرم توست."
+              },
               "frame": true,
               "text": {
                 "en": "This Lesson distils chapter 4, Confounding Compounding: why time beats brilliance. For an engineer with €40k and decades of earning ahead, this is the chapter that makes boring index investing exciting.",
@@ -643,6 +661,10 @@
             {
               "kind": "card",
               "id": "b01c1l3p11",
+              "mine": {
+                "en": "At 5 to 8 percent, your {capital} adds about {low} to {high} in a year. The years you stay invested decide the rest.",
+                "fa": "با بازده ۵ تا ۸ درصد، {capital} تو در یک سال حدود {low} تا {high} اضافه می‌کند. بقیه را سال‌هایی که سرمایه‌گذار می‌مانی تعیین می‌کند."
+              },
               "text": {
                 "en": "For you: €40k in a global index ETF at a modest real return, left alone for decades, depends far less on the return than on how many of those years you actually stay invested through every scare.",
                 "fa": "برای تو: ۴۰ هزار یورو در یک ETF شاخصی جهانی با بازده واقعیِ متوسط، که دهه‌ها دست‌نخورده بماند، بسیار کمتر به نرخ بازده بستگی دارد و بسیار بیشتر به اینکه در چند سال از آن سال‌ها واقعاً، با هر ترسی، سرمایه‌گذار بمانی."
@@ -876,6 +898,10 @@
             {
               "kind": "card",
               "id": "b01c2l1p11",
+              "mine": {
+                "en": "Decide what share of your {capital} never goes into one bet.",
+                "fa": "تصمیم بگیر چه سهمی از {capital} تو هرگز وارد یک شرط‌بندی واحد نشود."
+              },
               "text": {
                 "en": "Startup equity is Housel's getting-wealthy skill: risk and optimism. Your index core is the staying-wealthy skill, so decide before you sign what share of your €40k never goes into one bet.",
                 "fa": "سهام استارتاپ همان مهارت «ثروتمند شدن» Housel است: ریسک و خوش‌بینی. هستهٔ شاخصی‌ات مهارت «ثروتمند ماندن» است، پس پیش از امضا تصمیم بگیر چه سهمی از ۴۰ هزار یورویت هرگز وارد یک شرط‌بندی واحد نشود."
@@ -1170,6 +1196,10 @@
             {
               "kind": "card",
               "id": "b01c2l3p1",
+              "mine": {
+                "en": "Your savings rate decides how fast your {capital} becomes independence.",
+                "fa": "نرخ پس‌اندازت تعیین می‌کند {capital} تو چقدر زود به استقلال برسد."
+              },
               "frame": true,
               "text": {
                 "en": "This Lesson distils chapter 10, Save Money: the lever most under your control. It matters because your savings rate, not your stock picks, decides how fast €40k becomes ownership and independence.",

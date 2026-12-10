@@ -238,9 +238,17 @@ bdi.nw { white-space: nowrap; }
 .srow { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; margin: 12px 0 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .srow output { font-weight: 700; color: var(--text); }
 /* issue #49: the player's own values */
-.ownrow { display: grid; gap: 6px; margin: 12px 0 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
-.ownrow input { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; }
-.ownrow input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ownrow { display: grid; gap: 6px; margin: 14px 0 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.ownhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ownval { font-family: var(--hud-font); font-size: 26px; font-weight: 700; color: var(--accent-strong); font-variant-numeric: tabular-nums; text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); }
+.ownval.unset { font-family: inherit; font-size: 14px; color: var(--muted); text-shadow: none; }
+.ownctl { display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; align-items: center; }
+.ownctl input[type=range] { width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; accent-color: var(--accent); }
+.ownstep { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 22px; font-weight: 700; cursor: pointer; }
+.ownstep:active { transform: scale(.94); border-color: var(--accent); }
+.ownclear { justify-self: end; min-height: 32px; font-size: 13px; }
+.ownrow input[type=text] { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; font-weight: 600; }
+.ownrow input[type=text]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .ownfacts p, .ownline { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--accent-strong); }
 .ownline span { margin-inline-end: 6px; font-size: 12px; color: var(--muted); }
 /* #51 onboarding; .onbdone keeps the buttons in reach */
@@ -729,7 +737,7 @@ FI.content = (() => {
       streak: 'Streak', streakDays: '{n} day streak', streakBest: 'Best: {n}', streakKeep: 'One Lesson or one Review a day keeps it going.', streakMilestone: '{n} days in a row. That is a habit.', streakNow: 'Streak: {n}.',
       lv0: 'Saver', lv1: 'Planner', lv2: 'Investor', lv3: 'Owner', lv4: 'Compounder', lv5: 'Allocator', lv6: 'Independent', level: 'Level', levelN: 'Level {n}', levelUp: 'Level up', levelTo: '{n} XP to the next level', levelTop: 'The top level', weekNow: 'This week', weekThen: 'Last week by this day', weekAhead: '{n} XP ahead of last week', weekBehind: '{n} XP behind last week', weekEven: 'Level with last week', records: 'Records', recLessons: 'Most Lessons in a day', recWeek: 'Best week, XP', recCards: 'Most Review Cards in a week', pathChest: 'Circle chest', pathChestLocked: 'Finish this Circle to open its chest', pathChestDone: 'Opened', colours: 'Path colours', coloursHelp: 'Five shards make one colour. A clean Lesson gives a shard.', shardsHave: '{n} of 5 shards', colNeon: 'Neon', colGold: 'Gold', colRose: 'Rose', colViolet: 'Violet', colLime: 'Lime', colourGet: 'Get', colourUse: 'Use', colourOn: 'In use',
       hearts: 'Hearts', heartsOutTitle: 'Out of hearts', heartsTitle: 'Hearts', heartsInfo: 'You have {n} of 5 hearts.', heartsRule: 'A wrong answer in a new Lesson costs a heart. Review and replay never do.', heartNext: 'Next heart in', heartsTomorrow: 'All five return tomorrow.', heartsFull: 'Your hearts are full.', heartReview: 'Finish a Review', heartReplay: 'Replay an old Lesson', heartBuy: 'Refill all hearts · {n} Coins', heartPlus: '+1', heartsLeft: 'Hearts left', heartNoReview: 'No Card is due today', heartNoReplay: 'No Lesson passed yet', heartsClose: 'Close',
-      ownTitle: 'Your own numbers', ownHelp: 'Saved on this device only. Lessons use them next to the example figures. Leave a field empty to skip it.', ownName: 'Your name', ownCapital: 'Your capital today, in €', ownExpenses: 'What you spend in a year, in €', ownFuMoney: 'Your F-You Money number, in €', ownTarget: '25 times your yearly spending: €{target}. That is your own number.', ownMonths: 'Your capital covers {months} months of your spending.', ownYours: 'For you',
+      ownTitle: 'Your own numbers', ownHelp: 'Saved on this device only. Continue skips it.', ownName: 'Your name', ownCapital: 'Your capital today', ownExpenses: 'What you spend in a year', ownDrag: 'Drag to set', ownLess: 'Less', ownMore: 'More', ownClear: 'Clear', ownTarget: '25 times your yearly spending: €{target}. That is your own number.', ownMonths: 'Your capital covers {months} months of your spending.', ownYours: 'For you',
       onbTitle: 'Make the Path yours', onbHelp: 'Your answers set the order of the books. Every book stays open. Change the answers on the Profile.', onbLevel: 'How much do you know about money?', onbLikes: 'What do you want to learn first? Pick any.', onbGo: 'Show my Path', onbSkip: 'Skip', onbPanel: 'Your Path order', onbChange: 'Change my answers', onbNone: 'The books are in the standard order.', onbFirst: 'First for you:', onbLast: 'What you already know comes last.',
       onbL_new: 'I am new to it', onbL_saver: 'I save and budget', onbL_investor: 'I already invest', onbT_mindset: 'Money mindset', onbT_index: 'Index investing', onbT_business: 'Reading a business', onbT_startup: 'Startups and ownership', onbT_habits: 'Habits and focus',
       last7: 'The last 7 days', weekLabel: 'This week of your streak: {n} of 7 days done', freezes: 'Streak freezes', freezeHelp: 'A freeze saves your streak on a day you miss. It is used by itself.', buyFreeze: 'Buy a freeze · {n} Coins',
@@ -788,7 +796,7 @@ FI.content = (() => {
       streak: 'زنجیره', streakDays: 'زنجیره {n} روزه', streakBest: 'بهترین: {n}', streakKeep: 'هر روز یک درس یا یک مرور آن را نگه می‌دارد.', streakMilestone: '{n} روز پشت سر هم. این یک عادت است.', streakNow: 'زنجیره: {n}.',
       lv0: 'پس‌اندازکننده', lv1: 'برنامه‌ریز', lv2: 'سرمایه‌گذار', lv3: 'مالک', lv4: 'مرکب‌ساز', lv5: 'تخصیص‌دهنده', lv6: 'مستقل', level: 'سطح', levelN: 'سطح {n}', levelUp: 'سطح بالاتر', levelTo: '{n} امتیاز تا سطح بعد', levelTop: 'بالاترین سطح', weekNow: 'این هفته', weekThen: 'هفته پیش تا همین روز', weekAhead: '{n} امتیاز جلوتر از هفته پیش', weekBehind: '{n} امتیاز عقب‌تر از هفته پیش', weekEven: 'برابر با هفته پیش', records: 'رکوردها', recLessons: 'بیشترین درس در یک روز', recWeek: 'بهترین هفته، امتیاز', recCards: 'بیشترین کارت مرور در یک هفته', pathChest: 'صندوق حلقه', pathChestLocked: 'این حلقه را تمام کن تا صندوقش باز شود', pathChestDone: 'باز شد', colours: 'رنگ‌های مسیر', coloursHelp: 'پنج تکه یک رنگ می‌سازد. درس بدون خطا یک تکه می‌دهد.', shardsHave: '{n} تکه از ۵ تکه', colNeon: 'نئون', colGold: 'طلایی', colRose: 'صورتی', colViolet: 'بنفش', colLime: 'لیمویی', colourGet: 'بگیر', colourUse: 'استفاده', colourOn: 'در حال استفاده',
       hearts: 'قلب‌ها', heartsOutTitle: 'قلب نداری', heartsTitle: 'قلب‌ها', heartsInfo: '{n} قلب از ۵ قلب داری.', heartsRule: 'جواب غلط در درس تازه یک قلب کم می‌کند. مرور و تکرار درس قدیمی هیچ‌وقت قلب کم نمی‌کنند.', heartNext: 'قلب بعدی تا', heartsTomorrow: 'فردا هر پنج قلب برمی‌گردد.', heartsFull: 'قلب‌هایت پر است.', heartReview: 'یک مرور را تمام کن', heartReplay: 'یک درس قدیمی را دوباره برو', heartBuy: 'پر کردن همه قلب‌ها · {n} سکه', heartPlus: '+۱', heartsLeft: 'قلب مانده', heartNoReview: 'امروز کارتی برای مرور نیست', heartNoReplay: 'هنوز درسی نگذرانده‌ای', heartsClose: 'بستن',
-      ownTitle: 'عددهای خودت', ownHelp: 'فقط روی همین دستگاه ذخیره می‌شود. درس‌ها آن‌ها را کنار عددهای نمونه نشان می‌دهند. هر خانه را می‌توانی خالی بگذاری.', ownName: 'نام تو', ownCapital: 'سرمایه امروزت، به یورو', ownExpenses: 'خرج یک سالت، به یورو', ownFuMoney: 'عدد «پول استقلال» تو، به یورو', ownTarget: '۲۵ برابر خرج سالانه‌ات: {target} یورو. این عدد خودِ توست.', ownMonths: 'سرمایه‌ات {months} ماه از خرجت را پوشش می‌دهد.', ownYours: 'برای تو',
+      ownTitle: 'عددهای خودت', ownHelp: 'فقط روی همین دستگاه ذخیره می‌شود. با «ادامه» رد می‌شوی.', ownName: 'نام تو', ownCapital: 'سرمایه امروزت', ownExpenses: 'خرج یک سالت', ownDrag: 'بکش تا تنظیم شود', ownLess: 'کمتر', ownMore: 'بیشتر', ownClear: 'پاک کن', ownTarget: '۲۵ برابر خرج سالانه‌ات: {target} یورو. این عدد خودِ توست.', ownMonths: 'سرمایه‌ات {months} ماه از خرجت را پوشش می‌دهد.', ownYours: 'برای تو',
       onbTitle: 'مسیر را مال خودت کن', onbHelp: 'جواب‌هایت ترتیب کتاب‌ها را تعیین می‌کند. همه کتاب‌ها باز می‌مانند. جواب‌ها در نمایه عوض می‌شوند.', onbLevel: 'چقدر با پول آشنایی؟', onbLikes: 'اول چه چیزی یاد بگیری؟ هر چندتا خواستی انتخاب کن.', onbGo: 'مسیرم را نشان بده', onbSkip: 'رد شو', onbPanel: 'ترتیب مسیر تو', onbChange: 'تغییر جواب‌ها', onbNone: 'کتاب‌ها به ترتیب استاندارد هستند.', onbFirst: 'اول برای تو:', onbLast: 'چیزهایی که بلدی آخر می‌آیند.',
       onbL_new: 'تازه‌کارم', onbL_saver: 'پس‌انداز و بودجه دارم', onbL_investor: 'از قبل سرمایه‌گذاری می‌کنم', onbT_mindset: 'ذهنیت پول', onbT_index: 'سرمایه‌گذاری شاخصی', onbT_business: 'فهم کسب‌وکار', onbT_startup: 'استارتاپ و مالکیت', onbT_habits: 'عادت و تمرکز',
       last7: '۷ روز گذشته', weekLabel: 'این هفته از زنجیره‌ات: {n} روز از ۷ روز', freezes: 'یخ‌های زنجیره', freezeHelp: 'یخ، زنجیره‌ات را در روزی که جا می‌اندازی نگه می‌دارد. خودش مصرف می‌شود.', buyFreeze: 'خرید یخ · {n} سکه',
@@ -1319,7 +1327,12 @@ FI.engine = (() => {
   const HEART_MS = 4 * 60 * 60 * 1000; // one heart returns every four hours
   const HEART_PRICE = 30; // one missing heart; about what one Lesson earns
   // ---- Issue #49: the player's own values, asked where a source tells the reader to use their own figure.
-  const MINE = { name: 'text', capital: 'money', expenses: 'money', fuMoney: 'money' };
+  const MINE = { name: 'text', capital: 'money', expenses: 'money' };
+  // A money value is set on a slider. Its stops are round figures, finer where amounts are small.
+  const MINE_TOP = { capital: 2000000, expenses: 200000 }; const MINE_START = { capital: 20000, expenses: 24000 };
+  const mineLadder = (key) => { const out = [0]; let v = 0; while (v < MINE_TOP[key]) { v += v < 10000 ? 500 : v < 50000 ? 1000 : v < 200000 ? 5000 : v < 500000 ? 10000 : 50000; out.push(v); } return out; };
+  // The stop nearest to a value, as a place on the slider.
+  const mineStop = (key, v) => { const l = mineLadder(key); let at = 0; for (let i = 1; i < l.length; i++) if (Math.abs(l[i] - v) < Math.abs(l[at] - v)) at = i; return at; };
   const MINE_TEXT_MAX = 40; const MINE_MONEY_MAX = 1e12;
   const isMine = (key, v) => (MINE[key] === 'text' ? typeof v === 'string' && v.length > 0 && v.length <= MINE_TEXT_MAX : MINE[key] === 'money' && Number.isInteger(v) && v >= 0 && v <= MINE_MONEY_MAX);
   // What follows from the values held. A fact with a missing input is absent.
@@ -1985,6 +1998,14 @@ FI.engine = (() => {
       case 'OPEN_ONBOARD':
         s.onboardOpen = true;
         return s;
+      case 'STEP_MINE': { // one stop up or down from the value held, or from the slider's starting place
+        const { key, dir } = action.value || {};
+        if (MINE[key] !== 'money' || (dir !== 1 && dir !== -1)) return s;
+        const l = mineLadder(key);
+        const at = s.mine[key] === undefined ? mineStop(key, MINE_START[key]) : mineStop(key, s.mine[key]) + dir;
+        s.mine[key] = l[Math.max(0, Math.min(l.length - 1, at))];
+        return s;
+      }
       case 'SET_MINE': { // an empty value forgets the key
         const { key, value } = action.value || {};
         if (!MINE[key]) return s;
@@ -2047,7 +2068,7 @@ FI.engine = (() => {
     const st = reduce(initial(), { type: 'HYDRATE', value: { ...data, run: null } }, content);
     return { xp: st.xp, coins: st.coins, lit: Object.keys(st.lit).filter((k) => st.lit[k]).length, deck: Object.keys(st.deck).length, notes: Object.keys(st.notes).length };
   };
-  return { initial, reduce, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, CHEST, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, MINE, ownFacts, TOPICS, KNOWN, orderedSections, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, machineIncome };
+  return { initial, reduce, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, CHEST, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, MINE, MINE_START, mineLadder, mineStop, ownFacts, TOPICS, KNOWN, orderedSections, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, machineIncome };
 })();
 </script>
 
@@ -2627,7 +2648,6 @@ FI.render = (() => {
       <section class="panel"><p class="kicker">${t('records', s.mode)}</p>${recordsPanel(s)}</section>
       <section class="panel"><p class="kicker">${t('badges', s.mode)} · ${num(earned.length, s.mode)}</p>${badges}</section>
       <section class="panel"><p class="kicker">${t('colours', s.mode)}</p>${coloursPanel(s)}</section>
-      <section class="panel"><p class="kicker">${t('ownTitle', s.mode)}</p>${ownWidget(s, content)}</section>
       <section class="panel"><p class="kicker">${t('onbPanel', s.mode)}</p><p class="help">${orderNote(s) || t('onbNone', s.mode)}</p><div class="actions"><button class="btn soft wide" ${A({ type: 'OPEN_ONBOARD' })}>${t('onbChange', s.mode)}</button></div></section>
       <section class="panel"><p class="kicker">${t('settings', s.mode)}</p>
         <div class="setrow"><span>${t('language', s.mode)}</span>${modeGroup(s)}</div>
@@ -2680,12 +2700,17 @@ FI.render = (() => {
     const text = esc(item.mine[mode === 'FA' ? 'fa' : 'en']).replace(/\{(\w+)\}/g, (_, k) => { if (f[k] === undefined) { missing = true; return ''; } return typeof f[k] === 'number' ? (k === 'months' ? num(f[k], mode) : '€' + num(f[k], mode)) : esc(f[k]); });
     return missing ? '' : `<p class="ownline" ${mode === 'FA' ? 'dir="rtl" lang="fa"' : 'dir="ltr" lang="en"'}><span>${t('ownYours', s.mode)}</span>${text}</p>`;
   }
-  // The fields for the player's own values: the ones a Lesson item asks for, or all of them on the Profile.
+  // The step a Lesson takes to ask for the player's own values: one slider per value, a large readout, and one stop at a time on the two buttons.
+  const ownShown = (s, k) => (s.mine[k] === undefined ? t('ownDrag', s.mode) : '€' + num(s.mine[k], s.mode));
   function ownWidget(s, content, inRun, item) {
-    const E = FI.engine; const keys = (item && item.asks) || Object.keys(E.MINE);
-    const label = { name: 'ownName', capital: 'ownCapital', expenses: 'ownExpenses', fuMoney: 'ownFuMoney' };
-    const rows = keys.map((k) => { const v = s.mine[k]; const money = E.MINE[k] === 'money';
-      return `<label class="ownrow"><span>${t(label[k], s.mode)}</span><input type="text" data-mine="${k}" ${money ? 'inputmode="numeric" maxlength="13" dir="ltr"' : 'maxlength="40" autocomplete="off" dir="auto"'} value="${v === undefined ? '' : esc(String(v))}"></label>`; }).join('');
+    const E = FI.engine; const keys = ((item && item.asks) || []).filter((k) => E.MINE[k] === 'money');
+    const label = { capital: 'ownCapital', expenses: 'ownExpenses' };
+    const rows = keys.map((k) => { const set = s.mine[k] !== undefined; const l = E.mineLadder(k); const at = E.mineStop(k, set ? s.mine[k] : E.MINE_START[k]);
+      return `<div class="ownrow"><div class="ownhead"><span id="own-${k}">${t(label[k], s.mode)}</span><output class="ownval${set ? '' : ' unset'}" data-own-out="${k}">${ownShown(s, k)}</output></div>
+        <div class="ownctl"><button class="ownstep" ${A({ type: 'STEP_MINE', value: { key: k, dir: -1 } })} aria-label="${t('ownLess', s.mode)}">\u2212</button>
+          <input type="range" data-mine="${k}" min="0" max="${l.length - 1}" step="1" value="${at}" aria-labelledby="own-${k}" dir="ltr">
+          <button class="ownstep" ${A({ type: 'STEP_MINE', value: { key: k, dir: 1 } })} aria-label="${t('ownMore', s.mode)}">+</button></div>
+        ${set ? `<button class="linkish ownclear" ${A({ type: 'SET_MINE', value: { key: k, value: '' } })}>${t('ownClear', s.mode)}</button>` : ''}</div>`; }).join('');
     return `<div class="widget own" data-widget="own">${rows}<div class="ownfacts" aria-live="polite">${ownFactsHtml(s)}</div><p class="help">${t('ownHelp', s.mode)}</p></div>`;
   }
   function journalWidget(s, content) {
@@ -3139,7 +3164,12 @@ FI.render = (() => {
       showPop(root);
       return;
     }
-    if (action.type === 'SET_MINE') { const o = root.querySelector('.ownfacts'); if (o) o.innerHTML = ownFactsHtml(s); return; }
+    if (action.type === 'SET_MINE') { // the slider is being dragged: only the readout and the lines under it change
+      const k = action.value && action.value.key; const out = root.querySelector(`[data-own-out="${k}"]`);
+      if (out) { out.textContent = ownShown(s, k); out.classList.toggle('unset', s.mine[k] === undefined); }
+      const o = root.querySelector('.ownfacts'); if (o) o.innerHTML = ownFactsHtml(s);
+      return;
+    }
     if (action.type === 'SET_SLIDER') {
       const v = s.sliders; const m = s.mode;
       const set = (k, val) => { const el = root.querySelector(`[data-out="${k}"]`); if (el) el.textContent = val; };
@@ -3242,7 +3272,7 @@ FI.render = (() => {
     root.addEventListener('input', (e) => {
       const el = e.target;
       if (el.matches('[data-slider]')) dispatch({ type: 'SET_SLIDER', value: { key: el.getAttribute('data-slider'), value: el.value }, silent: true });
-      else if (el.matches('[data-mine]')) { const k = el.getAttribute('data-mine'); dispatch({ type: 'SET_MINE', value: { key: k, value: FI.engine.MINE[k] === 'money' ? el.value.replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x06F0).replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660).replace(/\D/g, '') : el.value }, silent: true }); }
+      else if (el.matches('[data-mine]')) { const k = el.getAttribute('data-mine'); dispatch({ type: 'SET_MINE', value: { key: k, value: el.type === 'range' ? FI.engine.mineLadder(k)[+el.value] : el.value }, silent: true }); }
       else if (el.matches('[data-search]')) dispatch({ type: 'UI_SEARCH', value: el.value });
       else if (el.matches('[data-find]')) { clearTimeout(findTimer); findTimer = setTimeout(() => dispatch({ type: 'UI_FIND', value: el.value }), 140); }
       else if (el.matches('[data-restore-text]')) dispatch({ type: 'UI_RESTORE_TEXT', value: el.value });
