@@ -1,0 +1,940 @@
+{
+  "id": "b30",
+  "title": "Good to Great",
+  "author": {
+    "en": "Jim Collins",
+    "fa": "Jim Collins"
+  },
+  "year": 2001,
+  "edition": {
+    "en": "1st edition, 2001",
+    "fa": "ویراست اول، ۲۰۰۱"
+  },
+  "stage": 3,
+  "must": false,
+  "why": {
+    "en": "What companies that went from good to great did",
+    "fa": "شرکت‌هایی که از خوب به عالی رسیدند چه کردند"
+  },
+  "badge": {
+    "en": "Hedgehog and Flywheel",
+    "fa": "جوجه‌تیغی و چرخ‌طیار"
+  },
+  "tier": "low",
+  "complexity": 3,
+  "circles": [
+    {
+      "id": "b30c1",
+      "title": {
+        "en": "From good to great, and its limits",
+        "fa": "از خوب به عالی، و مرزهایش"
+      },
+      "lessons": [
+        {
+          "id": "b30c1l1",
+          "title": {
+            "en": "The study and Level 5 Leadership",
+            "fa": "پژوهش و رهبری سطح ۵"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b30c1l1p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils the study behind the book and its chapter on Level 5 Leadership. It matters because a founder building a small AI product should know what the research claims and how it was done.",
+                "fa": "این درس پژوهش پشت کتاب و فصل رهبری سطح ۵ (Level 5 Leadership) را خلاصه می‌کند. مهم است چون بنیان‌گذاری که یک محصول کوچک AI می‌سازد باید بداند این پژوهش چه ادعایی دارد و چطور انجام شده است."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l1p2",
+              "text": {
+                "en": "Collins sums up his starting point in one line: good is the enemy of great. Settling for good, he argues, is a main reason so few companies, and so few lives, ever become great.",
+                "fa": "Collins نقطهٔ شروعش را در یک جمله خلاصه می‌کند: خوب دشمن عالی است. به نظر او، راضی شدن به «خوب» یکی از دلیل‌های اصلی است که شرکت‌ها و زندگی‌های کمی عالی می‌شوند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l1p3",
+              "text": {
+                "en": "Collins and his research team ran a five-year project. Of 1,435 companies that had appeared on the Fortune 500, only 11 made the cut.",
+                "fa": "Collins و گروه پژوهشی‌اش یک پروژهٔ پنج‌ساله انجام دادند. از ۱٬۴۳۵ شرکتی که در فهرست Fortune 500 آمده بودند، فقط ۱۱ شرکت از صافی گذشتند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l1k1",
+              "type": "tap",
+              "source": "b30c1l1p3",
+              "prompt": {
+                "en": "How many companies made the final cut of the study?",
+                "fa": "چند شرکت از صافی نهایی پژوهش گذشتند؟"
+              },
+              "fare": {
+                "en": "Of the 1,435 Fortune 500 names screened, how many made the cut?",
+                "fa": "از ۱٬۴۳۵ نام Fortune 500 که بررسی شدند، چندتا از صافی گذشتند؟"
+              },
+              "options": [
+                {
+                  "en": "50 companies",
+                  "fa": "۵۰ شرکت"
+                },
+                {
+                  "en": "11 companies",
+                  "fa": "۱۱ شرکت"
+                },
+                {
+                  "en": "143 companies",
+                  "fa": "۱۴۳ شرکت"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l1p4",
+              "text": {
+                "en": "A company counted only if, after a turning point the book calls the transition point, its stock returns beat the market by at least three times over the next 15 years.",
+                "fa": "یک شرکت فقط وقتی حساب می‌شد که بعد از نقطهٔ عطفی که کتاب آن را نقطهٔ گذار (transition point) می‌نامد، بازده سهامش در ۱۵ سال بعد دست‌کم سه برابر بازار می‌شد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l1p5",
+              "text": {
+                "en": "The 11 averaged returns 6.9 times the market over those 15 years. Each was paired with a comparison company with similar traits that could have made the leap but did not.",
+                "fa": "این ۱۱ شرکت در آن ۱۵ سال به‌طور میانگین ۶٫۹ برابر بازار بازده داشتند. هر کدام با یک شرکت مقایسه جفت شد که ویژگی‌های مشابهی داشت و می‌توانست جهش کند اما نکرد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l1k2",
+              "type": "tf",
+              "source": "b30c1l1p5",
+              "prompt": {
+                "en": "The study compared each great company with a similar company that did not make the leap.",
+                "fa": "پژوهش هر شرکت عالی را با شرکتی مشابه مقایسه کرد که جهش نکرد."
+              },
+              "fare": {
+                "en": "Every good-to-great company in the study had a matched rival that stayed merely good.",
+                "fa": "هر شرکت «از خوب به عالی» در پژوهش یک رقیب جفت‌شده داشت که فقط خوب ماند."
+              },
+              "answer": true
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l1p6",
+              "text": {
+                "en": "The pairs included Kimberly-Clark against Scott Paper, Kroger against A&P, and Gillette against Warner-Lambert.",
+                "fa": "از جمله این جفت‌ها: Kimberly-Clark در برابر Scott Paper، Kroger در برابر A&P و Gillette در برابر Warner-Lambert."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l1p7",
+              "text": {
+                "en": "The first finding is Level 5 Leadership: a mix of personal humility and indomitable will. A Level 5 leader aims their ambition at the company and the work, not at themselves.",
+                "fa": "نخستین یافته رهبری سطح ۵ است: ترکیبی از فروتنی شخصی و اراده‌ای شکست‌ناپذیر. رهبر سطح ۵ جاه‌طلبی‌اش را به سمت شرکت و کار می‌برد، نه به سمت خودش."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l1k3",
+              "type": "tap",
+              "source": "b30c1l1p7",
+              "prompt": {
+                "en": "What mix defines a Level 5 leader?",
+                "fa": "چه ترکیبی رهبر سطح ۵ را تعریف می‌کند؟"
+              },
+              "fare": {
+                "en": "Which pair of traits does Collins put at the heart of Level 5?",
+                "fa": "Collins کدام دو ویژگی را در دل سطح ۵ می‌گذارد؟"
+              },
+              "options": [
+                {
+                  "en": "Charisma and a famous name",
+                  "fa": "جذابیت و نامی پرآوازه"
+                },
+                {
+                  "en": "Talent and a high salary",
+                  "fa": "استعداد و حقوق بالا"
+                },
+                {
+                  "en": "Humility and will",
+                  "fa": "فروتنی و اراده"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l1p8",
+              "text": {
+                "en": "Level 5 sits at the top of a ladder. Level 1 is individual skill, Level 2 team skill, Level 3 managing, and Level 4 leadership as usually understood.",
+                "fa": "سطح ۵ بالای یک نردبان است. سطح ۱ مهارت فردی است، سطح ۲ مهارت تیمی، سطح ۳ مدیریت و سطح ۴ رهبری به معنای رایجش."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l1p9",
+              "text": {
+                "en": "Darwin Smith, a shy in-house lawyer, became CEO of Kimberly-Clark in 1971. He sold its traditional paper mills, even the one in Kimberly, Wisconsin, and put the money into brands like Huggies and Kleenex.",
+                "fa": "Darwin Smith، وکیل داخلی کم‌حرف شرکت، در ۱۹۷۱ مدیرعامل Kimberly-Clark شد. او کارخانه‌های سنتی کاغذ را فروخت، حتی کارخانهٔ شهر Kimberly در Wisconsin را، و پولش را در برندهایی مثل Huggies و Kleenex گذاشت."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l1p10",
+              "text": {
+                "en": "Wall Street derided the move. In time the company beat Procter & Gamble in six of eight product categories and came to own its old rival, Scott Paper.",
+                "fa": "وال‌استریت این کار را مسخره کرد. با گذشت زمان، شرکت در شش دسته از هشت دستهٔ محصول از Procter & Gamble جلو زد و رقیب قدیمی‌اش Scott Paper را هم مالک شد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l1k4",
+              "type": "tf",
+              "source": "b30c1l1p9",
+              "prompt": {
+                "en": "Darwin Smith sold Kimberly-Clark's consumer brands to keep its paper mills.",
+                "fa": "Darwin Smith برندهای مصرفی Kimberly-Clark را فروخت تا کارخانه‌های کاغذ را نگه دارد."
+              },
+              "fare": {
+                "en": "Smith kept the old mills and let go of brands such as Kleenex.",
+                "fa": "Smith کارخانه‌های قدیمی را نگه داشت و برندهایی مثل Kleenex را کنار گذاشت."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l1p11",
+              "text": {
+                "en": "When things go well, a Level 5 leader looks out the window and gives the credit to others. When results are poor, they look in the mirror and take the blame.",
+                "fa": "وقتی کارها خوب پیش می‌رود، رهبر سطح ۵ از پنجره بیرون را نگاه می‌کند و اعتبار را به دیگران می‌دهد. وقتی نتیجه بد است، در آینه نگاه می‌کند و مسئولیت را می‌پذیرد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l1p12",
+              "text": {
+                "en": "Applied to you: in a small startup the founder is often the whole leadership team. The book asks whether that ambition serves the company or the founder.",
+                "fa": "برای تو: در یک استارتاپ کوچک، بنیان‌گذار اغلب کل تیم رهبری است. کتاب می‌پرسد این جاه‌طلبی در خدمت شرکت است یا در خدمت خود بنیان‌گذار."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l1k5",
+              "type": "tap",
+              "source": "b30c1l1p11",
+              "prompt": {
+                "en": "Where does a Level 5 leader look when results are poor?",
+                "fa": "رهبر سطح ۵ وقتی نتیجه بد است به کجا نگاه می‌کند؟"
+              },
+              "fare": {
+                "en": "To find who is responsible for a failure, a Level 5 leader looks where?",
+                "fa": "رهبر سطح ۵ برای یافتن مسئول یک شکست به کجا نگاه می‌کند؟"
+              },
+              "options": [
+                {
+                  "en": "Out the window",
+                  "fa": "به پنجره"
+                },
+                {
+                  "en": "In the mirror",
+                  "fa": "به آینه"
+                },
+                {
+                  "en": "At the market",
+                  "fa": "به بازار"
+                }
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "b30c1l2",
+          "title": {
+            "en": "First Who, and the brutal facts",
+            "fa": "اول «چه کسی»، و واقعیت‌های تلخ"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b30c1l2p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils the chapters First Who, Then What and Confront the Brutal Facts. It matters because a startup is shaped by its first people and by how honestly it hears bad news.",
+                "fa": "این درس فصل‌های «اول چه کسی، بعد چه چیزی» (First Who, Then What) و «با واقعیت‌های تلخ روبه‌رو شو» (Confront the Brutal Facts) را خلاصه می‌کند. مهم است چون یک استارتاپ را آدم‌های اولش و صداقتش در شنیدن خبر بد شکل می‌دهند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l2p2",
+              "text": {
+                "en": "Collins found that these leaders first got the right people on the bus and the wrong people off it. Only then did they decide where to drive it.",
+                "fa": "Collins دید که این رهبران اول آدم‌های درست را سوار اتوبوس کردند و آدم‌های نادرست را پیاده. فقط بعد از آن تصمیم گرفتند اتوبوس را به کجا ببرند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l2p3",
+              "text": {
+                "en": "They thought first about who and then about what, with the right people in the right seats. Starting with who makes it easier to change direction later.",
+                "fa": "آن‌ها اول به «چه کسی» فکر کردند و بعد به «چه چیزی»، با آدم‌های درست روی صندلی‌های درست. شروع از «چه کسی» تغییر مسیر در آینده را آسان‌تر می‌کند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l2k1",
+              "type": "tap",
+              "source": "b30c1l2p3",
+              "prompt": {
+                "en": "What do these leaders settle first?",
+                "fa": "این رهبران اول چه چیزی را روشن می‌کنند؟"
+              },
+              "fare": {
+                "en": "Before choosing a direction, what did the leaders in the study decide?",
+                "fa": "رهبران پژوهش پیش از انتخاب مسیر، دربارهٔ چه چیزی تصمیم گرفتند؟"
+              },
+              "options": [
+                {
+                  "en": "Where the bus goes",
+                  "fa": "مقصد اتوبوس"
+                },
+                {
+                  "en": "Who is on the bus",
+                  "fa": "سرنشینان اتوبوس"
+                },
+                {
+                  "en": "How fast it drives",
+                  "fa": "سرعت اتوبوس"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l2p4",
+              "text": {
+                "en": "Collins writes that great vision without great people is irrelevant. The right people, he found, do the right things whatever the incentive system.",
+                "fa": "Collins می‌نویسد چشم‌انداز بزرگ بدون آدم‌های بزرگ بی‌ربط است. به گفتهٔ او، آدم‌های درست، هر نظام تشویقی که باشد، کار درست را می‌کنند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l2k2",
+              "type": "tf",
+              "source": "b30c1l2p4",
+              "prompt": {
+                "en": "Collins says the right incentive system turns the wrong people into the right ones.",
+                "fa": "Collins می‌گوید نظام تشویقی درست، آدم‌های نادرست را به آدم‌های درست تبدیل می‌کند."
+              },
+              "fare": {
+                "en": "In the book, clever pay schemes are what make people do the right things.",
+                "fa": "در کتاب، طرح‌های زیرکانهٔ پرداخت است که آدم‌ها را به کار درست وامی‌دارد."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l2p5",
+              "text": {
+                "en": "The next chapter says to confront the brutal facts of your current reality. The companies that made the leap built a climate where the truth is heard.",
+                "fa": "فصل بعد می‌گوید با واقعیت‌های تلخ وضعیت فعلی‌ات روبه‌رو شو. شرکت‌هایی که جهش کردند فضایی ساختند که در آن حقیقت شنیده می‌شود."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l2p6",
+              "text": {
+                "en": "Collins's own discussion guide asks about red flag mechanisms and a leader's ratio of questions to statements. Asking more than telling helps the truth come up.",
+                "fa": "راهنمای گفت‌وگوی خود Collins دربارهٔ سازوکارهای «پرچم قرمز» (red flag) و نسبت پرسش به گزاره در حرف‌های یک رهبر می‌پرسد. بیشتر پرسیدن تا گفتن کمک می‌کند حقیقت رو شود."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l2k3",
+              "type": "tap",
+              "source": "b30c1l2p6",
+              "prompt": {
+                "en": "Which ratio does the guide ask a leader to look at?",
+                "fa": "راهنما از رهبر می‌خواهد به کدام نسبت نگاه کند؟"
+              },
+              "fare": {
+                "en": "What balance in a leader's speech does Collins's guide ask about?",
+                "fa": "راهنمای Collins دربارهٔ کدام توازن در حرف‌های رهبر می‌پرسد؟"
+              },
+              "options": [
+                {
+                  "en": "Hires to firings",
+                  "fa": "استخدام به اخراج"
+                },
+                {
+                  "en": "Questions to statements",
+                  "fa": "پرسش به گزاره"
+                },
+                {
+                  "en": "Revenue to staff",
+                  "fa": "درآمد به نفر"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l2p7",
+              "text": {
+                "en": "Admiral Jim Stockdale was the highest-ranking US officer held in the Hanoi Hilton prison camp in the Vietnam War, from 1965 to 1973. He was tortured over twenty times.",
+                "fa": "دریاسالار Jim Stockdale بالاترین افسر آمریکایی در اردوگاه اسیران Hanoi Hilton در جنگ ویتنام بود، از ۱۹۶۵ تا ۱۹۷۳. او بیش از بیست بار شکنجه شد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l2p8",
+              "text": {
+                "en": "Stockdale told Collins the prisoners who did not make it were the optimists. They said, 'We're going to be out by Christmas,' and lost hope as each date passed.",
+                "fa": "Stockdale به Collins گفت اسیرانی که زنده نماندند، خوش‌بین‌ها بودند. آن‌ها می‌گفتند «تا کریسمس بیرون می‌آییم» و با گذشتن هر موعد، امیدشان را از دست می‌دادند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l2k4",
+              "type": "tf",
+              "source": "b30c1l2p8",
+              "prompt": {
+                "en": "Stockdale said the optimists were the prisoners most likely to make it home.",
+                "fa": "Stockdale گفت خوش‌بین‌ها بیشترین شانس را برای بازگشت به خانه داشتند."
+              },
+              "fare": {
+                "en": "In Stockdale's account, those who kept naming a release date did best.",
+                "fa": "در روایت Stockdale، کسانی که مدام برای آزادی تاریخ تعیین می‌کردند بهتر از همه دوام آوردند."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l2p9",
+              "text": {
+                "en": "The Stockdale Paradox: keep unwavering faith that you will prevail in the end, and at the same time confront the most brutal facts of your current reality.",
+                "fa": "تناقض Stockdale (Stockdale Paradox): ایمانی تزلزل‌ناپذیر داشته باش که در پایان پیروز می‌شوی، و همزمان با تلخ‌ترین واقعیت‌های وضعیت فعلی‌ات روبه‌رو شو."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l2k5",
+              "type": "tap",
+              "source": "b30c1l2p9",
+              "prompt": {
+                "en": "What two things does the Stockdale Paradox hold together?",
+                "fa": "تناقض Stockdale کدام دو چیز را کنار هم نگه می‌دارد؟"
+              },
+              "fare": {
+                "en": "Which pair must be kept at once, by the Stockdale Paradox?",
+                "fa": "طبق تناقض Stockdale، کدام دو چیز باید همزمان حفظ شوند؟"
+              },
+              "options": [
+                {
+                  "en": "Hope for a date and patience",
+                  "fa": "امید به یک تاریخ و صبر"
+                },
+                {
+                  "en": "Faith and brutal facts",
+                  "fa": "ایمان و واقعیت تلخ"
+                },
+                {
+                  "en": "Optimism and a fixed deadline",
+                  "fa": "خوش‌بینی و یک موعد ثابت"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l2p10",
+              "text": {
+                "en": "Stockdale warned never to confuse that faith with the discipline to face the facts. The two are different, and both are needed.",
+                "fa": "Stockdale هشدار داد که آن ایمان را هرگز با انضباطِ روبه‌رو شدن با واقعیت‌ها یکی نگیری. این دو با هم فرق دارند و هر دو لازم‌اند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l2p11",
+              "text": {
+                "en": "Applied to you: the roadmap's quarterly net-worth log is one way to face the brutal facts of your own numbers. The faith side is its long goal of 25 times your yearly spending.",
+                "fa": "برای تو: گزارش فصلی دارایی خالص در نقشهٔ راه یکی از راه‌های روبه‌رو شدن با واقعیت‌های تلخ عددهای خودت است. طرف ایمان، هدف بلندمدت آن است: ۲۵ برابر هزینهٔ سالانه‌ات."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l2p12",
+              "text": {
+                "en": "For a startup, First Who points to the first co-founders and hires before the product is final. The roadmap writes down who is on the bus in a cap table with vesting.",
+                "fa": "برای یک استارتاپ، «اول چه کسی» یعنی هم‌بنیان‌گذاران و استخدام‌های اول، پیش از نهایی شدن محصول. نقشهٔ راه سرنشینان اتوبوس را در یک cap table با vesting می‌نویسد."
+              }
+            }
+          ]
+        },
+        {
+          "id": "b30c1l3",
+          "title": {
+            "en": "The Hedgehog Concept and a culture of discipline",
+            "fa": "مفهوم جوجه‌تیغی و فرهنگ انضباط"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b30c1l3p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils the chapters on the Hedgehog Concept and the Culture of Discipline. It matters because a small AI product has room for one clear focus, not ten.",
+                "fa": "این درس فصل‌های مفهوم جوجه‌تیغی (Hedgehog Concept) و فرهنگ انضباط (Culture of Discipline) را خلاصه می‌کند. مهم است چون یک محصول کوچک AI جا برای یک تمرکز روشن دارد، نه ده تا."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l3p2",
+              "text": {
+                "en": "The name comes from Isaiah Berlin's essay The Hedgehog and the Fox, after an ancient Greek parable. The fox knows many things, but the hedgehog knows one big thing.",
+                "fa": "این نام از جستار Isaiah Berlin با عنوان The Hedgehog and the Fox می‌آید که بر یک تمثیل یونان باستان بنا شده است. روباه چیزهای زیادی می‌داند، اما جوجه‌تیغی یک چیز بزرگ می‌داند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l3p3",
+              "text": {
+                "en": "The Hedgehog Concept sits where three circles overlap: what you are deeply passionate about, what you can be the best in the world at, and what best drives your economic engine.",
+                "fa": "مفهوم جوجه‌تیغی جایی است که سه دایره روی هم می‌افتند: آنچه عمیقاً به آن علاقه داری، آنچه می‌توانی در آن بهترینِ جهان باشی، و آنچه موتور اقتصادی‌ات را بهتر از همه می‌چرخاند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l3k1",
+              "type": "tap",
+              "source": "b30c1l3p3",
+              "prompt": {
+                "en": "Which of these is one of the three circles?",
+                "fa": "کدام یک از این‌ها یکی از سه دایره است؟"
+              },
+              "fare": {
+                "en": "Pick the item that belongs to the Hedgehog Concept's three circles.",
+                "fa": "گزینه‌ای را انتخاب کن که جزو سه دایرهٔ مفهوم جوجه‌تیغی است."
+              },
+              "options": [
+                {
+                  "en": "What your rivals are best at",
+                  "fa": "آنچه رقیبانت در آن بهترین‌اند"
+                },
+                {
+                  "en": "What best drives your economic engine",
+                  "fa": "آنچه موتور اقتصادی‌ات را می‌چرخاند"
+                },
+                {
+                  "en": "What the market likes this year",
+                  "fa": "آنچه بازار امسال دوست دارد"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l3p4",
+              "text": {
+                "en": "Being the best in the world is not a goal or a wish here. It is a sober understanding of what you can, and cannot, be the best at.",
+                "fa": "بهترینِ جهان بودن اینجا هدف یا آرزو نیست. فهمی واقع‌بینانه است از اینکه در چه چیزی می‌توانی، و در چه چیزی نمی‌توانی، بهترین باشی."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l3p5",
+              "text": {
+                "en": "For the economic engine, Collins asks for one denominator, a single profit per X. For Walgreens it was profit per customer visit.",
+                "fa": "برای موتور اقتصادی، Collins یک مخرج می‌خواهد: یک «سود به ازای X». برای Walgreens این مخرج سود به ازای هر مراجعهٔ مشتری بود."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l3k2",
+              "type": "tf",
+              "source": "b30c1l3p5",
+              "prompt": {
+                "en": "Walgreens's denominator was profit per customer visit.",
+                "fa": "مخرج Walgreens سود به ازای هر مراجعهٔ مشتری بود."
+              },
+              "fare": {
+                "en": "The one ratio Walgreens steered by was the profit on each customer visit.",
+                "fa": "تنها نسبتی که Walgreens با آن مسیرش را تعیین می‌کرد، سود هر مراجعهٔ مشتری بود."
+              },
+              "answer": true
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l3p6",
+              "text": {
+                "en": "Collins calls that idea the E=mc2 of how Walgreens made money. Decisions about stores and customers could then be judged against one number.",
+                "fa": "Collins این ایده را E=mc2 شیوهٔ پول درآوردن Walgreens می‌نامد. آن‌وقت تصمیم‌ها دربارهٔ فروشگاه‌ها و مشتریان با یک عدد سنجیده می‌شد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l3p7",
+              "text": {
+                "en": "A culture of discipline starts with disciplined people, then disciplined thought, then disciplined action. Collins describes it as freedom within a framework of responsibilities.",
+                "fa": "فرهنگ انضباط با آدم‌های منضبط شروع می‌شود، بعد فکر منضبط، بعد عمل منضبط. Collins آن را آزادی در چارچوبی از مسئولیت‌ها توصیف می‌کند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l3k3",
+              "type": "order",
+              "source": "b30c1l3p7",
+              "prompt": {
+                "en": "Put the three parts of a culture of discipline in order.",
+                "fa": "سه بخش فرهنگ انضباط را به ترتیب بچین."
+              },
+              "fare": {
+                "en": "Arrange these from where discipline starts to where it ends.",
+                "fa": "این‌ها را از جایی که انضباط شروع می‌شود تا جایی که تمام می‌شود مرتب کن."
+              },
+              "options": [
+                {
+                  "en": "Disciplined action",
+                  "fa": "عمل منضبط"
+                },
+                {
+                  "en": "Disciplined people",
+                  "fa": "آدم‌های منضبط"
+                },
+                {
+                  "en": "Disciplined thought",
+                  "fa": "فکر منضبط"
+                }
+              ],
+              "answer": [
+                1,
+                2,
+                0
+              ]
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l3p8",
+              "text": {
+                "en": "Collins writes that bureaucracy exists to make up for incompetence and a lack of discipline. With the right people, a company needs far less of it.",
+                "fa": "Collins می‌نویسد دیوان‌سالاری برای جبران بی‌کفایتی و کمبود انضباط به وجود می‌آید. با آدم‌های درست، شرکت به مقدار بسیار کمتری از آن نیاز دارد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l3p9",
+              "text": {
+                "en": "The book also asks for a stop doing list. Work that does not fit the three circles goes on it.",
+                "fa": "کتاب یک فهرست «دیگر نکن» (stop doing list) هم می‌خواهد. کاری که در سه دایره جا نمی‌شود، روی این فهرست می‌رود."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l3k4",
+              "type": "tap",
+              "source": "b30c1l3p9",
+              "prompt": {
+                "en": "What kind of list does the book ask for?",
+                "fa": "کتاب چه نوع فهرستی می‌خواهد؟"
+              },
+              "fare": {
+                "en": "Where does work outside the three circles end up?",
+                "fa": "کاری که بیرون از سه دایره است کجا می‌رود؟"
+              },
+              "options": [
+                {
+                  "en": "A bucket list for life",
+                  "fa": "فهرست آرزوهای زندگی"
+                },
+                {
+                  "en": "A stop doing list",
+                  "fa": "فهرست «دیگر نکن»"
+                },
+                {
+                  "en": "A shopping list",
+                  "fa": "فهرست خریدهای ماه"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l3p10",
+              "text": {
+                "en": "Collins's image for care about detail is rinsing your cottage cheese. His question is which details deserve that care and which are trivial.",
+                "fa": "تصویر Collins برای دقت در جزئیات، آب‌کشیدن پنیر کاتیج است. پرسش او این است که کدام جزئیات ارزش این دقت را دارند و کدام بی‌اهمیت‌اند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l3p11",
+              "text": {
+                "en": "Applied to you: the three circles can be drawn for a person too. Collins's guide asks if your work fits what you love, what you are made for and what you can be paid for.",
+                "fa": "برای تو: سه دایره را برای یک آدم هم می‌شود کشید. راهنمای Collins می‌پرسد آیا کارت با آنچه دوست داری، آنچه برایش ساخته شده‌ای و آنچه برایش پول می‌گیری جور است."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l3k5",
+              "type": "tf",
+              "source": "b30c1l3p11",
+              "prompt": {
+                "en": "Collins's guide says the three circles apply only to companies, never to a person.",
+                "fa": "راهنمای Collins می‌گوید سه دایره فقط برای شرکت‌هاست و هرگز برای یک آدم نیست."
+              },
+              "fare": {
+                "en": "Per the guide, a single person cannot have three circles of their own.",
+                "fa": "طبق راهنما، یک آدم نمی‌تواند سه دایرهٔ خودش را داشته باشد."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l3p12",
+              "text": {
+                "en": "In the roadmap, the small AI product is where the economic circle gets tested, with a first goal of €100 of ownership income. A Hedgehog Concept would name the one profit per X behind it.",
+                "fa": "در نقشهٔ راه، محصول کوچک AI جایی است که دایرهٔ اقتصادی آزموده می‌شود، با نخستین هدف ۱۰۰ یورو درآمد از مالکیت. مفهوم جوجه‌تیغی همان یک «سود به ازای X» را که پشت آن است نام می‌برد."
+              }
+            }
+          ]
+        },
+        {
+          "id": "b30c1l4",
+          "title": {
+            "en": "The flywheel, and what came after the book",
+            "fa": "چرخ‌طیار، و آنچه بعد از کتاب پیش آمد"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b30c1l4p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils the chapters on technology and the flywheel, then what happened to some of the companies after the book. It matters because a strong success story is not proof.",
+                "fa": "این درس فصل‌های فناوری و چرخ‌طیار (flywheel) را خلاصه می‌کند و بعد سرنوشت برخی از شرکت‌ها پس از کتاب را. مهم است چون یک داستان قوی از موفقیت، اثبات نیست."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l4p2",
+              "text": {
+                "en": "Collins found that technology speeds up momentum but never starts it. More than 80 percent of the executives interviewed did not name technology among the top five factors.",
+                "fa": "Collins دید که فناوری شتاب را بیشتر می‌کند اما هرگز آن را آغاز نمی‌کند. بیش از ۸۰ درصد مدیرانی که با آن‌ها مصاحبه شد، فناوری را جزو پنج عامل اصلی نام نبردند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l4p3",
+              "text": {
+                "en": "Technology matters, he writes, but it comes into play only after change has begun. His guide calls it an accelerator of greatness or decline already in progress.",
+                "fa": "به نوشتهٔ او، فناوری مهم است اما فقط بعد از شروع تغییر وارد بازی می‌شود. راهنمایش آن را شتاب‌دهندهٔ عالی شدن یا افولی می‌نامد که از قبل در جریان است."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l4k1",
+              "type": "tf",
+              "source": "b30c1l4p2",
+              "prompt": {
+                "en": "Most executives Collins interviewed named technology as a top-five cause of their leap.",
+                "fa": "بیشتر مدیرانی که Collins با آن‌ها مصاحبه کرد، فناوری را جزو پنج علت اصلی جهششان دانستند."
+              },
+              "fare": {
+                "en": "In the interviews, technology was among the top five factors for most leaders.",
+                "fa": "در مصاحبه‌ها، فناوری برای بیشتر رهبران جزو پنج عامل اصلی بود."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l4p4",
+              "text": {
+                "en": "There was no single defining action, no grand program, no miracle moment. Change came like pushing a huge, heavy flywheel, turn upon turn.",
+                "fa": "هیچ کار تعیین‌کنندهٔ واحد، برنامهٔ بزرگ یا لحظهٔ معجزه‌ای در کار نبود. تغییر مثل هل دادن یک چرخ‌طیار بزرگ و سنگین آمد، دور پشت دور."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l4p5",
+              "text": {
+                "en": "Collins's flywheel is about 30 feet across and weighs about 5,000 pounds. Each push adds to the last, until a point of breakthrough.",
+                "fa": "چرخ‌طیار Collins حدود ۳۰ فوت قطر و حدود ۵٬۰۰۰ پوند وزن دارد. هر هل به هل قبلی اضافه می‌شود تا به نقطهٔ پیشرفت ناگهانی (breakthrough) برسد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l4k2",
+              "type": "tap",
+              "source": "b30c1l4p5",
+              "prompt": {
+                "en": "What brings the flywheel to breakthrough?",
+                "fa": "چه چیزی چرخ‌طیار را به نقطهٔ پیشرفت ناگهانی می‌رساند؟"
+              },
+              "fare": {
+                "en": "How does the heavy wheel finally gain its momentum?",
+                "fa": "چرخ سنگین سرانجام چطور شتاب می‌گیرد؟"
+              },
+              "options": [
+                {
+                  "en": "One big and sudden push",
+                  "fa": "یک هل بزرگ و ناگهانی"
+                },
+                {
+                  "en": "Each push adds to the last",
+                  "fa": "هر هل به هل قبلی افزوده می‌شود"
+                },
+                {
+                  "en": "A new program every year",
+                  "fa": "یک برنامهٔ تازه در هر سال"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l4p6",
+              "text": {
+                "en": "The comparison companies fell into the doom loop. Poor results led to reaction without understanding, then a new direction, again and again, so momentum never built.",
+                "fa": "شرکت‌های مقایسه در «حلقهٔ نابودی» (doom loop) افتادند. نتیجهٔ بد به واکنش بدون فهم می‌رسید، بعد به مسیری تازه، دوباره و دوباره، و شتاب هرگز ساخته نمی‌شد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l4k3",
+              "type": "order",
+              "source": "b30c1l4p6",
+              "prompt": {
+                "en": "Put the steps of the doom loop in order.",
+                "fa": "گام‌های حلقهٔ نابودی را به ترتیب بچین."
+              },
+              "fare": {
+                "en": "Arrange how a comparison company kept losing momentum.",
+                "fa": "ترتیب از دست رفتن شتاب در یک شرکت مقایسه را مرتب کن."
+              },
+              "options": [
+                {
+                  "en": "New direction",
+                  "fa": "مسیر تازه"
+                },
+                {
+                  "en": "Poor results",
+                  "fa": "نتیجهٔ بد"
+                },
+                {
+                  "en": "Reaction without understanding",
+                  "fa": "واکنش بدون فهم"
+                }
+              ],
+              "answer": [
+                1,
+                2,
+                0
+              ]
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l4p7",
+              "text": {
+                "en": "From outside, a flywheel company looks like an overnight change, a headline about a stunning turnaround. Inside, it was a long build-up.",
+                "fa": "از بیرون، شرکتی که چرخ‌طیار دارد مثل تغییری یک‌شبه به نظر می‌رسد، تیتری دربارهٔ یک چرخش خیره‌کننده. از درون، حاصل انباشتی طولانی بود."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l4p8",
+              "text": {
+                "en": "Two of the 11 later failed: Fannie Mae was placed into government conservatorship in September 2008, and Circuit City filed for bankruptcy in November 2008 and closed all its US stores in 2009.",
+                "fa": "دو شرکت از آن ۱۱ شرکت بعدها شکست خوردند: Fannie Mae در سپتامبر ۲۰۰۸ تحت قیمومت دولت (conservatorship) قرار گرفت، و Circuit City در نوامبر ۲۰۰۸ اعلام ورشکستگی کرد و در ۲۰۰۹ همهٔ فروشگاه‌های آمریکایی‌اش را بست."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l4k4",
+              "type": "tap",
+              "source": "b30c1l4p8",
+              "prompt": {
+                "en": "What happened to Fannie Mae in 2008?",
+                "fa": "در ۲۰۰۸ چه بر سر Fannie Mae آمد؟"
+              },
+              "fare": {
+                "en": "Which event hit Fannie Mae, one of the 11, in September 2008?",
+                "fa": "در سپتامبر ۲۰۰۸ چه رویدادی بر Fannie Mae، یکی از آن ۱۱ شرکت، گذشت؟"
+              },
+              "options": [
+                {
+                  "en": "A merger with Kroger",
+                  "fa": "ادغام با Kroger"
+                },
+                {
+                  "en": "A record stock high",
+                  "fa": "رکورد قیمت سهام"
+                },
+                {
+                  "en": "Government conservatorship",
+                  "fa": "قیمومت دولت"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l4p9",
+              "text": {
+                "en": "In July 2008, economist Steven Levitt wrote that a portfolio of the book's companies looked like it would have trailed the S&P 500 since the book came out. Only Nucor, he wrote, had beaten the market by far.",
+                "fa": "در ژوئیهٔ ۲۰۰۸، اقتصاددان Steven Levitt نوشت که سبدی از شرکت‌های کتاب، از زمان انتشارش، احتمالاً از S&P 500 عقب مانده است. به نوشتهٔ او، فقط Nucor با فاصلهٔ زیاد از بازار جلو زده بود."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l4p10",
+              "text": {
+                "en": "In The Halo Effect (2007), Phil Rosenzweig argued that such studies confuse correlation with causation. Strong results colour how a company's culture and leaders are judged, which he calls the halo effect.",
+                "fa": "Phil Rosenzweig در کتاب The Halo Effect (۲۰۰۷) استدلال کرد که این‌گونه پژوهش‌ها همبستگی را با علیت اشتباه می‌گیرند. نتیجه‌های خوب بر داوری دربارهٔ فرهنگ و رهبران شرکت سایه می‌اندازند، که او اسمش را اثر هاله (halo effect) می‌گذارد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b30c1l4k5",
+              "type": "tf",
+              "source": "b30c1l4p10",
+              "prompt": {
+                "en": "Rosenzweig argued that a company's results can colour how its leaders are judged.",
+                "fa": "Rosenzweig استدلال کرد که نتیجه‌های یک شرکت می‌تواند داوری دربارهٔ رهبرانش را رنگ بزند."
+              },
+              "fare": {
+                "en": "By the halo effect, good numbers can make a firm's leaders look better than they are.",
+                "fa": "طبق اثر هاله، عددهای خوب می‌توانند رهبران یک شرکت را بهتر از آنچه هستند نشان دهند."
+              },
+              "answer": true
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l4p11",
+              "text": {
+                "en": "So the book's claims stay the book's claims: the study looked back at companies that had already done well. Its ideas read best as patterns to test, not as proof.",
+                "fa": "پس ادعاهای کتاب ادعاهای خود کتاب‌اند: پژوهش به شرکت‌هایی نگاه کرد که از قبل موفق شده بودند. ایده‌هایش را بهتر است الگوهایی برای آزمودن خواند، نه اثبات."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b30c1l4p12",
+              "text": {
+                "en": "Applied to you: the roadmap keeps its core in index ETFs, which needs no list of great companies. It uses this book for building a company, not for choosing stocks.",
+                "fa": "برای تو: نقشهٔ راه هستهٔ سرمایه را در ETFهای شاخصی نگه می‌دارد که به فهرستی از شرکت‌های عالی نیاز ندارند. نقشهٔ راه از این کتاب برای ساختن شرکت استفاده می‌کند، نه برای انتخاب سهام."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // Issue #61: one end-to-end video on a small phone (360x640), with the game's sound.
 //   books-strategy.mp4   Good to Great (b30) and Blue Ocean Strategy (b31) sit on the standard Path after the ten
-//                        Reading Order books; the first Lesson of Good to Great is played to its end in English, the
-//                        second Lesson of Blue Ocean Strategy in Persian; the Library's Startup filter lists Blue Ocean
+//                        Reading Order books; the first Lesson of each book is played to its end in English and the
+//                        second Lesson of each in Persian; the Library's Startup and Business filters list them
 // node scripts/playtest/video-books-strategy.mjs <outDir> <debugPort>
 // Needs ffmpeg on the PATH. Serve the repo first: python -m http.server 8782. GAME_URL overrides the address.
 // <outDir> is created fresh: use a folder outside the repo. It edits localStorage inside its own fresh profile only.
@@ -83,21 +83,28 @@ await fact('path', `const ids = FI.content.sections.filter((x) => x.kind === 'bo
 await run(`caption('After the ten Reading Order books: Good to Great.'); const n = ${leaf('/Good to Great/')}; if (!n) throw new Error('b30 not on the Path'); n.scrollIntoView({ block: 'center' }); await wait(3000)`);
 await run(`caption('Further on, with the Startup books: Blue Ocean Strategy.'); const n = ${leaf('/Blue Ocean Strategy/')}; if (!n) throw new Error('b31 not on the Path'); n.scrollIntoView({ block: 'center' }); await wait(3000)`);
 await fact('onPath', `return { b30: !!${leaf('/Good to Great/')}, b31: !!${leaf('/Blue Ocean Strategy/')}, fits: fits() };`);
-await run(`caption('Good to Great, first Lesson, in English.'); await openLesson('b30c1l1'); await wait(1500)`);
-await fact('enOpen', `return { fits: fits(), title: norm((q('h1, .kicker') || {}).innerText || '') };`);
-await run(`caption(''); window.__en = await playLesson('b30c1l1', 650)`);
-await fact('enEnd', `return { checks: window.__en, scoreboard: !!q('.scoreboard'), fits: fits(), saved: !!JSON.parse(localStorage.getItem('fi-roadmap-v1')).farePassed.b30c1l1 };`);
-await run(`caption('The Lesson is done.'); await wait(1800); caption(''); await finish(); await wait(900)`);
+const play = async (lessonId, label, key) => {
+  await run(`caption(${JSON.stringify(label)}); await openLesson('${lessonId}'); await wait(1500); caption(''); window.__n = await playLesson('${lessonId}', 650)`);
+  await fact(key, `return { lesson: '${lessonId}', checks: window.__n, scoreboard: !!q('.scoreboard'), fits: fits(), dir: document.documentElement.dir, saved: !!JSON.parse(localStorage.getItem('fi-roadmap-v1')).farePassed['${lessonId}'] };`);
+  await run(`caption('The Lesson is done.'); await wait(1600); caption(''); await finish(); await wait(900)`);
+};
+await play('b30c1l1', 'Good to Great, first Lesson, in English.', 'b30en');
+await play('b31c1l1', 'Blue Ocean Strategy, first Lesson, in English.', 'b31en');
 await run(`caption('Now in Persian.'); const fa = act('SET_MODE', 'FA'); if (fa) await tap(fa, 900); else { await tap(act('OPEN_PROFILE'), 700); await tap(act('SET_MODE', 'FA'), 700); await tap(act('BACK_TO_PATH'), 700); } await wait(900)`);
 await fact('faMode', `return { mode: JSON.parse(localStorage.getItem('fi-roadmap-v1')).mode, dir: document.documentElement.dir, fits: fits() };`);
-await run(`caption('Blue Ocean Strategy, Lesson 2, in Persian.'); await openLesson('b31c1l2'); await wait(1500); caption(''); window.__fa = await playLesson('b31c1l2', 650)`);
-await fact('faEnd', `return { checks: window.__fa, scoreboard: !!q('.scoreboard'), fits: fits(), saved: !!JSON.parse(localStorage.getItem('fi-roadmap-v1')).farePassed.b31c1l2 };`);
-await run(`caption('The Lesson is done.'); await wait(1800); caption(''); await finish(); await wait(900)`);
+await play('b30c1l2', 'Good to Great, Lesson 2, in Persian.', 'b30fa');
+await play('b31c1l2', 'Blue Ocean Strategy, Lesson 2, in Persian.', 'b31fa');
 await run(`caption('The Library: the Startup filter lists Blue Ocean Strategy.'); if (!act('OPEN_TOOLS', 's6')) { const back = act('BACK_TO_PATH'); if (back) await tap(back, 700); } const en = act('SET_MODE', 'EN'); if (en) await tap(en, 600); const lib = act('OPEN_TOOLS', 's6'); if (!lib) throw new Error('no Library tools'); await tap(lib, 900); await tap(act('UI_STAGE', '5'), 900); const card = ${leaf('/Blue Ocean Strategy/')}; if (!card) throw new Error('not in the Library'); card.scrollIntoView({ block: 'center' }); await wait(2600)`);
 await fact('library', `return { b31: !!${leaf('/Blue Ocean Strategy/')}, readingOrder: qa('.rorder li').length, fits: fits() };`);
 await run(`caption('The Business filter lists Good to Great.'); await tap(act('UI_STAGE', '3'), 900); const card = ${leaf('/Good to Great/')}; if (!card) throw new Error('b30 not in the Library'); card.scrollIntoView({ block: 'center' }); await wait(2600); caption('')`);
 const file = path.join(out, 'books-strategy.mp4');
 const made = await rec.finish(file);
+// The run also fails when what it shows is not so: a book before the curated ten, a Lesson not ended and saved, a sideways overflow.
+const p = facts.path || {};
+if (!(p.b30 > p.lastCurated && p.b31 > p.lastCurated)) log.push('a new book is not after the ten Reading Order books');
+for (const k of ['b30en', 'b31en', 'b30fa', 'b31fa']) { const f = facts[k] || {}; if (!(f.checks > 0 && f.scoreboard && f.saved)) log.push(k + ' did not end and save'); if (k.endsWith('fa') !== (f.dir === 'rtl')) log.push(k + ' in the wrong language'); }
+for (const [k, f] of Object.entries(facts)) if (f && f.fits === false) log.push(k + ' overflows sideways');
+if (!(facts.library && facts.library.b31 && facts.library.readingOrder === 10)) log.push('Library check failed');
 console.log(JSON.stringify({ file, ...made, failedSteps: log, pageErrors: b.errors, facts }, null, 1));
 if (log.length || b.errors.length) process.exitCode = 1;
 b.close();

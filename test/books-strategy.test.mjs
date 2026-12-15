@@ -72,6 +72,16 @@ describe('Blue Ocean Strategy does not repeat Zero to One', () => {
       if (a) expect(answers.has(a), k.id).toBe(false);
     }
   });
+
+  it('no Check of b31 shares most of its words with a Check of b19', () => {
+    const words = (k) => new Set(norm(k.prompt.en).split(' ').filter((w) => w.length > 3));
+    const jaccard = (x, y) => { const both = [...x].filter((w) => y.has(w)).length; return both / (x.size + y.size - both || 1); };
+    const b19 = checks(book('b19')).map(words);
+    for (const k of checks(book('b31'))) {
+      const w = words(k);
+      for (const other of b19) expect(jaccard(w, other), k.id).toBeLessThan(0.5);
+    }
+  });
 });
 
 describe('A save made before b30 and b31 were added', () => {
