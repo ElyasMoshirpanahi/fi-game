@@ -1,0 +1,20 @@
+{
+  "id": "b30",
+  "title": "Good to Great",
+  "author": {
+    "en": "Jim Collins",
+    "fa": "Jim Collins"
+  },
+  "year": 2001,
+  "stage": 3,
+  "must": false,
+  "why": {
+    "en": "What companies that went from good to great did",
+    "fa": "شرکت‌هایی که از خوب به عالی رسیدند چه کردند"
+  },
+  "badge": {
+    "en": "Hedgehog and Flywheel",
+    "fa": "جوجه‌تیغی و چرخ‌طیار"
+  },
+  "items": []
+}

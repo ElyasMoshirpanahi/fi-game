@@ -1,0 +1,451 @@
+{
+  "book": "b30",
+  "edition": {
+    "text": "1st edition, 2001",
+    "source": "https://openlibrary.org/books/OL7293515M/Good_to_Great",
+    "note": "Open Library: HarperBusiness, 2001, ISBN 9780066620992, \"1st ed.\"; Wikipedia gives October 16, 2001. Publishers Weekly review (https://www.publishersweekly.com/9780066620992) lists HarperBusiness, 320 pages, October, reviewed 09/03/2001. Collins's 2001 Fast Company article names HarperBusiness, 2001. No later revised edition is used; the criticism Cards cite sources from 2007 and 2008 and say so. No copy of the book was read."
+  },
+  "rows": [
+    {
+      "id": "b30c1l1p1",
+      "kind": "other",
+      "claim": "This Lesson distils the study behind the book and its chapter on Level 5 Leadership. It matters because a founder building a small AI product should know what the research claims and how it was done.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/level-five-leadership.html",
+      "basis": "author-or-publisher",
+      "note": "Collins's site has the concept page \"Level 5 Leadership\" from Good to Great. The rest of the Card is framing."
+    },
+    {
+      "id": "b30c1l1p2",
+      "kind": "quote",
+      "claim": "Collins sums up his starting point in one line: good is the enemy of great. Settling for good, he argues, is a main reason so few companies, and so few lives, ever become great.",
+      "verdict": "verified",
+      "source": "https://jimcollins.com/media_topics/GoodIsTheEnemyOfGreat.html",
+      "basis": "author-or-publisher",
+      "note": "Transcript of Collins on his own site: \"Good is the enemy of great.\" He adds that this is a main reason so few things become great and that people may settle for a good life rather than a great one. Not printed as a quotation in the Card."
+    },
+    {
+      "id": "b30c1l1p3",
+      "kind": "figure",
+      "claim": "Collins and his research team ran a five-year project. Of 1,435 companies that had appeared on the Fortune 500, only 11 made the cut.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/level-five-leadership.html",
+      "basis": "author-or-publisher",
+      "note": "Page: \"Of 1,435 companies that appeared on the Fortune 500 ... only eleven made the very tough cut into our study.\" The five-year project: https://jimcollins.com/article_topics/articles/good-to-great.html (\"a five-year project\")."
+    },
+    {
+      "id": "b30c1l1p4",
+      "kind": "figure",
+      "claim": "A company counted only if, after a turning point the book calls the transition point, its stock returns beat the market by at least three times over the next 15 years.",
+      "verdict": "verified",
+      "source": "https://jimcollins.com/article_topics/articles/good-to-great.html",
+      "basis": "author-or-publisher",
+      "note": "Collins's 2001 Fast Company article (on his site): cumulative stock returns at least three times the market over 15 years after the \"transition point\"."
+    },
+    {
+      "id": "b30c1l1p5",
+      "kind": "figure",
+      "claim": "The 11 averaged returns 6.9 times the market over those 15 years. Each was paired with a comparison company with similar traits that could have made the leap but did not.",
+      "verdict": "verified",
+      "source": "https://jimcollins.com/article_topics/articles/good-to-great.html",
+      "basis": "author-or-publisher",
+      "note": "Article: \"the 11 good-to-great companies that we found averaged returns 6.9 times greater than the market's\"; each paired with \"a company with similar attributes that could have made the transition, but didn't.\""
+    },
+    {
+      "id": "b30c1l1p6",
+      "kind": "other",
+      "claim": "The pairs included Kimberly-Clark against Scott Paper, Kroger against A&P, and Gillette against Warner-Lambert.",
+      "verdict": "verified",
+      "source": "https://en.wikipedia.org/wiki/Good_to_Great",
+      "basis": "secondary",
+      "note": "Wikipedia lists the comparison pairs: Kimberly-Clark vs Scott Paper, Kroger vs A&P, Gillette vs Warner-Lambert. Collins's article https://jimcollins.com/article_topics/articles/good-to-great.html also names the Warner-Lambert and Gillette pairing."
+    },
+    {
+      "id": "b30c1l1p7",
+      "kind": "other",
+      "claim": "The first finding is Level 5 Leadership: a mix of personal humility and indomitable will. A Level 5 leader aims that ambition at the company and the work, not at themselves.",
+      "verdict": "corrected",
+      "source": "https://www.jimcollins.com/concepts/level-five-leadership.html",
+      "basis": "author-or-publisher",
+      "note": "Page: \"a powerful mixture of personal humility and indomitable will\". Ambition for the cause, the company and the work, not yourself: discussion guide https://www.jimcollins.com/tools/discussion-guide.pdf. Review: \"that ambition\" had no referent; now \"their ambition\". Page: \"their ambition is first and foremost for the cause, for the organization\"."
+    },
+    {
+      "id": "b30c1l1p8",
+      "kind": "other",
+      "claim": "Level 5 sits at the top of a ladder. Level 1 is individual skill, Level 2 team skill, Level 3 managing, and Level 4 leadership as usually understood.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/article_topics/articles/the-misguided-mixup.html",
+      "basis": "author-or-publisher",
+      "note": "Collins essay (Conference Board, 2001): \"Level 1 relates to individual capability, Level 2 to team skills, Level 3 to managerial competence, and Level 4 to leadership as traditionally conceived.\""
+    },
+    {
+      "id": "b30c1l1p9",
+      "kind": "figure",
+      "claim": "Darwin Smith, a shy in-house lawyer, became CEO of Kimberly-Clark in 1971. He sold its traditional paper mills, even the one in Kimberly, Wisconsin, and put the money into brands like Huggies and Kleenex.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/article_topics/articles/the-misguided-mixup.html",
+      "basis": "author-or-publisher",
+      "note": "Essay: Smith became CEO in 1971 and \"decided to sell all the traditional paper mills\", \"even the namesake mill in Kimberly, Wisconsin\", investing in \"Huggies and Kleenex\". In-house lawyer, CEO for 20 years: HBR summary https://hbr.org/2005/07/level-5-leadership-the-triumph-of-humility-and-fierce-resolve; \"shy and reserved man\" in the essay."
+    },
+    {
+      "id": "b30c1l1p10",
+      "kind": "figure",
+      "claim": "Wall Street derided the move. In time the company beat Procter & Gamble in six of eight product categories and came to own its old rival, Scott Paper.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/article_topics/articles/the-misguided-mixup.html",
+      "basis": "author-or-publisher",
+      "note": "Essay: \"Wall Street derided him\"; \"beating Procter & Gamble in six of eight product categories\"; \"owning outright its previous main competitor, Scott Paper.\""
+    },
+    {
+      "id": "b30c1l1p11",
+      "kind": "other",
+      "claim": "When things go well, a Level 5 leader looks out the window and gives the credit to others. When results are poor, they look in the mirror and take the blame.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/article_topics/articles/the-misguided-mixup.html",
+      "basis": "author-or-publisher",
+      "note": "Essay: \"Looks out the window, not in the mirror, to apportion credit\" and \"Looks in the mirror, not out the window, to apportion responsibility for poor results\"."
+    },
+    {
+      "id": "b30c1l1p12",
+      "kind": "other",
+      "claim": "Applied to you: in a small startup the founder is often the whole leadership team. The book asks whether that ambition serves the company or the founder.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/tools/discussion-guide.pdf",
+      "basis": "author-or-publisher",
+      "note": "Not listed; added by review. Guide: Level 5 is \"ambition first and foremost about the cause, the company, the work--not yourself\". The startup framing is the roadmap's own."
+    },
+    {
+      "id": "b30c1l2p1",
+      "kind": "other",
+      "claim": "This Lesson distils the chapters First Who, Then What and Confront the Brutal Facts. It matters because a startup is shaped by its first people and by how honestly it hears bad news.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts.html",
+      "basis": "author-or-publisher",
+      "note": "Collins's concepts page names \"First Who, Then What\" and \"Confront the Brutal Facts (Live the Stockdale Paradox)\". The rest is framing."
+    },
+    {
+      "id": "b30c1l2p2",
+      "kind": "other",
+      "claim": "Collins found that these leaders first got the right people on the bus and the wrong people off it. Only then did they decide where to drive it.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/first-who-then-what.html",
+      "basis": "author-or-publisher",
+      "note": "Page: leaders \"first got the right people on the bus (and the wrong people off the bus)\" and then decided where to drive it."
+    },
+    {
+      "id": "b30c1l2p3",
+      "kind": "other",
+      "claim": "They thought first about who and then about what, with the right people in the right seats. Starting with who makes it easier to change direction later.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/first-who-then-what.html",
+      "basis": "author-or-publisher",
+      "note": "Page: \"They always think first about who and then about what\"; \"the right people in the right seats\"; starting with who makes it easier to adapt when direction changes."
+    },
+    {
+      "id": "b30c1l2p4",
+      "kind": "quote",
+      "claim": "Collins writes that great vision without great people is irrelevant. The right people, he found, do the right things whatever the incentive system.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/first-who-then-what.html",
+      "basis": "author-or-publisher",
+      "note": "Page: \"Great vision without great people is irrelevant\" and \"The right people will do the right things\" regardless of the incentive system. Paraphrased, no quotation marks in the Card."
+    },
+    {
+      "id": "b30c1l2p5",
+      "kind": "other",
+      "claim": "The next chapter says to confront the brutal facts of your current reality. The companies that made the leap built a climate where the truth is heard.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/tools/discussion-guide.pdf",
+      "basis": "author-or-publisher",
+      "note": "Discussion guide, Confront the Brutal Facts: an environment \"where the truth is heard\". Concept named on https://www.jimcollins.com/concepts/confront-the-brutal-facts.html with \"the most brutal facts of your current reality\"."
+    },
+    {
+      "id": "b30c1l2p6",
+      "kind": "other",
+      "claim": "Collins's own discussion guide asks about red flag mechanisms and a leader's ratio of questions to statements. Asking more than telling helps the truth come up.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/tools/discussion-guide.pdf",
+      "basis": "author-or-publisher",
+      "note": "Guide: \"Do you have any red flag mechanisms\" and \"what is your questions to statements ratio?\" The second sentence is the Lesson's gloss."
+    },
+    {
+      "id": "b30c1l2p7",
+      "kind": "figure",
+      "claim": "Admiral Jim Stockdale was the highest-ranking US officer held in the Hanoi Hilton prison camp in the Vietnam War, from 1965 to 1973. He was tortured over twenty times.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/Stockdale-Concept.html",
+      "basis": "author-or-publisher",
+      "note": "Page: \"the highest-ranking United States military officer in the 'Hanoi Hilton' prisoner-of-war camp\", \"Tortured over twenty times during his eight-year imprisonment from 1965 to 1973\". Vietnam War also on the page; dates match https://en.wikipedia.org/wiki/James_Stockdale."
+    },
+    {
+      "id": "b30c1l2p8",
+      "kind": "quote",
+      "claim": "Stockdale told Collins the prisoners who did not make it were the optimists. They said, 'We're going to be out by Christmas,' and lost hope as each date passed.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/Stockdale-Concept.html",
+      "basis": "author-or-publisher",
+      "note": "Page quotes Stockdale: \"They were the ones who said, 'We're going to be out by Christmas.'\" and says they lost hope as the dates passed."
+    },
+    {
+      "id": "b30c1l2p9",
+      "kind": "quote",
+      "claim": "The Stockdale Paradox: keep unwavering faith that you will prevail in the end, and at the same time confront the most brutal facts of your current reality.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/confront-the-brutal-facts.html",
+      "basis": "author-or-publisher",
+      "note": "Page: \"unwavering faith that you can and will prevail in the end, regardless of the difficulties\" and \"the discipline to confront the most brutal facts of your current reality\". Paraphrased without quotation marks."
+    },
+    {
+      "id": "b30c1l2p10",
+      "kind": "quote",
+      "claim": "Stockdale warned never to confuse that faith with the discipline to face the facts. The two are different, and both are needed.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/Stockdale-Concept.html",
+      "basis": "author-or-publisher",
+      "note": "Page: \"You must never confuse faith that you will prevail in the end\" with the discipline to confront the brutal facts. Paraphrased."
+    },
+    {
+      "id": "b30c1l2p11",
+      "kind": "other",
+      "claim": "Applied to you: the roadmap's quarterly net-worth log is one way to face the brutal facts of your own numbers. The faith side is its long goal of 25 times your yearly spending.",
+      "verdict": "own",
+      "source": null,
+      "basis": "none",
+      "note": "The quarterly net-worth log and the 25 times yearly spending target are the roadmap's own; the Stockdale Paradox term is verified in b30c1l2p9."
+    },
+    {
+      "id": "b30c1l2p12",
+      "kind": "other",
+      "claim": "For a startup, First Who points to the first co-founders and hires before the product is final. The roadmap writes down who is on the bus in a cap table with vesting.",
+      "verdict": "own",
+      "source": null,
+      "basis": "none",
+      "note": "Cap table and vesting are the roadmap's own; First Who is verified in b30c1l2p2."
+    },
+    {
+      "id": "b30c1l3p1",
+      "kind": "other",
+      "claim": "This Lesson distils the chapters on the Hedgehog Concept and the Culture of Discipline. It matters because a small AI product has room for one clear focus, not ten.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts.html",
+      "basis": "author-or-publisher",
+      "note": "Concepts page names \"Hedgehog Concept\" and \"Culture of Discipline\". The rest is framing."
+    },
+    {
+      "id": "b30c1l3p2",
+      "kind": "quote",
+      "claim": "The name comes from Isaiah Berlin's essay The Hedgehog and the Fox, after an ancient Greek parable. The fox knows many things, but the hedgehog knows one big thing.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/the-hedgehog-concept.html",
+      "basis": "author-or-publisher",
+      "note": "Page credits Isaiah Berlin's essay \"The Hedgehog and the Fox\" and an ancient Greek parable: \"The fox knows many things, but the hedgehog knows one big thing.\""
+    },
+    {
+      "id": "b30c1l3p3",
+      "kind": "other",
+      "claim": "The Hedgehog Concept sits where three circles overlap: what you are deeply passionate about, what you can be the best in the world at, and what best drives your economic engine.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/the-hedgehog-concept.html",
+      "basis": "author-or-publisher",
+      "note": "Page: \"what you are deeply passionate about\", \"what you can be the best in the world at\", \"what best drives your economic or resource engine\". The Card drops \"or resource\"."
+    },
+    {
+      "id": "b30c1l3p4",
+      "kind": "other",
+      "claim": "Being the best in the world is not a goal or a wish here. It is a sober understanding of what you can, and cannot, be the best at.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/tools/discussion-guide.pdf",
+      "basis": "author-or-publisher",
+      "note": "Guide sets \"the goal to be the best at something\" against a \"realistic understanding of what you can (and cannot) be the best at\". The Card follows that contrast."
+    },
+    {
+      "id": "b30c1l3p5",
+      "kind": "other",
+      "claim": "For the economic engine, Collins asks for one denominator, a single profit per X. For Walgreens it was profit per customer visit.",
+      "verdict": "verified",
+      "source": "https://jimcollins.com/media_topics/ThinkingAboutYourEconomic.html",
+      "basis": "author-or-publisher",
+      "note": "Collins on his site: a denominator such as \"profit per customer visit\", the Walgreens example. Walgreens's earlier profit per store, seen only in summaries, was left out."
+    },
+    {
+      "id": "b30c1l3p6",
+      "kind": "quote",
+      "claim": "Collins calls that idea the E=mc2 of how Walgreens made money. Decisions about stores and customers could then be judged against one number.",
+      "verdict": "verified",
+      "source": "https://jimcollins.com/media_topics/ThinkingAboutYourEconomic.html",
+      "basis": "author-or-publisher",
+      "note": "Collins: \"Their notion of profit per customer visit is the E=mc2, or the F=ma understanding\"; it guided decisions about the system, customers and stores."
+    },
+    {
+      "id": "b30c1l3p7",
+      "kind": "other",
+      "claim": "A culture of discipline starts with disciplined people, then disciplined thought, then disciplined action. Collins describes it as freedom within a framework of responsibilities.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/a-culture-of-discipline.html",
+      "basis": "author-or-publisher",
+      "note": "Page: \"It all starts with disciplined people\", \"Next we have disciplined thought\", \"Finally, we have disciplined action\"; \"freedom within a framework of responsibilities\"."
+    },
+    {
+      "id": "b30c1l3p8",
+      "kind": "quote",
+      "claim": "Collins writes that bureaucracy exists to make up for incompetence and a lack of discipline. With the right people, a company needs far less of it.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/a-culture-of-discipline.html",
+      "basis": "author-or-publisher",
+      "note": "Page: \"the purpose of bureaucracy is to compensate for incompetence and lack of discipline\". Paraphrased (\"make up for\")."
+    },
+    {
+      "id": "b30c1l3p9",
+      "kind": "other",
+      "claim": "The book also asks for a stop doing list. Work that does not fit the three circles goes on it.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/tools/discussion-guide.pdf",
+      "basis": "author-or-publisher",
+      "note": "Guide: \"Do you have stop doing list? What do you put on your stop doing list?\" Tying it to the three circles is the Lesson's wording; https://www.mindtools.com/az3pwrv/jim-collins-good-to-great/ describes it as activities not central to the purpose."
+    },
+    {
+      "id": "b30c1l3p10",
+      "kind": "other",
+      "claim": "Collins's image for care about detail is rinsing your cottage cheese. His question is which details deserve that care and which are trivial.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/tools/discussion-guide.pdf",
+      "basis": "author-or-publisher",
+      "note": "Guide: \"If 'rinsing your cottage cheese' is important, how do you tell which cottage cheese is worth rinsing?\" and which details are important and which trivial."
+    },
+    {
+      "id": "b30c1l3p11",
+      "kind": "other",
+      "claim": "Applied to you: the three circles can be drawn for a person too. Collins's guide asks if your work fits what you love, what you are made for and what you can be paid for.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/tools/discussion-guide.pdf",
+      "basis": "author-or-publisher",
+      "note": "Guide: \"your own three circles: what you are passionate about, what you are genetically encoded for, what you can get paid for\". \"Made for\" stands for \"genetically encoded for\"."
+    },
+    {
+      "id": "b30c1l3p12",
+      "kind": "figure",
+      "claim": "In the roadmap, the small AI product is where the economic circle gets tested, with a first goal of €100 of ownership income. A Hedgehog Concept would name the one profit per X behind it.",
+      "verdict": "own",
+      "source": null,
+      "basis": "none",
+      "note": "The €100 of ownership income and the small AI product are the roadmap's own; profit per X is verified in b30c1l3p5."
+    },
+    {
+      "id": "b30c1l4p1",
+      "kind": "other",
+      "claim": "This Lesson distils the chapters on technology and the flywheel, then what happened to some of the companies after the book. It matters because a strong success story is not proof.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/tools/discussion-guide.pdf",
+      "basis": "author-or-publisher",
+      "note": "Guide headings \"Technology Accelerators\" and \"Flywheel\". The rest is framing."
+    },
+    {
+      "id": "b30c1l4p2",
+      "kind": "figure",
+      "claim": "Collins found that technology speeds up momentum but never starts it. More than 80 percent of the executives interviewed did not name technology among the top five factors.",
+      "verdict": "verified",
+      "source": "https://cioinsight.com/news-trends/how-technology-accelerates-greatness",
+      "basis": "secondary",
+      "note": "CIO Insight interview quotes Collins: \"Technology is an accelerator of greatness already in place, never the cause of it\" and \"more than 80 percent of executives we interviewed for Good to Great didn't even mention technology in the top five factors.\""
+    },
+    {
+      "id": "b30c1l4p3",
+      "kind": "quote",
+      "claim": "Technology matters, he writes, but it comes into play only after change has begun. His guide calls it an accelerator of greatness or decline already in progress.",
+      "verdict": "verified",
+      "source": "https://jimcollins.com/article_topics/articles/good-to-great.html",
+      "basis": "author-or-publisher",
+      "note": "Article: \"Technology is certainly important, but it comes into play only after change has already begun.\" Guide https://www.jimcollins.com/tools/discussion-guide.pdf: technology \"only serves as an accelerator of greatness or demise already in progress\". Paraphrased (\"decline\" for \"demise\")."
+    },
+    {
+      "id": "b30c1l4p4",
+      "kind": "quote",
+      "claim": "There was no single defining action, no grand program, no miracle moment. Change came like pushing a huge, heavy flywheel, turn upon turn.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/the-flywheel.html",
+      "basis": "author-or-publisher",
+      "note": "Page: \"no single defining action, no grand program, no one killer innovation, no solitary lucky break, no miracle moment\"; \"turn upon turn\". Shortened list, no quotation marks."
+    },
+    {
+      "id": "b30c1l4p5",
+      "kind": "figure",
+      "claim": "Collins's flywheel is about 30 feet across and weighs about 5,000 pounds. Each push adds to the last, until a point of breakthrough.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/the-flywheel.html",
+      "basis": "author-or-publisher",
+      "note": "Page: a flywheel \"about 30 feet in diameter, 2 feet thick, and weighing about 5,000 pounds\"; momentum builds \"until a point of breakthrough\"."
+    },
+    {
+      "id": "b30c1l4p6",
+      "kind": "other",
+      "claim": "The comparison companies fell into the doom loop. Poor results led to reaction without understanding, then a new direction, again and again, so momentum never built.",
+      "verdict": "verified",
+      "source": "https://jimcollins.com/article_topics/articles/good-to-great.html",
+      "basis": "author-or-publisher",
+      "note": "Article: \"Disappointing results lead to reaction without understanding, which leads to a new direction\". The comparison companies \"fell instead into what we came to call the doom loop\": https://www.jimcollins.com/concepts/the-flywheel.html."
+    },
+    {
+      "id": "b30c1l4p7",
+      "kind": "other",
+      "claim": "From outside, a flywheel company looks like an overnight change, a headline about a stunning turnaround. Inside, it was a long build-up.",
+      "verdict": "verified",
+      "source": "https://www.jimcollins.com/concepts/the-flywheel.html",
+      "basis": "author-or-publisher",
+      "note": "Page: media headlines such as \"Stunning Turnaround at Egg!\" present a slow build-up as a sudden change."
+    },
+    {
+      "id": "b30c1l4p8",
+      "kind": "figure",
+      "claim": "Later events tested the list. Fannie Mae was placed into government conservatorship in September 2008, and Circuit City filed for bankruptcy in November 2008 and chose to close all its US stores in 2009.",
+      "verdict": "corrected",
+      "source": "https://www.fhfa.gov/conservatorship",
+      "basis": "secondary",
+      "note": "Card now names them as two of the 11 (Wikipedia table lists Fannie Mae and Circuit City among the 11; the CBS piece says the book praised Circuit City) and says \"closed\" instead of \"chose to close\": Circuit City liquidated all 567 US stores after failing to find a buyer (Cornell/LA Times, January 15, 2009). FHFA: conservatorship September 6, 2008. CBS, November 22, 2008: \"Circuit City went into Chapter 11 earlier this month\". Other sources: https://en.wikipedia.org/wiki/Good_to_Great, https://www.cbsnews.com/news/circuit-city-and-the-good-to-great-business-book-conundrum, https://catherwood.library.cornell.edu/wit/circuit-city-to-liquidate-remaining-us-stores/."
+    },
+    {
+      "id": "b30c1l4p9",
+      "kind": "figure",
+      "claim": "In July 2008, economist Steven Levitt wrote that a portfolio of the book's companies looked like it would have trailed the S&P 500 since the book came out. Only Nucor, he wrote, had beaten the market by far.",
+      "verdict": "verified",
+      "source": "https://freakonomics.com/2008/07/from-good-to-great-to-below-average/",
+      "basis": "secondary",
+      "note": "Levitt, July 28, 2008: \"a portfolio of the 'good to great' companies looks like it would have underperformed the S&P 500\" and \"Nucor is the only one that has dramatically outperformed the stock market since the book came out.\""
+    },
+    {
+      "id": "b30c1l4p10",
+      "kind": "other",
+      "claim": "In The Halo Effect (2007), Phil Rosenzweig argued that such studies confuse correlation with causation. Strong results colour how a company's culture and leaders are judged, which he calls the halo effect.",
+      "verdict": "verified",
+      "source": "https://en.wikipedia.org/wiki/The_Halo_Effect_(business_book)",
+      "basis": "secondary",
+      "note": "Wikipedia: The Halo Effect by Phil Rosenzweig, 2007, Free Press; the halo effect colours judgments of qualities by performance; the \"Delusion of Correlation and Causality\". https://en.wikipedia.org/wiki/Good_to_Great says Rosenzweig criticised Good to Great for the halo effect and for confusing correlation and causation."
+    },
+    {
+      "id": "b30c1l4p11",
+      "kind": "other",
+      "claim": "So the book's claims stay the book's claims: the study looked back at companies that had already done well. Its ideas read best as patterns to test, not as proof.",
+      "verdict": "verified",
+      "source": "https://en.wikipedia.org/wiki/Good_to_Great",
+      "basis": "secondary",
+      "note": "Not listed; added by review. Wikipedia reports Levitt calling such books \"mostly backward-looking\" and Rosenzweig's critique; the study chose companies by past stock returns (https://jimcollins.com/article_topics/articles/good-to-great.html). The last sentence is framing."
+    },
+    {
+      "id": "b30c1l4p12",
+      "kind": "other",
+      "claim": "Applied to you: the roadmap keeps its core in index ETFs, which needs no list of great companies. It uses this book for building a company, not for choosing stocks.",
+      "verdict": "own",
+      "source": null,
+      "basis": "none",
+      "note": "Index ETFs as the core is the roadmap's own framing; no claim about the book."
+    },
+    {
+      "id": "b30c1l1k1",
+      "kind": "other",
+      "claim": "Wrong option \"28 companies\"; fare \"how many ended up in the study?\"",
+      "verdict": "corrected",
+      "source": "https://en.wikipedia.org/wiki/Good_to_Great",
+      "basis": "secondary",
+      "note": "The study held 28 companies in all (11 good-to-great, 11 direct comparisons, 6 unsustained comparisons), so \"28\" was a trick and the fare made it arguably correct. Option now \"50 companies\"; fare asks how many of the 1,435 made the cut."
+    }
+  ]
+}
