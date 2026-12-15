@@ -69,20 +69,23 @@ describe('The order of the Path', () => {
     for (const n of [0, 1, 2]) { const ids = got.filter((_, i) => g[i] === n).map((x) => x.id); expect(ids).toEqual(std.filter((id) => ids.includes(id))); }
     return [0, 1, 2].map((n) => g.filter((x) => x === n).length);
   };
+  // How many books the given stages hold, so adding a book never means editing these counts (issue #60).
+  const books = (...stages) => FI.content.sections.filter((x) => x.kind === 'book' && stages.includes(x.stage)).length;
+  const all = () => FI.content.sections.filter((x) => x.kind === 'book').length;
 
   it('puts the picked topics first, in the standard order among themselves', () => {
-    expect(groupsOf(say(null, ['startup']), [5], [])).toEqual([8, 20, 0]);
-    expect(groupsOf(say(null, ['habits', 'index']), [2, 6], [])).toEqual([10, 18, 0]);
+    expect(groupsOf(say(null, ['startup']), [5], [])).toEqual([books(5), all() - books(5), 0]);
+    expect(groupsOf(say(null, ['habits', 'index']), [2, 6], [])).toEqual([books(2, 6), all() - books(2, 6), 0]);
   });
 
   it('puts what the experience already covers last', () => {
     expect(E.orderedSections(say('new', []), FI.content)).toEqual(FI.content.sections);
-    expect(groupsOf(say('saver', []), [], [1])).toEqual([0, 23, 5]);
-    expect(groupsOf(say('investor', []), [], [1, 2])).toEqual([0, 19, 9]);
+    expect(groupsOf(say('saver', []), [], [1])).toEqual([0, all() - books(1), books(1)]);
+    expect(groupsOf(say('investor', []), [], [1, 2])).toEqual([0, all() - books(1, 2), books(1, 2)]);
   });
 
   it('a picked topic stays first even when the experience covers it', () => {
-    expect(groupsOf(say('investor', ['index']), [2], [1])).toEqual([4, 19, 5]);
+    expect(groupsOf(say('investor', ['index']), [2], [1])).toEqual([books(2), all() - books(1, 2), books(1)]);
   });
 
   it('Continue follows the order once Basics is done', () => {

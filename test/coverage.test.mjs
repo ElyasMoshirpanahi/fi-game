@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadModules, readIndex } from './load.mjs';
+import { SOURCE_BOOKS, ADDED_BOOKS } from './helpers.mjs';
 
 // Prompt 5, item 1: all source content is present in both languages with no additions
 // beyond the owner-approved ones. The source is content/financial_independence_roadmap_clean.html.
@@ -17,12 +18,13 @@ describe('Source coverage', () => {
     .map((m) => ({ mark: m[1], title: decode(m[2]), author: decode(m[3]), why: decode(m[4]) }));
 
   it('the source has 28 library rows', () => {
-    expect(rows).toHaveLength(28);
+    expect(rows).toHaveLength(SOURCE_BOOKS);
   });
 
   it('every book title, author surname and Farsi "why" line from the source appears in a Book Unit', () => {
     const books = content.sections.filter((b) => b.kind === 'book');
-    expect(books).toHaveLength(28);
+    // The 28 source books plus the owner-approved additions (issue #60); added-books.test.mjs checks the additions.
+    expect(books).toHaveLength(SOURCE_BOOKS + ADDED_BOOKS.length);
     for (const r of rows) {
       const coreTitle = r.title.replace(/\s*\(.*?\)\s*/g, ' ').trim();
       const norm = (x) => x.replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
