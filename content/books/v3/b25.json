@@ -1124,9 +1124,25 @@
             {
               "kind": "card",
               "id": "b25c2l1p4",
+              "mine": {
+                "en": "If your {capital} were split 90 and 10 this way, your worst case would be losing about {tenPct}.",
+                "fa": "اگر {capital} تو به همین شکل ۹۰ و ۱۰ تقسیم شود، بدترین حالتت از دست دادن حدود {tenPct} است."
+              },
               "text": {
                 "en": "With money, that might be 90 percent in the safest assets and 10 percent in high-risk bets. Your worst case is capped at losing the 10 percent, while the upside stays open.",
                 "fa": "در پول، این می‌تواند ۹۰ درصد در امن‌ترین دارایی‌ها و ۱۰ درصد در شرط‌های پرریسک باشد. بدترین حالتت به از دست دادن همان ۱۰ درصد محدود است، در حالی که سود باز می‌ماند."
+              }
+            },
+            {
+              "kind": "widget",
+              "id": "b25c2l1w1",
+              "widget": "own",
+              "asks": [
+                "capital"
+              ],
+              "title": {
+                "en": "Your capital",
+                "fa": "سرمایهٔ تو"
               }
             },
             {
