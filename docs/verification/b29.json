@@ -158,6 +158,96 @@
       "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
       "basis": "secondary",
       "note": "Notes, Chapter 9 Orchestrating and Stimulating Referrals: ask satisfied customers and be specific about who you want."
+    },
+    {
+      "id": "b29c2l2p11",
+      "kind": "other",
+      "claim": "Fewer choices can sell more: the book points out that too many options can make buyers freeze and choose nothing.",
+      "verdict": "corrected",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "No source ties the book to choice overload. The notes list its pricing tactics: \"Offer just a standard and premium option\", \"Offer unlimited variation of your product/service\". Card and Check b29c2l2k5 now state the variation tactic."
+    },
+    {
+      "id": "b29c2l2p6",
+      "kind": "other",
+      "claim": "Trust signals help too, such as a real phone number and address that show a real business stands behind the offer.",
+      "verdict": "corrected",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Phone number and address as trust signals not found. The notes say \"With education, you build trust\"; the Card now says that."
+    },
+    {
+      "id": "b29c1l3p9",
+      "kind": "other",
+      "claim": "Email gets special praise as a channel you own. The book's email rules include: give value, mail regularly and sound like a human, not a company.",
+      "verdict": "corrected",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes: \"Email marketing tips: don’t spam, be human, use a commercial system, give them value, and automate.\" \"Mail regularly\" replaced by \"do not spam\"; Check b29c1l3k4 follows."
+    },
+    {
+      "id": "b29c1l3p8",
+      "kind": "other",
+      "claim": "Own your marketing assets, such as your email list, website and blog. On social media the book warns against open selling, since people are there for other reasons.",
+      "verdict": "softened",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Owning assets confirmed (\"build an email list, a website, a blog\"). The warning against selling on social media had only a weak source; the Card now says only that the aim is relationships."
+    },
+    {
+      "id": "b29c2l3p11",
+      "kind": "other",
+      "claim": "Joint ventures with businesses that serve the same customers can also send leads. Gift cards or vouchers can give customers a reason to pass you on.",
+      "verdict": "corrected",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes: \"find other complementary businesses that your customer deals with before they deal with you and form partnerships or lead exchanges. Giving a gift card or voucher is a great way to do this.\" \"Joint ventures\" not found; Card reworded to match."
+    },
+    {
+      "id": "b29c2l3p8",
+      "kind": "other",
+      "claim": "The book also asks you to track key numbers: leads, conversion rate, average transaction value and break-even point. For subscriptions it adds monthly recurring revenue and churn.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes list Leads, Conversion rate, Average transaction value, Break-even point; for subscriptions Monthly recurring revenue, Churn rate."
+    },
+    {
+      "id": "b29c2l2p5",
+      "kind": "other",
+      "claim": "A main reason people do not buy is risk: what if it does not work? The book's answer is risk reversal, such as an outrageous guarantee that moves the risk from buyer to seller.",
+      "verdict": "verified",
+      "source": "https://leanmarketing.com/post/what-is-risk-reversal",
+      "basis": "author-or-publisher",
+      "note": "The author’s own site uses the term risk reversal; readingraphics summary: Offer \"outrageous guarantees\" to make it risk-free to buy."
+    },
+    {
+      "id": "b29c2l1p7",
+      "kind": "other",
+      "claim": "The book compares nurturing to farming rather than hunting. You keep giving value over time until the lead is ready.",
+      "verdict": "verified",
+      "source": "https://readingraphics.com/book-summary-the-1-page-marketing-plan/",
+      "basis": "secondary",
+      "note": "Summary: \"Nurturing leads is like farming, not hunting.\""
+    },
+    {
+      "id": "b29c2l1p8",
+      "kind": "other",
+      "claim": "Be a welcome guest, not a pest: each contact should be useful enough that the lead is glad to hear from you.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "The notes use \"welcome guest\" and \"pest\" for how to contact leads."
+    },
+    {
+      "id": "b29c2l1p9",
+      "kind": "other",
+      "claim": "One tool is the shock and awe package: a physical box of useful material sent to a lead. It arrives in the hand and stands out from a full inbox.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "The notes name the shock and awe package as a physical package sent to leads."
     }
   ]
 }

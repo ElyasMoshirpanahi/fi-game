@@ -65,6 +65,8 @@ describe('A save made before b29 was added', () => {
     storage.setItem('fi-roadmap-v1', old);
     const before = JSON.parse(old);
     const loaded = store.load(storage);
+    // As the app does (ADR-0010): the book of a saved run is loaded before HYDRATE.
+    content.registerBook(JSON.parse(fs.readFileSync(path.join(here, '..', 'content', 'books', 'v3', 'b01.json'), 'utf8')));
     const s = E.reduce(E.initial(), { type: 'HYDRATE', value: loaded }, content);
     expect(s.lit).toEqual(before.lit);
     expect(s.lit['sec-b16']).toBe(true);
@@ -74,12 +76,16 @@ describe('A save made before b29 was added', () => {
     expect(s.xp).toBe(before.xp);
     expect(s.streak).toEqual(before.streak);
     expect(s.machine).toEqual(before.machine);
+    expect(s.run).toEqual(expect.objectContaining(before.run)); // the run inside b01c2l1 is restored where it was
+    for (const key of ['awarded', 'rings', 'lastSection', 'pathChests', 'deck', 'shelf', 'mine', 'onboard']) expect(s[key], key).toEqual(before[key]);
   });
 
   it('b29 starts unplayed and The Mom Test stays complete on the Path', () => {
     const s = E.reduce(E.initial(), { type: 'HYDRATE', value: JSON.parse(old) }, content);
     const b29 = content.sectionOf('b29');
     expect(b29.runs.length).toBe(6);
+    expect(b29.tier).toBe('mid'); // the owner set mid: 2 Circles of 3 Lessons
+    expect(b29.must).toBe(false);
     expect(b29.runs.some((id) => s.lit[id])).toBe(false);
     expect(content.sectionOf('b16').runs.every((id) => s.lit[id])).toBe(true);
   });

@@ -44,7 +44,7 @@
               "frame": true,
               "text": {
                 "en": "This Lesson distils the introduction and the one-page plan the book is built on. It matters because a small AI product people pay for needs a marketing plan as clear as its code.",
-                "fa": "این درس مقدمه و برنامهٔ یک‌صفحه‌ای را که کتاب بر آن بنا شده خلاصه می‌کند. مهم است چون یک محصول کوچک AI که مردم برایش پول بدهند، به برنامهٔ بازاریابی‌ای به روشنی کدش نیاز دارد."
+                "fa": "این درس مقدمه و برنامهٔ یک‌صفحه‌ای را که کتاب بر آن بنا شده خلاصه می‌کند. مهم است چون یک محصول کوچک AI که مردم برایش پول بدهند، به برنامهٔ بازاریابی‌ای نیاز دارد که به اندازهٔ کدش روشن باشد."
               }
             },
             {
@@ -238,7 +238,7 @@
               "id": "b29c1l1p12",
               "text": {
                 "en": "Applied to you: for a small AI product, the nine squares are one page you can fill in before writing more code. An empty square shows where the plan is missing.",
-                "fa": "برای تو: برای یک محصول کوچک AI، نُه خانه یک صفحه است که می‌توانی پیش از نوشتن کد بیشتر پرش کنی. یک خانهٔ خالی نشان می‌دهد برنامه کجا کم است."
+                "fa": "برای تو: برای یک محصول کوچک AI، نُه خانه یک صفحه است که می‌توانی پیش از نوشتن کد بیشتر، آن را پر کنی. یک خانهٔ خالی نشان می‌دهد برنامه کجا کم است."
               }
             },
             {
@@ -635,7 +635,7 @@
               "id": "b29c1l3p7",
               "text": {
                 "en": "It warns against relying on a single source of leads. Several channels protect you when one of them stops working.",
-                "fa": "کتاب دربارهٔ تکیه بر تنها یک منبع سرنخ هشدار می‌دهد. چند کانال از تو محافظت می‌کنند وقتی یکی از کار می‌افتد."
+                "fa": "کتاب دربارهٔ تکیه بر تنها یک منبع سرنخ هشدار می‌دهد. وقتی یکی از کانال‌ها از کار بیفتد، داشتن چند کانال از تو محافظت می‌کند."
               }
             },
             {
@@ -657,16 +657,16 @@
               "kind": "card",
               "id": "b29c1l3p8",
               "text": {
-                "en": "Own your marketing assets, such as your email list, website and blog. On social media the book warns against open selling, since people are there for other reasons.",
-                "fa": "دارایی‌های بازاریابی‌ات مثل فهرست ایمیل، وب‌سایت و وبلاگ را مال خودت کن. کتاب دربارهٔ فروش آشکار در شبکه‌های اجتماعی هشدار می‌دهد، چون مردم برای چیز دیگری آنجا هستند."
+                "en": "Own your marketing assets, such as your email list, website and blog. On social media, the book treats the aim as building relationships rather than selling.",
+                "fa": "دارایی‌های بازاریابی‌ات مثل فهرست ایمیل، وب‌سایت و وبلاگ را مال خودت کن. در شبکه‌های اجتماعی، کتاب هدف را ساختن رابطه می‌داند نه فروختن."
               }
             },
             {
               "kind": "card",
               "id": "b29c1l3p9",
               "text": {
-                "en": "Email gets special praise as a channel you own. The book's email rules include: give value, mail regularly and sound like a human, not a company.",
-                "fa": "ایمیل به‌عنوان کانالی که مال خودت است تحسین ویژه می‌گیرد. قواعد ایمیل در کتاب شامل ارزش دادن، فرستادن منظم و شبیه یک انسان حرف زدن است، نه یک شرکت."
+                "en": "Email gets special praise as a channel you own. The book's email rules include: give value, do not spam and sound like a human, not a company.",
+                "fa": "ایمیل به‌عنوان کانالی که مال خودت است تحسین ویژه می‌گیرد. قواعد ایمیل در کتاب شامل ارزش دادن، اسپم نکردن و شبیه یک انسان حرف زدن است، نه یک شرکت."
               }
             },
             {
@@ -692,8 +692,8 @@
                   "fa": "یک فهرست بزرگ آدرس ایمیل بخر"
                 },
                 {
-                  "en": "Mail regularly and give value",
-                  "fa": "منظم بفرست و ارزش بده"
+                  "en": "Give value and sound human",
+                  "fa": "ارزش بده و انسانی بنویس"
                 }
               ],
               "answer": 2
@@ -899,7 +899,7 @@
               "id": "b29c2l1p9",
               "text": {
                 "en": "One tool is the shock and awe package: a physical box of useful material sent to a lead. It arrives in the hand and stands out from a full inbox.",
-                "fa": "یکی از ابزارها «بستهٔ شوک و حیرت» (shock and awe) است: یک بستهٔ فیزیکی پر از مطالب مفید که برای سرنخ فرستاده می‌شود. به دستش می‌رسد و میان صندوق ایمیل شلوغ متمایز است."
+                "fa": "یکی از ابزارها «بستهٔ شوک و حیرت» (shock and awe) است: یک بستهٔ فیزیکی پر از مطالب مفید که برای سرنخ فرستاده می‌شود. به دستش می‌رسد و در برابر صندوق ایمیل شلوغ به چشم می‌آید."
               }
             },
             {
@@ -1069,8 +1069,8 @@
               "kind": "card",
               "id": "b29c2l2p6",
               "text": {
-                "en": "Trust signals help too, such as a real phone number and address that show a real business stands behind the offer.",
-                "fa": "نشانه‌های اعتماد هم کمک می‌کنند، مثل شمارهٔ تلفن و آدرس واقعی که نشان می‌دهد یک کسب‌وکار واقعی پشت این پیشنهاد است."
+                "en": "On trust, the book puts it in one line: with education, you build trust.",
+                "fa": "دربارهٔ اعتماد، کتاب حرفش را در یک جمله می‌زند: با آموزش دادن، اعتماد می‌سازی."
               }
             },
             {
@@ -1153,8 +1153,8 @@
               "kind": "card",
               "id": "b29c2l2p11",
               "text": {
-                "en": "Fewer choices can sell more: the book points out that too many options can make buyers freeze and choose nothing.",
-                "fa": "گزینه‌های کمتر می‌تواند بیشتر بفروشد: کتاب یادآوری می‌کند که گزینه‌های زیاد ممکن است خریدار را بی‌حرکت کند تا هیچ چیزی انتخاب نکند."
+                "en": "The book also suggests offering unlimited variations of your product, so each buyer can get it shaped to what they need.",
+                "fa": "کتاب همچنین پیشنهاد می‌کند نسخه‌های متنوع و بی‌شماری از محصولت عرضه کنی تا هر خریدار آن را مطابق نیازش بگیرد."
               }
             },
             {
@@ -1163,25 +1163,25 @@
               "type": "tap",
               "source": "b29c2l2p11",
               "prompt": {
-                "en": "What does the book say too many options can cause?",
-                "fa": "کتاب می‌گوید گزینه‌های زیاد چه پیامدی می‌تواند داشته باشد؟"
+                "en": "Which pricing tactic does the book list?",
+                "fa": "کتاب کدام تاکتیک قیمت‌گذاری را نام می‌برد؟"
               },
               "fare": {
-                "en": "Why might a long menu of plans sell less, per the book?",
-                "fa": "طبق کتاب، چرا فهرست بلند طرح‌ها ممکن است کمتر بفروشد؟"
+                "en": "Which of these is among the pricing tactics in the book?",
+                "fa": "کدام‌یک از این‌ها جزو تاکتیک‌های قیمت‌گذاری کتاب است؟"
               },
               "options": [
                 {
-                  "en": "Buyers pay a higher price",
-                  "fa": "خریداران قیمت بالاتری می‌دهند"
+                  "en": "Always open with a discount",
+                  "fa": "همیشه با تخفیف شروع کن"
                 },
                 {
-                  "en": "Buyers freeze and choose nothing",
-                  "fa": "خریداران خشکشان می‌زند و چیزی نمی‌خرند"
+                  "en": "Offer variations of your product",
+                  "fa": "نسخه‌های متنوع عرضه کن"
                 },
                 {
-                  "en": "Buyers trust you a great deal more",
-                  "fa": "خریداران خیلی بیشتر به تو اعتماد می‌کنند"
+                  "en": "Charge every buyer one price",
+                  "fa": "از هر خریدار یک قیمت بگیر"
                 }
               ],
               "answer": 1
@@ -1226,7 +1226,7 @@
               "id": "b29c2l3p3",
               "text": {
                 "en": "Ways to get there include making it easy to do business with you and creating a little theater, so that dealing with you is memorable.",
-                "fa": "راه‌های رسیدن به آن شامل آسان کردن معامله با تو و ساختن کمی نمایش است، تا سروکار داشتن با تو به یاد بماند."
+                "fa": "راه‌های رسیدن به آن شامل آسان کردن معامله با تو و افزودن کمی حال‌وهوای نمایش است، تا سروکار داشتن با تو به یاد بماند."
               }
             },
             {
@@ -1377,8 +1377,8 @@
               "kind": "card",
               "id": "b29c2l3p11",
               "text": {
-                "en": "Joint ventures with businesses that serve the same customers can also send leads. Gift cards or vouchers can give customers a reason to pass you on.",
-                "fa": "همکاری با کسب‌وکارهایی که به همان مشتریان خدمت می‌کنند هم می‌تواند سرنخ بفرستد. کارت هدیه یا کوپن می‌تواند به مشتری دلیلی بدهد که تو را معرفی کند."
+                "en": "Partner with businesses your customers deal with before they reach you, and swap leads. Handing out your gift card or voucher is one way to do it.",
+                "fa": "با کسب‌وکارهایی شریک شو که مشتریانت پیش از رسیدن به تو با آن‌ها سروکار دارند و سرنخ مبادله کن. دادن کارت هدیه یا کوپنِ خودت یکی از راه‌های آن است."
               }
             },
             {

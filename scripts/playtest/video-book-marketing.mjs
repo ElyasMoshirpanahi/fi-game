@@ -97,4 +97,5 @@ await run(`caption('The Reading Order still lists the same ten books.'); const o
 const file = path.join(out, 'book-marketing.mp4');
 const made = await rec.finish(file);
 console.log(JSON.stringify({ file, ...made, failedSteps: log, pageErrors: b.errors, facts }, null, 1));
+if (log.length || b.errors.length) process.exitCode = 1;
 b.close();
