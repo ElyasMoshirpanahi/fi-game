@@ -1,4 +1,5 @@
-// Issue #65: one video on a small phone (360x640), with the game's sound, of Basics 4 using the player's own values.
+// Issue #65: one video on a small phone (360x640), with the game's sound, of Basics 4 and books 25 and 26 using the
+// player's own values.
 //   own-values-3.mp4   the player sets capital 12,000 and yearly spending 30,000 in the first Lesson; then every changed
 //                      Lesson is played through: each ask and each Card with an own line stops on screen; the last
 //                      Lesson is shown again in Persian
@@ -82,6 +83,8 @@ await run(`caption('Yearly spending 30,000 and capital 12,000.'); await drag('ex
 await fact('values', `return saved();`);
 const LESSONS = [
   ['s4', 'Getting Better: log your net worth every 3 months.'],
+  ['b25c2l1', 'Antifragile: the barbell, 90 safe and 10 in bets.'],
+  ['b26c1l3', 'Poor Charlie: invert before each net worth log.'],
 ]; // the last one is played again in Persian
 for (const [id, text] of LESSONS) {
   await run(`caption(${JSON.stringify(text)}); await openLesson('${id}'); await wait(1200); caption('')`);
