@@ -1758,6 +1758,10 @@
             {
               "kind": "card",
               "id": "b06c2l3p11",
+              "mine": {
+                "en": "For your {capital}, a low-cost index fund only has to beat your own attempts after fees.",
+                "fa": "برای {capital} تو، کافی است صندوق شاخصی کم‌هزینه پس از کارمزد از تلاش‌های خودت بهتر باشد."
+              },
               "text": {
                 "en": "For your €40k, the hypothesis does not need to be perfectly true. It only needs to be true enough that a low-cost index fund beats your own attempts after fees.",
                 "fa": "برای ۴۰ هزار یوروی تو، لازم نیست این فرضیه کاملاً درست باشد. کافی است آن‌قدر درست باشد که یک صندوق شاخصی کم‌هزینه پس از کارمزدها از تلاش‌های خودت بهتر عمل کند."
@@ -2122,6 +2126,10 @@
             {
               "kind": "card",
               "id": "b06c3l1p1",
+              "mine": {
+                "en": "Diversification is how your {capital} can carry less risk for the same expected return.",
+                "fa": "تنوع‌بخشی یعنی {capital} تو با همان بازده مورد انتظار ریسک کمتری بکشد."
+              },
               "frame": true,
               "text": {
                 "en": "This Lesson distils chapters 8 and 9, on modern portfolio theory and how risk is rewarded. It matters because diversification is how your €40k can lower risk without giving up expected return.",
@@ -2577,9 +2585,23 @@
             {
               "kind": "card",
               "id": "b06c3l2p13",
+              "mine": {
+                "en": "Three months of your spending is about {reserve}.",
+                "fa": "سه ماه از خرج تو حدود {reserve} است."
+              },
               "text": {
                 "en": "Malkiel says every household needs a cash reserve covering a few months of living expenses. Keep more if your job or health makes your income uncertain.",
                 "fa": "Malkiel می‌گوید هر خانواده به ذخیرهٔ نقدی‌ای برای پوشش چند ماه هزینهٔ زندگی نیاز دارد. اگر شغل یا سلامتت درآمدت را نامطمئن می‌کند، بیشتر نگه دار."
+              }
+            },
+            {
+              "kind": "widget",
+              "id": "b06c3l2w1",
+              "widget": "own",
+              "asks": ["expenses"],
+              "title": {
+                "en": "Your yearly spending",
+                "fa": "خرج سالانه تو"
               }
             },
             {

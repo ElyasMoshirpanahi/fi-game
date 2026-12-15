@@ -26,7 +26,7 @@ export const RANK_MIN_SET = 6;
 export const LANGS = ['en', 'fa'];
 const wellFormedTap = (k) => k.type === 'tap' && Array.isArray(k.options) && k.options.length >= 3 && k.options.every(isPair) && Number.isInteger(k.answer) && k.answer >= 0 && k.answer < k.options.length;
 // The player's own values a book item may ask for (issue #49). Keep in step with MINE in the engine.
-const OWN_KEYS = ['name', 'capital', 'expenses', 'fuMoney'];
+const OWN_KEYS = ['capital', 'expenses'];
 // How the correct option of one tap Check compares in length with the wrong ones, in one language.
 // Returns { spread: the options differ too much, rank: 'longest' | 'shortest' | 'between' (ties count as between) }.
 export function lengthSignal(check, lang = 'en') {

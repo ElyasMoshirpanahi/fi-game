@@ -569,6 +569,10 @@
             {
               "kind": "card",
               "id": "b17c1l3p11",
+              "mine": {
+                "en": "Your {capital} compounds slowly; code adds leverage on top of it.",
+                "fa": "{capital} تو آهسته رشد مرکب می‌کند؛ کد اهرم بیشتری روی آن می‌گذارد."
+              },
               "text": {
                 "en": "Your roadmap puts most of your €40k in index ETFs. That capital compounds slowly, while code lets you add leverage without asking anyone.",
                 "fa": "نقشهٔ راهت بیشتر €۴۰k را در ETFهای شاخصی می‌گذارد. آن سرمایه آرام رشد می‌کند، اما کد اجازه می‌دهد بدون اجازه از کسی اهرم اضافه کنی."

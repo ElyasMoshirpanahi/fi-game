@@ -41,6 +41,10 @@
             {
               "kind": "card",
               "id": "b02c1l1p1",
+              "mine": {
+                "en": "Your {capital} needs a plan simple enough to follow for decades.",
+                "fa": "{capital} تو برنامه‌ای می‌خواهد که آن‌قدر ساده باشد که دهه‌ها دنبالش کنی."
+              },
               "frame": true,
               "text": {
                 "en": "This Lesson distils the introduction: where the book came from and its one-line strategy. It matters because your €40k and a Dutch salary need a plan simple enough to follow for decades.",
@@ -442,6 +446,10 @@
             {
               "kind": "card",
               "id": "b02c1l2p12",
+              "mine": {
+                "en": "Free of debt, every euro of your {capital} works for you.",
+                "fa": "بدون بدهی، هر یورو از {capital} تو برای خودت کار می‌کند."
+              },
               "text": {
                 "en": "Keeping your €40k free of debt means every euro of it can work for you. A loan payment would quietly take your ownership income first.",
                 "fa": "بدون بدهی نگه‌داشتن ۴۰ هزار یورو یعنی هر یورویش می‌تواند برایت کار کند. قسط وام بی‌صدا اول از درآمد مالکیتت برمی‌دارد."
@@ -613,6 +621,10 @@
             {
               "kind": "card",
               "id": "b02c1l3p9",
+              "mine": {
+                "en": "For you that is {target}: 25 times the {expenses} you spend in a year.",
+                "fa": "برای تو این یعنی {target}: ۲۵ برابر {expenses} خرج سالانه‌ات."
+              },
               "text": {
                 "en": "Full financial independence is the ultimate F-You Money: assets that cover your spending for good. The early cushion is the first step toward it.",
                 "fa": "استقلال مالی کامل نهایت F-You Money است: دارایی‌هایی که برای همیشه خرجت را پوشش دهند. پشتوانهٔ اولیه نخستین گام به سوی آن است."
@@ -670,6 +682,10 @@
             {
               "kind": "card",
               "id": "b02c1l3p12",
+              "mine": {
+                "en": "Your F-You number today: {months} months of your spending.",
+                "fa": "عدد «پول استقلال» امروز تو: {months} ماه از خرجت."
+              },
               "text": {
                 "en": "Write your F-You number in your quarterly net-worth log: months of expenses you could live on today. Watch it grow each quarter.",
                 "fa": "عدد F-You خودت را در گزارش فصلی دارایی خالص بنویس: چند ماه هزینه را امروز می‌توانی پوشش دهی. ببین هر فصل چطور رشد می‌کند."
@@ -679,7 +695,7 @@
               "kind": "widget",
               "id": "b02c1l3w1",
               "widget": "own",
-              "asks": ["fuMoney", "expenses", "capital"],
+              "asks": ["capital", "expenses"],
               "source": "ch. Why You Need F-You Money",
               "title": {
                 "en": "Your F-You number",
@@ -1906,9 +1922,23 @@
             {
               "kind": "card",
               "id": "b02c3l3p4",
+              "mine": {
+                "en": "You spend {expenses} a year, so your target is {target}.",
+                "fa": "سالی {expenses} خرج می‌کنی، پس هدف تو {target} است."
+              },
               "text": {
                 "en": "Flip the rule and you get the target: if 4 percent covers a year, you need 25 times your annual spending. €30,000 a year needs about €750,000.",
                 "fa": "قاعده را برعکس کن تا هدف را بگیری: اگر ۴ درصد یک سال را پوشش دهد، به ۲۵ برابر خرج سالانه نیاز داری. ۳۰٬۰۰۰ یورو در سال حدود ۷۵۰٬۰۰۰ یورو می‌خواهد."
+              }
+            },
+            {
+              "kind": "widget",
+              "id": "b02c3l3w1",
+              "widget": "own",
+              "asks": ["expenses"],
+              "title": {
+                "en": "Your yearly spending",
+                "fa": "خرج سالانه تو"
               }
             },
             {
@@ -1998,6 +2028,10 @@
             {
               "kind": "card",
               "id": "b02c3l3p10",
+              "mine": {
+                "en": "For you that point is {target}.",
+                "fa": "برای تو آن نقطه {target} است."
+              },
               "text": {
                 "en": "Collins’s point is freedom, not a spreadsheet. Once 4 percent of your assets covers your spending, work becomes optional.",
                 "fa": "نکتهٔ Collins آزادی است، نه یک صفحه‌گسترده. وقتی ۴ درصد دارایی‌ات خرجت را پوشش دهد، کار اختیاری می‌شود."
