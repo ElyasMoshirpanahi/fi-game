@@ -25,6 +25,47 @@ export const RANK_SHARE = 0.45;
 export const RANK_MIN_SET = 6;
 export const LANGS = ['en', 'fa'];
 const wellFormedTap = (k) => k.type === 'tap' && Array.isArray(k.options) && k.options.length >= 3 && k.options.every(isPair) && Number.isInteger(k.answer) && k.answer >= 0 && k.answer < k.options.length;
+// ---- Issue #43: the shape of every kind of Check, Guess first and Sort into buckets included, and the Sure mark.
+// Shape only: fairness (an answer worded in its source Card) is checked by validateBook. Returns a list of errors.
+const num = (v) => typeof v === 'number' && Number.isFinite(v);
+const uniqueIds = (list) => new Set(list.map((x) => x && x.id)).size === list.length;
+export function checkShape(k) {
+  const errs = []; const id = (k && k.id) || 'check';
+  if (!k || k.kind !== 'check') return [`${id}: kind must be check`];
+  if (!isPair(k.prompt)) errs.push(`${id}: prompt must be {en, fa}`);
+  if (k.sure !== undefined && (k.sure !== true || !['tap', 'tf'].includes(k.type))) errs.push(`${id}: sure may only be true, on a tap or tf Check`);
+  if (k.type === 'tap') {
+    if (!Array.isArray(k.options) || k.options.length < 3 || !k.options.every(isPair)) errs.push(`${id}: tap needs 3+ options, each {en, fa}`);
+    else if (!Number.isInteger(k.answer) || k.answer < 0 || k.answer >= k.options.length) errs.push(`${id}: answer must be an option index`);
+  } else if (k.type === 'tf') {
+    if (typeof k.answer !== 'boolean') errs.push(`${id}: tf answer must be boolean`);
+  } else if (k.type === 'order') {
+    const n = Array.isArray(k.options) ? k.options.length : 0;
+    if (n < 2 || !k.options.every(isPair)) errs.push(`${id}: order needs options, each {en, fa}`);
+    else if (!Array.isArray(k.answer) || k.answer.length !== n || new Set(k.answer).size !== n || k.answer.some((x) => !Number.isInteger(x) || x < 0 || x >= n)) errs.push(`${id}: order answer must be a permutation of 0..${n - 1}`);
+  } else if (k.type === 'guess') {
+    if (!['min', 'max', 'step', 'start', 'answer', 'tolerance'].every((f) => num(k[f]))) errs.push(`${id}: guess needs numbers min, max, step, start, answer, tolerance`);
+    else {
+      if (!(k.min < k.max)) errs.push(`${id}: guess min must be below max`);
+      if (!(k.step > 0) || k.step > k.max - k.min) errs.push(`${id}: guess step must be above 0 and fit the range`);
+      if (k.start < k.min || k.start > k.max) errs.push(`${id}: guess start must be in the range`);
+      if (k.answer < k.min || k.answer > k.max) errs.push(`${id}: guess answer must be in the range`);
+      if (!(k.tolerance > 0 && k.tolerance < 1)) errs.push(`${id}: guess tolerance is a share of the answer, above 0 and below 1`);
+      else if (k.start >= k.answer * (1 - k.tolerance) && k.start <= k.answer * (1 + k.tolerance)) errs.push(`${id}: guess start must not already count as right`);
+    }
+    if (!isPair(k.explain)) errs.push(`${id}: guess needs an explain {en, fa}`);
+    if (k.unit !== undefined && !(isPair(k.unit) && k.unit.en.includes('{n}') && k.unit.fa.includes('{n}'))) errs.push(`${id}: guess unit must be {en, fa}, each with {n}`);
+  } else if (k.type === 'sort') {
+    const buckets = Array.isArray(k.buckets) ? k.buckets : []; const items = Array.isArray(k.items) ? k.items : [];
+    if (buckets.length < 2 || buckets.length > 3) errs.push(`${id}: sort needs 2 or 3 buckets`);
+    if (items.length < 4 || items.length > 6) errs.push(`${id}: sort needs 4 to 6 items`);
+    if (!buckets.every((b) => b && typeof b.id === 'string' && b.id && isPair(b.label)) || !uniqueIds(buckets)) errs.push(`${id}: each bucket needs its own id and a label {en, fa}`);
+    if (!items.every((i) => i && typeof i.id === 'string' && i.id && isPair(i.label) && isPair(i.why)) || !uniqueIds(items)) errs.push(`${id}: each item needs its own id, a label {en, fa} and a why {en, fa}`);
+    if (!items.every((i) => i && buckets.some((b) => b && b.id === i.bucket))) errs.push(`${id}: each item must name one of the buckets`);
+    else if (!buckets.every((b) => items.some((i) => i.bucket === b.id))) errs.push(`${id}: every bucket needs at least one item`);
+  } else errs.push(`${id}: type must be tap, tf, order, guess or sort`);
+  return errs;
+}
 // The player's own values a book item may ask for (issue #49). Keep in step with MINE in the engine.
 const OWN_KEYS = ['capital', 'expenses'];
 // How the correct option of one tap Check compares in length with the wrong ones, in one language.
@@ -56,7 +97,7 @@ export function checkWording(checks, where, errs) {
   for (const k of checks.filter(wellFormedTap)) for (const lang of LANGS) {
     if (lengthSignal(k, lang).spread) errs.push(`${k.id}: ${lang} options differ too much in length (longest over ${LENGTH_RATIO}x the shortest and more than ${LENGTH_SLACK} characters apart)`);
   }
-  for (const k of checks) {
+  for (const k of checks.filter((x) => x.type !== 'guess')) { // a Guess is never asked in a Fare
     if (!isPair(k.fare)) errs.push(`${k.id}: needs a "fare" prompt {en, fa}: the same Check in other words`);
     else if (isPair(k.prompt) && LANGS.some((lang) => bare(k.fare[lang]) === bare(k.prompt[lang]))) errs.push(`${k.id}: the "fare" prompt must differ from the prompt in both languages, by more than case or punctuation`);
   }
@@ -139,7 +180,9 @@ export function validateBook(b, errs) {
               if (!Array.isArray(it.answer) || new Set(it.answer).size !== n || it.answer.some((x) => !Number.isInteger(x) || x < 0 || x >= n)) errs.push(`${it.id}: order answer must be a permutation of 0..${n - 1}`);
               it.options.forEach((o, i) => { if (!isPair(o)) errs.push(`${it.id}: option ${i} must be {en, fa}`); else if (src && !appearsIn(o.en, src.text.en)) errs.push(`${it.id}: option "${o.en}" is not worded in source card ${it.source}`); });
             }
-          } else errs.push(`${it.id}: type must be tap, tf or order`);
+          } else if (it.type === 'guess' || it.type === 'sort') errs.push(...checkShape(it));
+          else errs.push(`${it.id}: type must be tap, tf, order, guess or sort`);
+          if (it.sure !== undefined) errs.push(...checkShape(it).filter((e) => e.includes('sure')));
         } else if (it.kind === 'widget' && it.widget === 'own') { // issue #49: asks the player for their own values
           if (!isPair(it.title)) errs.push(`${it.id}: title must be {en, fa}`);
           if (!Array.isArray(it.asks) || !it.asks.length || it.asks.some((k) => !OWN_KEYS.includes(k))) errs.push(`${it.id}: asks must list keys from ${OWN_KEYS.join(', ')}`);

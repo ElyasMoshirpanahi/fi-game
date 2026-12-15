@@ -169,6 +169,30 @@ bdi.nw { white-space: nowrap; }
 .feedback .btn { flex: 0 0 auto; padding: 10px 18px; }
 .feedback.ok .btn { background: var(--ok); border-color: color-mix(in srgb, var(--ok) 70%, #000); color: var(--ink); }
 .feedback.bad .btn { background: var(--bad); border-color: color-mix(in srgb, var(--bad) 70%, #000); color: var(--ink); }
+/* Issue #43: the Sure mark, Guess first and Sort into buckets */
+.feedback.mid { background: var(--gold-soft); color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
+.feedback.mid .btn { background: var(--gold); border-color: color-mix(in srgb, var(--gold) 70%, #000); color: var(--ink); }
+.surerow { margin: 4px 0 14px; } .surerow .help { margin: 0 0 8px; }
+.surebtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.surebtns .btn { min-height: 48px; } .surebtns .btn[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+.guess { display: grid; gap: 8px; margin: 6px 0 14px; }
+.guessval { font-family: var(--hud-font); font-size: 28px; font-weight: 700; color: var(--gold); text-align: center; }
+.guessrange { width: 100%; height: 44px; accent-color: var(--accent); cursor: pointer; }
+.guessends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.guessout { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 12px; }
+.guesscell { border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; display: grid; gap: 4px; min-width: 0; }
+.guesscell span { font-size: 12px; color: var(--muted); } .guesscell b { font-family: var(--hud-font); font-size: 20px; overflow-wrap: anywhere; }
+.guesscell.real { border-color: var(--gold); } .guesscell.real b { color: var(--gold); }
+.explain { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); animation: rise .3s ease-out 1s both; }
+.sortnote { margin: 0 0 10px; font-size: 15px; } .sortnote.ok b { color: var(--ok); } .sortnote.bad { color: var(--bad); font-weight: 700; }
+.sortitems { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; min-height: 44px; }
+.sortitems .btn { min-height: 48px; padding: 10px 14px; font-size: 15px; }
+.sortitems .btn.sel { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 40%, transparent); }
+.buckets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .buckets.n2 { grid-template-columns: 1fr 1fr; }
+.bucket { min-height: 92px; border-radius: 12px; border: 1px dashed var(--line); background: var(--card); color: var(--text); padding: 8px 6px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; align-items: center; min-width: 0; overflow-wrap: anywhere; }
+.bucket:not([disabled]) { border-style: solid; border-color: var(--gold); }
+.bucket em { font-style: normal; font-size: 12px; color: var(--muted); }
+.sureline { font-weight: 700; }
 .feedback .msg { display: flex; flex-direction: column; gap: 2px; }
 .feedback .msg small { font-weight: 600; opacity: .85; }
 @keyframes rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -758,6 +782,9 @@ FI.content = (() => {
       part_fund: 'Index fund', part_flat: 'Rented flat', part_firm: 'Small business', partPays: 'Pays {n} a day', partOwned: 'Owned: {n}', partBuy: 'Buy · {n} Coins',
       machineRule: 'A Part pays from the day after you buy it. Parts are never sold or lost. While you are away, the machine pays for {n} days at most.',
       machineEarned: 'Your machine earned {n} Coins', machineDayOne: 'For the 1 day since you were last here.', machineDays: 'For the {n} days since you were last here.', collect: 'Collect',
+      sureAsk: 'First, how sure are you?', sureYes: 'Sure', sureNo: 'Not sure', sureLine: 'Sure {n} times, right {m}', sureBonus: '+{n} for being sure',
+      guessLock: 'Lock my guess', guessYours: 'Your guess', guessReal: 'The real number', guessSlider: 'Your guess. Use the arrow keys to move it.', guessClose: 'Close enough. That counts as right.', guessFar: 'Not close this time. No Heart lost, and this Card comes back in Review tomorrow.',
+      sortHelp: 'Tap an item, then tap the bucket it belongs in.', sortMiss: 'Not there. Try another bucket.', sortRight: 'Right.', sortPicked: '{x} picked. Now tap its bucket.', sortLeft: 'Items to sort',
     },
     fa: {
       title: 'نقشه راه استقلال مالی', subtitle: 'استقلال مالی با سرمایه و دانش',
@@ -818,6 +845,9 @@ FI.content = (() => {
       part_fund: 'صندوق شاخصی', part_flat: 'آپارتمان اجاره‌ای', part_firm: 'کسب‌وکار کوچک', partPays: 'روزی {n} سکه', partOwned: 'داری: {n}', partBuy: 'خرید · {n} سکه',
       machineRule: 'هر قطعه از روز بعد از خرید سکه می‌دهد. قطعه‌ها فروخته یا گم نمی‌شوند. وقتی نیستی، ماشین حداکثر برای {n} روز می‌پردازد.',
       machineEarned: 'ماشینت {n} سکه درآمد داشت', machineDayOne: 'برای ۱ روزی که اینجا نبودی.', machineDays: 'برای {n} روزی که اینجا نبودی.', collect: 'دریافت',
+      sureAsk: 'اول بگو چقدر مطمئنی.', sureYes: 'مطمئنم', sureNo: 'مطمئن نیستم', sureLine: '{n} بار مطمئن، {m} بار درست', sureBonus: '+{n} برای اطمینان',
+      guessLock: 'حدسم را ثبت کن', guessYours: 'حدس تو', guessReal: 'عدد واقعی', guessSlider: 'حدس تو. با کلیدهای جهت جابه‌جایش کن.', guessClose: 'به اندازه کافی نزدیک بود. درست حساب می‌شود.', guessFar: 'این بار نزدیک نبود. قلبی از دست نرفت و این کارت فردا در مرور برمی‌گردد.',
+      sortHelp: 'یک مورد را بزن، بعد دسته‌ای را که به آن تعلق دارد.', sortMiss: 'آنجا نیست. دسته دیگری را امتحان کن.', sortRight: 'درست.', sortPicked: '{x} انتخاب شد. حالا دسته‌اش را بزن.', sortLeft: 'موردهای مانده',
     },
   };
 
@@ -851,11 +881,15 @@ FI.content = (() => {
                   'با ۲۵ برابر، ۶۰۰ هزار تا ۱ میلیون یورو یعنی هزینه سالانه ۲۴ تا ۴۰ هزار یورو. با بودجه خودت تنظیم کن.') },
         { kind: 'widget', id: 's1w2', widget: 'own', asks: ['expenses', 'capital'], source: 'section 1', title: T('Your own numbers', 'عددهای خودت') },
         { kind: 'widget', id: 's1w1', widget: 'sliders', source: 'section 1', title: T('Try the numbers', 'اعداد را امتحان کن') },
-        { kind: 'check', id: 's1k3', type: 'tf', source: 's1c3',
+        { kind: 'check', id: 's1k3', type: 'tf', sure: true, source: 's1c3',
           prompt: T('Capital of 10 times annual expenses is enough to live from money from money.', 'سرمایه ۱۰ برابر هزینه سالانه برای زندگی از «پول از پول» کافی است.'), fare: T('Someone who spends €30k a year can live from money from money with €300k of capital.', 'کسی که سالی ۳۰ هزار یورو خرج می‌کند با ۳۰۰ هزار یورو سرمایه می‌تواند از «پول از پول» زندگی کند.'), answer: false },
         { kind: 'check', id: 's1k4', type: 'tap', source: 's1c4',
           prompt: T('Where does the 25x rule come from?', 'قاعده ۲۵ برابر از کجا آمده؟'), fare: T('The 25 times multiple traces back to which source?', 'ریشه ضریب ۲۵ برابر به کدام منبع برمی‌گردد؟'),
           options: [T('Bengen and the Trinity study', 'بنگن و مطالعه ترینیتی'), T('The Dutch Box 3 tax legislation', 'قانون مالیاتی Box 3 در هلند'), T('A rule of thumb from Reddit forums', 'قاعده سرانگشتی انجمن‌های ردیت')], answer: 0 },
+        { kind: 'check', id: 's1k7', type: 'guess', source: 's1c5',
+          prompt: T('You spend €30k a year. How much capital is 25 times that?', 'سالی ۳۰ هزار یورو خرج می‌کنی. ۲۵ برابرش چقدر سرمایه است؟'),
+          min: 0, max: 1500000, step: 25000, start: 300000, answer: 750000, tolerance: 0.1, unit: T('€{n}', '{n} یورو'),
+          explain: T('25 times €30k is €750k. For a European early retiree that is the floor, not the target.', '۲۵ برابر ۳۰ هزار یورو می‌شود ۷۵۰ هزار یورو. برای بازنشسته زودهنگام اروپایی این کف است، نه هدف.') },
         { kind: 'card', id: 's1c6', source: 'section 1, bullet 3',
           text: T('That number is not built by investing €40k. It is built by ownership: startup equity, a product, a business.',
                   'این عدد با سرمایه‌گذاریِ ۴۰ هزار ساخته نمی‌شود؛ با مالکیت ساخته می‌شود (سهم استارتاپ، محصول، کسب‌وکار).') },
@@ -905,6 +939,17 @@ FI.content = (() => {
         { kind: 'card', id: 's2c5', chip: T('2 to 3 months', '۲–۳ ماه'), source: 'section 2, stage 4',
           text: T('Stage 4, Tax and geography: tax residency, Dutch Box 3, tax treaties, broker access. No single good book; use official sources.',
                   'مرحله ۴، مالیات و جغرافیا: اقامت مالیاتی، Box 3 هلند، معاهدات مالیاتی، دسترسی به کارگزار. کتاب خوبی ندارد؛ منابع رسمی.') },
+        { kind: 'check', id: 's2k10', type: 'sort', source: 's2c5',
+          prompt: T('Which Stage teaches it?', 'هر کدام را کدام مرحله آموزش می‌دهد؟'), fare: T('Sort each subject into the Stage that teaches it.', 'هر موضوع را در مرحله‌ای بگذار که آن را آموزش می‌دهد.'),
+          buckets: [{ id: 'found', label: T('Foundations', 'پایه‌ها') }, { id: 'value', label: T('Valuation', 'ارزش‌گذاری') }, { id: 'tax', label: T('Tax and geography', 'مالیات و جغرافیا') }],
+          items: [
+            { id: 'fees', label: T('Fees', 'کارمزد'), bucket: 'found', why: T('Fees are Stage 1, next to compounding and inflation.', 'کارمزد در مرحله ۱ است، کنار مرکب شدن و تورم.') },
+            { id: 'dcf', label: T('DCF', 'DCF'), bucket: 'value', why: T('DCF is how Stage 3 puts a value on a business.', 'DCF روش مرحله ۳ برای ارزش‌گذاری یک کسب‌وکار است.') },
+            { id: 'box3', label: T('Dutch Box 3', 'Box 3 هلند'), bucket: 'tax', why: T('Box 3 is the Dutch tax on savings and investments, a Stage 4 subject.', 'Box 3 مالیات هلند بر پس‌انداز و سرمایه‌گذاری است، موضوع مرحله ۴.') },
+            { id: 'infl', label: T('Inflation', 'تورم'), bucket: 'found', why: T('Inflation is one of the Stage 1 basics.', 'تورم از پایه‌های مرحله ۱ است.') },
+            { id: 'treaty', label: T('Tax treaties', 'معاهدات مالیاتی'), bucket: 'tax', why: T('Tax treaties are Stage 4, with tax residency.', 'معاهدات مالیاتی در مرحله ۴ هستند، کنار اقامت مالیاتی.') },
+            { id: 'unit', label: T('Unit economics', 'unit economics'), bucket: 'value', why: T('Unit economics is Stage 3, next to financial statements.', 'unit economics در مرحله ۳ است، کنار صورت‌های مالی.') },
+          ] },
         { kind: 'card', id: 's2c14', source: 'library stage 4 (ind.nl line corrected per roadmap-facts row 14)', cite: 'https://www.belastingdienst.nl/',
           text: T('Stage 4 sources: belastingdienst.nl (Box 3, tax residency), ind.nl (residence permit, highly skilled migrant salary thresholds), and one session with an expat tax advisor in the Netherlands. Worth it.',
                   'منابع مرحله ۴: belastingdienst.nl (Box 3، اقامت مالیاتی)، ind.nl (اجازه اقامت، آستانه حقوق مهاجر متخصص)، و یک جلسه با مشاور مالیاتی expat در هلند. ارزشش را دارد.') },
@@ -1089,6 +1134,10 @@ FI.content = (() => {
     id: l.id, book: true, bookId: bk.id, circleId: c.id, name: l.title, points: l.points, checks: l.checks, minutes: l.minutes,
     fareSize: 3, xp: LESSON_XP, hints: 'full', theme: 'book', items: null,
   }))));
+  // A Sort Check (issue #43) carries its answer in its items. The content adds it as `answer`, item id to bucket id,
+  // so a Sort placed in one go is judged like any other Check.
+  const withSortAnswer = (k) => (k.kind === 'check' && k.type === 'sort' && Array.isArray(k.items) ? { ...k, answer: Object.fromEntries(k.items.map((i) => [i.id, i.bucket])) } : k);
+  for (const st of pathStations) st.items = st.items.map(withSortAnswer);
   const stations = pathStations.concat(lessonStations);
   const allStations = () => pathStations;
   const rank = (bk) => bk.stage * 2 + (bk.must ? 0 : 1);
@@ -1115,7 +1164,7 @@ FI.content = (() => {
   };
   const registerBook = (json, expectedId) => {
     if (!json || !Array.isArray(json.circles) || (expectedId && json.id !== expectedId)) return false;
-    for (const c of json.circles) for (const l of c.lessons || []) { const st = station(l.id); if (st) st.items = l.items.map(shuffleTap); }
+    for (const c of json.circles) for (const l of c.lessons || []) { const st = station(l.id); if (st) st.items = l.items.map(shuffleTap).map(withSortAnswer); }
     loadedBooks[json.id] = true;
     return true;
   };
@@ -1203,6 +1252,9 @@ FI.engine = (() => {
     mode: 'EN', muted: false,
     screen: 'path', stationId: null, phase: null,
     queue: [], current: null, flipped: false, misses: 0, hint: false,
+    // issue #43, never saved: sure = the Sure mark of the open Check (true, false, or null before it is marked);
+    // guess = the value a Guess was locked at; sort = the items of the open Sort placed so far and its misses.
+    sure: null, guess: null, sort: null,
     returns: [], fare: null, fareAttempt: 0, run: null,
     coins: 0, awarded: {}, rings: {}, lit: {}, farePassed: {}, xp: 0,
     sliders: { capital: 40000, ret: 5, expenses: 30000 },
@@ -1235,6 +1287,15 @@ FI.engine = (() => {
   });
 
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // ---- Check kinds of issue #43: Guess first, Sort into buckets, the Sure mark.
+  // A Guess is never a Fare, a Return, a Review or a Recap question. Right within its tolerance; outside it, neither right nor wrong.
+  const askable = (k) => k.type !== 'guess';
+  const guessHit = (k, v) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v - k.answer) <= k.tolerance * Math.abs(k.answer);
+  const judge = (k, v) => (k.type === 'guess' ? guessHit(k, v) : same(v, k.answer));
+  const SURE_PAY = 2; // a first right answer marked Sure pays this on top
+  // The copy of a Check kept in the Deck or a Recap, enough to ask it again without the Lesson loaded.
+  const snap = (k) => ({ id: k.id, type: k.type, prompt: k.prompt, options: k.options || null, answer: k.answer, ...(k.type === 'sort' ? { buckets: k.buckets, items: k.items } : {}), ...(k.sure ? { sure: true } : {}) });
+  const clearCheck = (s) => { s.sure = null; s.guess = null; s.sort = null; };
   // Notes: the player's own page for a book. A page is about NOTE_PAGE_WORDS words (the roadmap asks for one page per book).
   const NOTE_MAX_CHARS = 20000;
   const NOTE_PAGE_WORDS = 300;
@@ -1429,7 +1490,7 @@ FI.engine = (() => {
   const reviewMinutes = (n) => Math.max(1, Math.round(n / 2));
   // The count a Lesson keeps while it is played. `at` is a time sent by the app; the engine never reads the clock.
   // partial: the Lesson was entered part-way (a reload, a bookmark). Its earlier answers are not known, so it is never judged clean.
-  const begin = (s, id, at, partial) => { s.tally = { seen: {}, run: 0, best: 0, coins: 0, xp0: s.xp, at: Number.isFinite(at) && !partial ? at : null, replay: !!(s.lit[id] || s.farePassed[id]), missed: [], partial: !!partial }; };
+  const begin = (s, id, at, partial) => { s.tally = { seen: {}, run: 0, best: 0, coins: 0, xp0: s.xp, at: Number.isFinite(at) && !partial ? at : null, replay: !!(s.lit[id] || s.farePassed[id]), missed: [], partial: !!partial, sure: 0, sureRight: 0, unsure: 0 }; };
   const mark = (s, checkId, ok) => { if (s.tally && (!ok || s.tally.seen[checkId] === undefined)) s.tally.seen[checkId] = ok; };
   // The rewards of the Pick that is owed, in the order of the cards. A Part discount no better than the one held is shown but cannot be taken (ok: false).
   function pickOffers(s) {
@@ -1474,7 +1535,7 @@ FI.engine = (() => {
     if (level !== null) s.events.push('level-up');
     s.end = { step: 'score', replay: false, level, hearts: heartsOn(s) ? s.hearts.n : null, right: firsts.filter(Boolean).length, total: firsts.length, best: t.best, clean,
       secs: t.at !== null && Number.isFinite(at) ? Math.max(0, Math.round((at - t.at) / 1000)) : null,
-      xp: s.xp - t.xp0, coins: t.coins, missed: t.missed.slice(), pick, streak };
+      xp: s.xp - t.xp0, coins: t.coins, missed: t.missed.slice(), pick, streak, sure: t.sure + t.unsure > 0 ? { n: t.sure, m: t.sureRight } : null };
   }
 
   // ---- Shape of saved progress. A saved document or a backup is foreign text: every durable key is
@@ -1486,8 +1547,10 @@ FI.engine = (() => {
   const mapOf = (ok) => (v) => isMap(v) && Object.values(v).every(ok);
   const listOf = (ok) => (v) => Array.isArray(v) && v.every(ok);
   const isPair = (v) => isMap(v) && isText(v.en) && isText(v.fa);
-  const isCheck = (k) => k === null || (isMap(k) && isText(k.id) && ['tap', 'tf', 'order'].includes(k.type) && isPair(k.prompt)
-    && (k.options === null || listOf(isPair)(k.options)) && (isFlag(k.answer) || isCount(k.answer) || listOf(isCount)(k.answer)));
+  const isSortCopy = (k) => listOf((b) => isMap(b) && isText(b.id) && isPair(b.label))(k.buckets) && listOf((i) => isMap(i) && isText(i.id) && isPair(i.label) && isText(i.bucket) && isPair(i.why))(k.items)
+    && k.options === null && mapOf(isText)(k.answer);
+  const isCheck = (k) => k === null || (isMap(k) && isText(k.id) && ['tap', 'tf', 'order', 'sort'].includes(k.type) && isPair(k.prompt) && (k.sure === undefined || k.sure === true)
+    && (k.type === 'sort' ? isSortCopy(k) : (k.options === null || listOf(isPair)(k.options)) && (isFlag(k.answer) || isCount(k.answer) || listOf(isCount)(k.answer))));
   const SHAPE = {
     mode: (v) => MODES.includes(v), muted: isFlag, milestone: isFlag, coins: isCount, xp: isCount, earned: isCount, shards: (v) => Number.isInteger(v) && v >= 0,
     streak: (v) => isMap(v) && Number.isInteger(v.n) && v.n >= 0 && Number.isInteger(v.best) && v.best >= v.n && (v.last === null || Number.isInteger(v.last)) && (v.from === undefined ? Object.keys(v).length === 3 : Number.isInteger(v.from) && Object.keys(v).length === 4),
@@ -1525,7 +1588,7 @@ FI.engine = (() => {
   };
   // The durable keys of `data` whose value has the wrong shape.
   const badKeys = (data) => (isMap(data) ? Object.keys(SHAPE).filter((k) => data[k] !== undefined && !SHAPE[k](data[k])) : []);
-  const checksOf = (content, stationId) => content.station(stationId).items.filter((i) => i.kind === 'check');
+  const checksOf = (content, stationId) => content.station(stationId).items.filter((i) => i.kind === 'check' && askable(i));
   const queueReturn = (s, cardId) => { if (!s.returns.includes(cardId)) s.returns.push(cardId); };
 
   // ---- Review Deck (spec 1): missed and bookmarked Cards come back on a fixed ladder of days.
@@ -1543,11 +1606,11 @@ FI.engine = (() => {
     if (!st || !st.items) return;
     const card = st.items.find((i) => i.id === cardId && i.kind === 'card');
     if (!card) return;
-    const own = st.items.filter((i) => i.kind === 'check' && i.source === cardId);
+    const own = st.items.filter((i) => i.kind === 'check' && i.source === cardId && askable(i));
     const want = checkId || (entry.check && entry.check.id);
     const check = own.find((i) => i.id === want) || own[0];
     entry.text = card.text;
-    entry.check = check ? { id: check.id, type: check.type, prompt: check.prompt, options: check.options || null, answer: check.answer } : null;
+    entry.check = check ? snap(check) : null;
   }
   const newEntry = (s, stationId, cardId, text) => ({ stationId, cardId, text, check: null, box: 0, due: s.today + LADDER[0], missed: false, marked: false });
   function enqueue(s, content, stationId, cardId, reason, checkId) {
@@ -1556,6 +1619,7 @@ FI.engine = (() => {
     if (!s.deck[cardId]) s.deck[cardId] = newEntry(s, stationId, cardId, card.text);
     refresh(s, content, cardId, checkId);
     if (reason === 'missed' && s.tally && !s.tally.missed.includes(cardId)) s.tally.missed.push(cardId);
+    if (reason === 'later') reason = 'missed'; // a Guess far off: the Card is due tomorrow, as after a miss, though the answer was not wrong
     const entry = s.deck[cardId];
     // A miss restarts the ladder. A Card already due stays due: a miss must not push it out of today's Review.
     if (reason === 'missed') { entry.missed = true; entry.box = 0; if (entry.due > s.today) entry.due = s.today + LADDER[0]; } else entry.marked = true;
@@ -1569,16 +1633,17 @@ FI.engine = (() => {
     }
   }
   // Move a reviewed Card on the ladder: up one step when right, back to the first step when wrong.
-  function settle(s, cardId, ok, answered) {
+  // sure: the Sure mark (true, false or null). Sure and right pays SURE_PAY more; not sure and right moves one step less.
+  function settle(s, cardId, ok, answered, sure = null) {
     const entry = s.deck[cardId];
     if (!entry) return;
     s.reviewed = { day: s.today, n: (s.reviewed && s.reviewed.day === s.today ? s.reviewed.n : 0) + 1 };
     if (ok) {
       // One Coin per Card and ladder step, ever: leaving and rejoining the Deck cannot farm Coins.
       const paid = `review:${cardId}:${entry.box}`;
-      if (!s.awarded[paid]) { s.awarded[paid] = true; pay(s, 1); }
+      if (!s.awarded[paid]) { s.awarded[paid] = true; pay(s, 1 + (sure === true ? SURE_PAY : 0)); }
       if (answered) { s.events.push('correct'); comboUp(s); }
-      entry.box += 1;
+      entry.box += sure === false ? 0 : 1;
       if (entry.box >= LADDER.length) { delete s.deck[cardId]; s.review.retired = true; } else { entry.due = s.today + LADDER[entry.box]; s.review.nextIn = LADDER[entry.box]; }
     } else { entry.box = 0; entry.due = s.today + LADDER[0]; if (answered) { comboDown(s); s.events.push('wrong'); } }
     s.review.phase = 'result'; s.review.ok = ok;
@@ -1590,10 +1655,11 @@ FI.engine = (() => {
   const recapOpen = (s, content, sec) => !!sec && sec.runs.length > 0 && sec.runs.every((id) => s.lit[id] || s.farePassed[id]);
   function recapEntries(s, content, sec) {
     const lessons = sec.runs.map((id) => content.station(id)).filter((st) => st && st.items);
-    const asEntry = (st, k) => { const card = st.items.find((i) => i.id === k.source && i.kind === 'card'); return card ? { stationId: st.id, cardId: card.id, text: card.text, check: { id: k.id, type: k.type, prompt: k.prompt, options: k.options || null, answer: k.answer } } : null; };
+    // The Recap asks no Sure mark: it moves no Card on the ladder and pays at its end only.
+    const asEntry = (st, k) => { const card = st.items.find((i) => i.id === k.source && i.kind === 'card'); if (!card) return null; const check = snap(k); delete check.sure; return { stationId: st.id, cardId: card.id, text: card.text, check }; };
     const missed = []; const fill = [];
     for (const st of lessons) {
-      const checks = st.items.filter((i) => i.kind === 'check');
+      const checks = st.items.filter((i) => i.kind === 'check' && askable(i));
       const mine = checks.filter((k) => s.deck[k.source] && s.deck[k.source].missed).map((k) => asEntry(st, k)).filter(Boolean);
       const seen = new Set(); // one question a Card
       for (const e of mine) if (!seen.has(e.cardId)) { seen.add(e.cardId); missed.push(e); }
@@ -1609,7 +1675,7 @@ FI.engine = (() => {
     if (s.queue.length) {
       const id = s.queue.shift();
       const it = content.item(s.stationId, id);
-      s.current = id; s.flipped = false; s.misses = 0; s.hint = false;
+      s.current = id; s.flipped = false; s.misses = 0; s.hint = false; clearCheck(s);
       s.phase = it.kind === 'check' ? 'check' : it.kind === 'widget' ? 'widget' : 'card';
       // Resume position: index of this item in the Station's own order, only during the first pass.
       if (s.run && !s.run.returning) s.run.pos = indexIn(content, s.stationId, id);
@@ -1636,7 +1702,7 @@ FI.engine = (() => {
     s.fareAttempt += 1;
     if (s.run) s.run.pos = content.station(s.stationId).items.length;
     s.fare = { questions, index: 0, missed: [], attempt: s.fareAttempt };
-    s.current = questions[0]; s.phase = 'fare'; s.misses = 0; s.hint = false; s.flipped = false;
+    s.current = questions[0]; s.phase = 'fare'; s.misses = 0; s.hint = false; s.flipped = false; clearCheck(s);
     s.events.push('fare');
     return s;
   }
@@ -1659,7 +1725,7 @@ FI.engine = (() => {
     takePick(s, 'coins'); // a Pick left open is never lost: it pays its Coins
     s.tally = null; s.end = null;
     s.screen = 'path'; s.stationId = null; s.phase = null; s.current = null;
-    s.queue = []; s.returns = []; s.fare = null; s.fareAttempt = 0; s.hint = false; s.misses = 0; s.run = null; s.review = null; s.notesFor = null; s.heartWall = false;
+    s.queue = []; s.returns = []; s.fare = null; s.fareAttempt = 0; s.hint = false; s.misses = 0; s.run = null; clearCheck(s); s.review = null; s.notesFor = null; s.heartWall = false;
     return s;
   }
 
@@ -1679,6 +1745,69 @@ FI.engine = (() => {
   }
   function relight(s, content) {
     for (const st of content.stations) if (s.farePassed[st.id] && !s.lit[st.id]) light(s, content, st.id);
+  }
+
+  // A Lesson Check or Fare question answered, right (ok) or not. A Guess outside its tolerance is neither (phase 'guessed').
+  function answered(s, content, k, ok, at) {
+    if (s.phase === 'check') {
+      const after = () => { if (s.run && !s.run.returning) s.run.pos = indexIn(content, s.stationId, k.id) + 1; }; // a reload resumes on the next item
+      if (k.type === 'guess' && !ok) {
+        // No Heart lost, the Combo kept, the Lesson still clean: the Card is due in Review tomorrow.
+        s.phase = 'guessed'; s.events.push('guessed');
+        enqueue(s, content, s.stationId, k.source, 'later');
+        after();
+        return s;
+      }
+      const sure = k.sure && s.misses === 0 ? s.sure : null; // the Sure mark counts on the first answer only
+      if (sure !== null && s.tally) { if (sure) { s.tally.sure += 1; if (ok) s.tally.sureRight += 1; } else s.tally.unsure += 1; }
+      mark(s, k.id, ok);
+      if (ok) {
+        s.phase = 'correct'; s.events.push('correct'); comboUp(s);
+        if (k.type === 'guess') s.events.push('guessed');
+        if (!s.awarded[k.id]) {
+          s.awarded[k.id] = true; pay(s, comboPay(s.combo) + (sure === true ? SURE_PAY : 0));
+          if (sure === true) s.events.push('sure-paid');
+          s.rings[s.stationId] = (s.rings[s.stationId] || 0) + 1;
+        }
+        after();
+      } else {
+        s.misses += 1; comboDown(s); s.events.push('wrong'); loseHeart(s, at);
+        // Spec 15: the first wrong answer is the sign the Card was not understood. It Returns in this Lesson and enters the Deck.
+        // A Sort ends with its last item placed, so a Sort with a miss is revealed at once: one wrong answer, one Heart at most.
+        if (s.misses === 1 && k.type !== 'sort') { s.hint = true; s.events.push('hint'); queueReturn(s, k.source); enqueue(s, content, s.stationId, k.source, 'missed', k.id); }
+        else { s.phase = 'revealed'; queueReturn(s, k.source); enqueue(s, content, s.stationId, k.source, 'missed', k.id); s.events.push('revealed'); }
+      }
+      return s;
+    }
+    // Fare: no Hints, one attempt per question, result after the last one.
+    mark(s, k.id, ok);
+    if (ok) comboUp(s); else { comboDown(s); loseHeart(s, at); s.fare.missed.push(k.id); enqueue(s, content, s.stationId, k.source, 'missed', k.id); }
+    s.events.push(ok ? 'correct' : 'wrong');
+    s.fare.index += 1;
+    if (s.fare.index < s.fare.questions.length) { s.current = s.fare.questions[s.fare.index]; clearCheck(s); return s; }
+    if (s.fare.missed.length === 0) {
+      s.phase = 'fare-passed'; s.events.push('fare-passed');
+      s.farePassed[s.stationId] = true;
+      light(s, content, s.stationId);
+      relight(s, content);
+      finish(s, at);
+    } else {
+      s.phase = 'fare-failed'; s.events.push('fare-failed');
+    }
+    return s;
+  }
+  // A Review or Recap question answered.
+  function reviewAnswered(s, content, ok) {
+    const id = s.review.ids[s.review.index];
+    const e = entryOf(s, id);
+    if (s.review.recap) {
+      // A Recap moves no Card on the ladder. A miss puts the Card in the Deck, the same safety net as a Lesson.
+      if (ok) { s.review.right += 1; s.events.push('correct'); comboUp(s); } else { comboDown(s); s.events.push('wrong'); enqueue(s, content, e.stationId, e.cardId, 'missed', e.check.id); }
+      s.review.phase = 'result'; s.review.ok = ok;
+      return s;
+    }
+    settle(s, id, ok, true, e.check.sure ? s.sure : null);
+    return s;
   }
 
   function reduce(prev, action, content) { const s = step(prev, action, content); keepScore(prev, s, action.type); return s; }
@@ -1799,7 +1928,7 @@ FI.engine = (() => {
         const r = s.review;
         if (r.phase === 'card' && entryOf(s, r.ids[r.index]) && entryOf(s, r.ids[r.index]).check) { r.phase = 'check'; return s; }
         if (r.phase === 'result') {
-          r.index += 1; r.ok = null; r.retired = false; r.nextIn = 0;
+          r.index += 1; r.ok = null; r.retired = false; r.nextIn = 0; clearCheck(s);
           r.phase = r.index >= r.ids.length ? 'done' : r.recap ? 'check' : 'card';
           if (r.phase === 'done' && r.recap) {
             // The first finished Recap of a Section pays once. Every finished Recap counts the day, as a Lesson does.
@@ -1815,15 +1944,7 @@ FI.engine = (() => {
         const id = s.review.ids[s.review.index];
         const e = entryOf(s, id);
         if (!e || !e.check) return s;
-        const ok = same(action.value, e.check.answer);
-        if (s.review.recap) {
-          // A Recap moves no Card on the ladder. A miss puts the Card in the Deck, the same safety net as a Lesson.
-          if (ok) { s.review.right += 1; s.events.push('correct'); comboUp(s); } else { comboDown(s); s.events.push('wrong'); enqueue(s, content, e.stationId, e.cardId, 'missed', e.check.id); }
-          s.review.phase = 'result'; s.review.ok = ok;
-          return s;
-        }
-        settle(s, id, ok, true);
-        return s;
+        return reviewAnswered(s, content, judge(e.check, action.value));
       }
       case 'REVIEW_RATE': {
         if (s.screen !== 'review' || s.review.phase !== 'card') return s;
@@ -1886,44 +2007,41 @@ FI.engine = (() => {
         if (s.phase !== 'check' && s.phase !== 'fare') return s;
         if (atRisk(s) && s.hearts.n === 0) { s.heartWall = true; return s; } // the Lesson is paused until a heart is back
         const k = content.item(s.stationId, s.current);
-        const ok = same(action.value, k.answer);
-        if (s.phase === 'check') {
-          mark(s, k.id, ok);
-          if (ok) {
-            s.phase = 'correct'; s.events.push('correct'); comboUp(s);
-            if (!s.awarded[k.id]) {
-              s.awarded[k.id] = true; pay(s, comboPay(s.combo));
-              s.rings[s.stationId] = (s.rings[s.stationId] || 0) + 1;
-            }
-            // A reload after Correct resumes on the next item, not on this Check.
-            if (s.run && !s.run.returning) s.run.pos = indexIn(content, s.stationId, k.id) + 1;
-          } else {
-            s.misses += 1; comboDown(s); s.events.push('wrong'); loseHeart(s, action.at);
-            // Spec 15: the first wrong answer is the sign the Card was not understood. It Returns in this Lesson and enters the Deck.
-            if (s.misses === 1) { s.hint = true; s.events.push('hint'); queueReturn(s, k.source); enqueue(s, content, s.stationId, k.source, 'missed', k.id); }
-            else { s.phase = 'revealed'; queueReturn(s, k.source); enqueue(s, content, s.stationId, k.source, 'missed', k.id); s.events.push('revealed'); }
-          }
-          return s;
-        }
-        // Fare: no Hints, one attempt per question, result after the last one.
-        mark(s, k.id, ok);
-        if (ok) comboUp(s); else { comboDown(s); loseHeart(s, action.at); s.fare.missed.push(k.id); enqueue(s, content, s.stationId, k.source, 'missed', k.id); }
-        s.events.push(ok ? 'correct' : 'wrong');
-        s.fare.index += 1;
-        if (s.fare.index < s.fare.questions.length) { s.current = s.fare.questions[s.fare.index]; return s; }
-        if (s.fare.missed.length === 0) {
-          s.phase = 'fare-passed'; s.events.push('fare-passed');
-          s.farePassed[s.stationId] = true;
-          light(s, content, s.stationId);
-          relight(s, content);
-          finish(s, action.at);
-        } else {
-          s.phase = 'fare-failed'; s.events.push('fare-failed');
-        }
+        if (k.type === 'guess') { if (s.phase !== 'check' || typeof action.value !== 'number' || !Number.isFinite(action.value)) return s; s.guess = action.value; }
+        return answered(s, content, k, judge(k, action.value), action.at);
+      }
+      case 'SURE': {
+        // The Sure mark, before the first answer to a Check that asks it. It can be changed until that answer.
+        const inLesson = s.screen === 'station' && s.phase === 'check' && s.misses === 0;
+        const r = s.review;
+        const inReview = s.screen === 'review' && r && r.phase === 'check' && !r.recap;
+        const k = inLesson ? content.item(s.stationId, s.current) : inReview && entryOf(s, r.ids[r.index]) ? entryOf(s, r.ids[r.index]).check : null;
+        if (!k || !k.sure || typeof action.value !== 'boolean') return s;
+        s.sure = action.value;
         return s;
       }
+      case 'SORT_DROP': {
+        // One item of a Sort dropped in one bucket. A right drop places it; a wrong one counts a miss and the item stays.
+        // The Sort is answered when every item is placed: right with no miss, else one wrong answer.
+        const { item, bucket } = action.value || {};
+        const inLesson = s.screen === 'station' && (s.phase === 'check' || s.phase === 'fare');
+        const r = s.review;
+        const inReview = s.screen === 'review' && r && r.phase === 'check';
+        if (inLesson && atRisk(s) && s.hearts.n === 0) { s.heartWall = true; return s; }
+        const k = inLesson ? content.item(s.stationId, s.current) : inReview && entryOf(s, r.ids[r.index]) ? entryOf(s, r.ids[r.index]).check : null;
+        if (!k || k.type !== 'sort') return s;
+        const it = k.items.find((x) => x.id === item);
+        if (!it || !k.buckets.some((b) => b.id === bucket)) return s;
+        if (!s.sort || s.sort.id !== k.id) s.sort = { id: k.id, placed: {}, miss: 0, last: null };
+        if (s.sort.placed[item]) return s;
+        const ok = it.bucket === bucket;
+        s.sort.last = { item, bucket, ok };
+        if (ok) { s.sort.placed[item] = bucket; s.events.push('sorted'); } else { s.sort.miss += 1; s.events.push('sort-miss'); }
+        if (!k.items.every((x) => s.sort.placed[x.id])) return s;
+        return inLesson ? answered(s, content, k, s.sort.miss === 0, action.at) : reviewAnswered(s, content, s.sort.miss === 0);
+      }
       case 'CONTINUE':
-        if (s.phase === 'card' || s.phase === 'correct' || s.phase === 'revealed' || s.phase === 'widget') return advance(s, content); // spec 15: a Card has one button
+        if (s.phase === 'card' || s.phase === 'correct' || s.phase === 'revealed' || s.phase === 'guessed' || s.phase === 'widget') return advance(s, content); // spec 15: a Card has one button
         if (s.phase === 'fare-failed') {
           s.returns = [];
           for (const id of s.fare.missed) queueReturn(s, content.item(s.stationId, id).source);
@@ -2096,7 +2214,7 @@ FI.engine = (() => {
     const st = reduce(initial(), { type: 'HYDRATE', value: { ...data, run: null } }, content);
     return { xp: st.xp, coins: st.coins, lit: Object.keys(st.lit).filter((k) => st.lit[k]).length, deck: Object.keys(st.deck).length, notes: Object.keys(st.notes).length };
   };
-  return { initial, reduce, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, PICK, pickOffers, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, MINE, MINE_START, mineLadder, mineStop, ownFacts, TOPICS, KNOWN, orderedSections, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, partCost, machineIncome };
+  return { initial, reduce, SURE_PAY, judge, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, PICK, pickOffers, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, MINE, MINE_START, mineLadder, mineStop, ownFacts, TOPICS, KNOWN, orderedSections, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, partCost, machineIncome };
 })();
 </script>
 
@@ -2174,7 +2292,7 @@ FI.store = (() => {
 // screen, the shelf with Book Units, per-Station themes and the Milestone.
 // ---------------------------------------------------------------------------
 FI.render = (() => {
-  const ui = { order: [], confirmReset: false, lastCurrent: null, lastPhase: null, stage: 'all', must: 'all', search: '', milestone: false, seenEvents: null, introDone: false, pullout: null, lastScreen: null, dolly: false, picker: false, scrollTo: null, openCircle: null, pickLesson: null, popFresh: false, touched: [], loading: false, error: null, restoreOpen: false, restore: null, restoreText: '', restoredNote: false, find: '', finding: false, offline: { supported: false, ready: 0, downloading: null, failed: 0, unstored: 0, installable: false, standalone: false } };
+  const ui = { guess: null, sortPick: null, order: [], confirmReset: false, lastCurrent: null, lastPhase: null, stage: 'all', must: 'all', search: '', milestone: false, seenEvents: null, introDone: false, pullout: null, lastScreen: null, dolly: false, picker: false, scrollTo: null, openCircle: null, pickLesson: null, popFresh: false, touched: [], loading: false, error: null, restoreOpen: false, restore: null, restoreText: '', restoredNote: false, find: '', finding: false, offline: { supported: false, ready: 0, downloading: null, failed: 0, unstored: 0, installable: false, standalone: false } };
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // One isolate per run, parentheses included, so a wrap never re-orders the pieces (see test/rtl.test.mjs).
@@ -2877,7 +2995,7 @@ FI.render = (() => {
     }
     const e = r.pool ? r.pool[r.ids[r.index]] : s.deck[r.ids[r.index]];
     const k = e && e.check;
-    const answer = !k ? '' : k.type === 'tf' ? t(k.answer ? 'trueLabel' : 'falseLabel', s.mode) : k.type === 'order' ? k.answer.map((i) => pair(k.options[i], one(s.mode))).join(' · ') : pair(k.options[k.answer], s.mode);
+    const answer = !k || k.type === 'sort' ? '' : k.type === 'tf' ? t(k.answer ? 'trueLabel' : 'falseLabel', s.mode) : k.type === 'order' ? k.answer.map((i) => pair(k.options[i], one(s.mode))).join(' · ') : pair(k.options[k.answer], s.mode);
     if (r.phase === 'result') {
       const note = r.recap ? (r.ok ? '' : t('recapBack', s.mode)) : !r.ok ? t('reviewBack', s.mode) : r.retired ? t('reviewRetired', s.mode) : `${t('reviewNextIn', s.mode)} ${num(r.nextIn, s.mode)} ${t('days', s.mode)}`;
       return `<main class="station tools run" data-theme="teal">${head}<div class="feedback ${r.ok ? 'ok' : 'bad'} fwd" aria-live="polite"><span class="fbico">${r.ok ? ICONS.check : ICONS.close}</span><span class="msg"><span>${r.ok ? t('correct', s.mode) : t('revealed', s.mode)}</span>${!r.ok && answer ? `<b class="ans">${answer}</b>` : ''}<small>${note}</small></span><button class="btn" ${A({ type: 'REVIEW_NEXT' })} data-focus>${t('continue', s.mode)}</button></div></main>`;
@@ -2888,9 +3006,14 @@ FI.render = (() => {
         : `<div class="actions"><button class="btn" ${A({ type: 'REVIEW_RATE', value: 'didnt' })}>${t('didnt', s.mode)}</button><button class="btn primary" ${A({ type: 'REVIEW_RATE', value: 'knew' })} data-focus>${t('knew', s.mode)}</button></div>`;
       return `<main class="station tools run" data-theme="teal">${head}${card}${actions}</section></main>`;
     }
-    let body = '';
-    if (k.type === 'tap') body = `<div class="opts">${k.options.map((o, i) => `<button class="btn opt" ${A({ type: 'REVIEW_ANSWER', value: i })}>${pair(o, s.mode)}</button>`).join('')}</div>`;
-    else if (k.type === 'tf') body = `<div class="tf"><button class="btn" ${A({ type: 'REVIEW_ANSWER', value: true })}>${t('trueLabel', s.mode)}</button><button class="btn" ${A({ type: 'REVIEW_ANSWER', value: false })}>${t('falseLabel', s.mode)}</button></div>`;
+    // The Sure mark in Review (never in a Recap): the answers wait for it.
+    const asks = !!k.sure && !r.recap;
+    const wait = asks && s.sure === null;
+    const go = (v) => (wait ? 'disabled' : A({ type: 'REVIEW_ANSWER', value: v }));
+    let body = asks ? sureRow(s) : '';
+    if (k.type === 'tap') body += `<div class="opts">${k.options.map((o, i) => `<button class="btn opt" ${go(i)}>${pair(o, s.mode)}</button>`).join('')}</div>`;
+    else if (k.type === 'tf') body += `<div class="tf"><button class="btn" ${go(true)}>${t('trueLabel', s.mode)}</button><button class="btn" ${go(false)}>${t('falseLabel', s.mode)}</button></div>`;
+    else if (k.type === 'sort') body = sortBody(s, k, false);
     else {
       const placed = ui.order;
       const slots = placed.map((i, n) => `<span class="slot"><b>${num(n + 1, s.mode)}</b>${pair(k.options[i], one(s.mode))}</span>`).join('');
@@ -2937,18 +3060,58 @@ FI.render = (() => {
     return `<section class="panel"><p class="kicker">${pair(item.title, one(s.mode))}</p>${WIDGET_FN[item.widget](s, content, true, item)}
       <div class="actions"><button class="btn primary wide" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div></section>`;
   }
+  // Issue #43. The Sure mark: two buttons before the answers. A Guess value in its unit. A Sort: the items left, then the buckets.
+  function sureRow(s) {
+    const b = (v, key) => `<button class="btn surebtn" aria-pressed="${s.sure === v}" ${A({ type: 'SURE', value: v })}${s.sure === null && v ? ' data-focus' : ''}>${t(key, s.mode)}</button>`;
+    return `<div class="surerow" role="group" aria-label="${t('sureAsk', s.mode)}"><p class="help">${t('sureAsk', s.mode)}</p><div class="surebtns">${b(true, 'sureYes')}${b(false, 'sureNo')}</div></div>`;
+  }
+  const unitOf = (k, mode) => (k.unit ? (mode === 'FA' ? k.unit.fa : k.unit.en) : '{n}');
+  const guessText = (k, v, mode) => unitOf(k, mode).replace('{n}', FI.content.fmt(v, mode === 'FA' ? 'FA' : 'EN'));
+  function guessBody(s, k, locked) {
+    if (locked) {
+      const yours = s.guess === null ? '' : `<div class="guesscell"><span>${t('guessYours', s.mode)}</span><b>${esc(guessText(k, s.guess, s.mode))}</b></div>`;
+      return `<div class="guessout">${yours}<div class="guesscell real"><span>${t('guessReal', s.mode)}</span><b data-countup="${k.answer}" data-unit="${esc(unitOf(k, s.mode))}"${s.mode === 'FA' ? ' data-fa="1"' : ''}>${esc(guessText(k, k.answer, s.mode))}</b></div></div><p class="explain">${pair(k.explain, s.mode)}</p>`;
+    }
+    const v = ui.guess === null ? k.start : ui.guess;
+    const shown = esc(guessText(k, v, s.mode));
+    return `<div class="guess"><output class="guessval" data-guess-out aria-hidden="true">${shown}</output>
+        <input type="range" class="guessrange" data-guess data-unit="${esc(unitOf(k, s.mode))}"${s.mode === 'FA' ? ' data-fa="1"' : ''} min="${k.min}" max="${k.max}" step="${k.step}" value="${v}" aria-label="${t('guessSlider', s.mode)}" aria-valuetext="${shown}">
+        <div class="guessends" aria-hidden="true"><span>${esc(guessText(k, k.min, s.mode))}</span><span>${esc(guessText(k, k.max, s.mode))}</span></div></div>
+      <div class="actions"><button class="btn primary wide" data-guess-lock ${A({ type: 'ANSWER', value: v })}>${t('guessLock', s.mode)}</button></div>`;
+  }
+  function sortBody(s, k, locked) {
+    const mine = s.sort && s.sort.id === k.id ? s.sort : null;
+    const placed = locked ? k.answer : mine ? mine.placed : {};
+    const left = k.items.filter((i) => !placed[i.id]);
+    const pick = !locked && left.some((i) => i.id === ui.sortPick) ? ui.sortPick : null;
+    const last = !locked && mine && mine.last ? mine.last : null;
+    const lastItem = last && k.items.find((i) => i.id === last.item);
+    const note = last ? (last.ok ? `<p class="sortnote ok" aria-live="polite"><b>${t('sortRight', s.mode)}</b> ${pair(lastItem.why, s.mode)}</p>` : `<p class="sortnote bad" aria-live="polite">${t('sortMiss', s.mode)}</p>`)
+      : `<p class="help" aria-live="polite">${t('sortHelp', s.mode)}</p>`;
+    const chips = left.map((i, n) => `<button class="btn sortitem${pick === i.id ? ' sel' : ''}" aria-pressed="${pick === i.id}" ${locked ? 'disabled' : A({ type: 'UI_SORT_PICK', value: i.id })}${n === 0 ? ' data-focus' : ''}>${pair(i.label, one(s.mode))}</button>`).join('');
+    const buckets = k.buckets.map((b) => `<button class="bucket" ${locked || !pick ? 'disabled' : A({ type: 'SORT_DROP', value: { item: pick, bucket: b.id } })}><b>${pair(b.label, one(s.mode))}</b>${k.items.filter((i) => placed[i.id] === b.id).map((i) => `<em>${pair(i.label, one(s.mode))}</em>`).join('')}</button>`).join('');
+    return `${note}${left.length ? `<div class="sortitems" role="group" aria-label="${t('sortLeft', s.mode)}">${chips}</div>` : ''}<div class="buckets n${k.buckets.length}">${buckets}</div>`;
+  }
   function checkPanel(s, content, k, st) {
-    const locked = s.phase === 'correct' || s.phase === 'revealed';
+    const locked = s.phase === 'correct' || s.phase === 'revealed' || s.phase === 'guessed';
     const inFare = s.phase === 'fare';
-    let body = '';
+    // The Sure mark is asked before the first answer of a Lesson Check (never in the Fare); the answers wait for it.
+    const asks = !!k.sure && !inFare && !locked && s.misses === 0;
+    const wait = asks && s.sure === null;
+    const off = locked || wait;
+    let body = asks ? sureRow(s) : '';
     if (k.type === 'tap') {
-      body = `<div class="opts">${k.options.map((o, i) => {
+      body += `<div class="opts">${k.options.map((o, i) => {
         const cls = locked && i === k.answer ? 'right' : '';
-        return `<button class="btn opt ${cls}" ${locked ? 'disabled' : A({ type: 'ANSWER', value: i })} ${i === 0 ? 'data-focus' : ''}>${pair(o, s.mode)}</button>`;
+        return `<button class="btn opt ${cls}" ${off ? 'disabled' : A({ type: 'ANSWER', value: i })} ${i === 0 && !wait ? 'data-focus' : ''}>${pair(o, s.mode)}</button>`;
       }).join('')}</div>`;
     } else if (k.type === 'tf') {
-      const b = (v, label) => `<button class="btn ${locked && v === k.answer ? 'right' : ''}" ${locked ? 'disabled' : A({ type: 'ANSWER', value: v })} ${v ? 'data-focus' : ''}>${label}</button>`;
-      body = `<div class="tf">${b(true, t('trueLabel', s.mode))}${b(false, t('falseLabel', s.mode))}</div>`;
+      const b = (v, label) => `<button class="btn ${locked && v === k.answer ? 'right' : ''}" ${off ? 'disabled' : A({ type: 'ANSWER', value: v })} ${v && !wait ? 'data-focus' : ''}>${label}</button>`;
+      body += `<div class="tf">${b(true, t('trueLabel', s.mode))}${b(false, t('falseLabel', s.mode))}</div>`;
+    } else if (k.type === 'guess') {
+      body = guessBody(s, k, locked);
+    } else if (k.type === 'sort') {
+      body = sortBody(s, k, locked);
     } else if (k.type === 'order') {
       const placed = locked ? k.answer : ui.order;
       const slots = placed.map((i, n) => `<span class="slot" ${locked ? '' : `draggable="true" data-slot="${n}"`}><b>${num(n + 1, s.mode)}</b>${pair(k.options[i], one(s.mode))}</span>`).join('');
@@ -2972,9 +3135,13 @@ FI.render = (() => {
     return `<section class="panel check">${kicker}<h2 class="prompt">${pair(inFare && k.fare ? k.fare : k.prompt, s.mode)}</h2>${body}${hint}</section>`;
   }
   function feedback(s, content, k) {
+    if (s.phase === 'guessed') {
+      return `<div class="feedback mid fwd" aria-live="polite"><span class="msg"><span>${t('guessFar', s.mode)}</span></span><button class="btn" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div>`;
+    }
     if (s.phase === 'correct') {
       const coin = s.events.includes('coin') ? `<small>+${num(s.paid || 1, s.mode)} ${t('coins', s.mode)}</small>` : '';
-      return `<div class="feedback ok fwd" aria-live="polite"><span class="fbico">${ICONS.check}</span><span class="msg"><span>${t('correct', s.mode)}</span>${coin}</span><button class="btn" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div>`;
+      const extra = k.type === 'guess' ? `<small>${t('guessClose', s.mode)}</small>` : s.events.includes('sure-paid') ? `<small>${t('sureBonus', s.mode).replace('{n}', num(FI.engine.SURE_PAY, s.mode))}</small>` : '';
+      return `<div class="feedback ok fwd" aria-live="polite"><span class="fbico">${ICONS.check}</span><span class="msg"><span>${t('correct', s.mode)}</span>${coin}${extra}</span><button class="btn" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div>`;
     }
     if (s.phase === 'revealed') {
       const ans = k.type === 'tf' ? (k.answer ? t('trueLabel', s.mode) : t('falseLabel', s.mode)) : k.type === 'tap' ? pair(k.options[k.answer], one(s.mode)) : '';
@@ -3012,7 +3179,8 @@ FI.render = (() => {
         ].filter(Boolean);
         const praise = e.clean ? t('praiseClean', s.mode) : e.best >= 4 ? fill('praiseCombo', { n: e.best }) : t('praiseReview', s.mode);
         const board = `<div class="scoreboard">${cells.map(([label, v], i) => `<div class="scorecell" style="--i:${i}"><span>${label}</span><b>${v}</b></div>`).join('')}</div>`;
-        return `<section class="panel result">${burst}<div class="big">${ICONS.badge}</div><h2>${t('farePassed', s.mode)}</h2>${note}${board}<p class="praise ${e.clean ? 'gold' : ''}" style="--i:${cells.length}">${praise}</p><div class="actions col">${go}</div></section>`;
+        const sure = e.sure ? `<p class="sureline praise" style="--i:${cells.length + 1}">${t('sureLine', s.mode).replace('{n}', num(e.sure.n, s.mode)).replace('{m}', num(e.sure.m, s.mode))}</p>` : '';
+        return `<section class="panel result">${burst}<div class="big">${ICONS.badge}</div><h2>${t('farePassed', s.mode)}</h2>${note}${board}<p class="praise ${e.clean ? 'gold' : ''}" style="--i:${cells.length}">${praise}</p>${sure}<div class="actions col">${go}</div></section>`;
       }
       if (e.step === 'pick' && e.pick) {
         const icon = (o) => (o.kind === 'coins' ? ICONS.coin : o.kind === 'discount' ? `${num(o.n, s.mode)}${s.mode === 'FA' ? '٪' : '%'}` : o.kind === 'shard' ? '\u25c6' : ICONS.heart);
@@ -3089,9 +3257,10 @@ FI.render = (() => {
   }
 
   function render(root, s, content) {
-    if (s.current !== ui.lastCurrent || (s.phase === 'check' && ui.lastPhase !== 'check')) ui.order = [];
+    if (s.current !== ui.lastCurrent || (s.phase === 'check' && ui.lastPhase !== 'check')) { ui.order = []; ui.guess = null; ui.sortPick = null; }
     const rkey = s.review ? `${s.review.index}:${s.review.phase}` : null; // placed Order chips reset per review step
-    if (rkey !== ui.lastReview) { ui.order = []; ui.lastReview = rkey; }
+    if (rkey !== ui.lastReview) { ui.order = []; ui.sortPick = null; ui.lastReview = rkey; }
+    if (s.events !== ui.seenEvents && s.events.includes('sorted')) ui.sortPick = null; // a right drop: the next item is picked afresh
     if (s.screen !== 'path') { ui.find = ''; ui.picker = false; ui.openCircle = null; ui.pickLesson = null; }
     if (s.screen !== 'profile') ui.confirmReset = false;
     // Consume each events array once; UI-only re-renders reuse the same state object.
@@ -3233,6 +3402,7 @@ FI.render = (() => {
     switch (action.type) {
       case 'UI_ORDER_ADD': if (!ui.order.includes(action.value)) ui.order.push(action.value); return 'full';
       case 'UI_ORDER_CLEAR': ui.order = []; return 'full';
+      case 'UI_SORT_PICK': ui.sortPick = ui.sortPick === action.value ? null : action.value; return 'full';
       case 'UI_ORDER_MOVE': { const { from, to } = action.value; if (from !== to && ui.order[from] !== undefined && ui.order[to] !== undefined) { const [x] = ui.order.splice(from, 1); ui.order.splice(to, 0, x); } return 'full'; }
       case 'UI_RESET_ASK': ui.confirmReset = true; return 'full';
       case 'UI_RESET_CANCEL': ui.confirmReset = false; return 'full';
@@ -3312,6 +3482,16 @@ FI.render = (() => {
     let journalTimer = null;
     root.addEventListener('input', (e) => {
       const el = e.target;
+      if (el.matches('[data-guess]')) {
+        ui.guess = +el.value;
+        const out = root.querySelector('[data-guess-out]'); const lock = root.querySelector('[data-guess-lock]');
+        const unit = el.getAttribute('data-unit') || '{n}';
+        const shown = unit.replace('{n}', FI.content.fmt(ui.guess, el.getAttribute('data-fa') ? 'FA' : 'EN'));
+        if (out) out.textContent = shown;
+        el.setAttribute('aria-valuetext', shown);
+        if (lock) lock.setAttribute('data-action', JSON.stringify({ type: 'ANSWER', value: ui.guess }));
+        return;
+      }
       if (el.matches('[data-slider]')) dispatch({ type: 'SET_SLIDER', value: { key: el.getAttribute('data-slider'), value: el.value }, silent: true });
       else if (el.matches('[data-mine]')) { const k = el.getAttribute('data-mine'); dispatch({ type: 'SET_MINE', value: { key: k, value: el.type === 'range' ? FI.engine.mineLadder(k)[+el.value] : el.value }, silent: true }); }
       else if (el.matches('[data-search]')) dispatch({ type: 'UI_SEARCH', value: el.value });
@@ -3553,6 +3733,19 @@ FI.fx = (() => {
     else if (has('heart') && !has('bought')) sound('bookmark');
     if (has('bought')) { sound('bookmark'); burst(at.x, at.y, 24, ['accent', 'white'], 5); return; }
     if (has('fare-failed')) { sound('fare-failed'); glitch(); buzz([40, 60, 40], state); return; }
+    if (has('guessed')) {
+      // Guess first: the real number counts up beside the guess. With motion reduced it is shown at once.
+      const el = document.querySelector('[data-countup]');
+      if (el && !still()) {
+        const to = +el.getAttribute('data-countup'); const unit = el.getAttribute('data-unit') || '{n}'; const lang = el.hasAttribute('data-fa') ? 'FA' : 'EN';
+        const t0 = performance.now(); const ms = 900;
+        const step = (now) => { if (!el.isConnected) return; const p = Math.min(1, (now - t0) / ms); el.textContent = unit.replace('{n}', FI.content.fmt(Math.round(to * p * (2 - p)), lang)); if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }
+      if (!has('correct')) { sound('bookmark'); buzz(10, state); return; } // neither right nor wrong: a soft note
+    }
+    if (has('sort-miss') && !has('wrong')) { sound('wrong'); buzz([20, 30, 20], state); burst(at.x, at.y, 10, ['bad', 'mag'], 4); return; } // a miss in a Sort that goes on
+    if (has('sorted') && !has('correct') && !has('wrong')) { sound('bookmark'); buzz(10, state); burst(at.x, at.y, 14, ['ok', 'white'], 4); return; }
     if (has('correct')) {
       sound('correct', state.combo); buzz(14, state); flashScreen('ok', 0.1);
       burst(at.x, at.y, 26 + Math.min(60, state.combo * 8), has('combo') ? ['gold', 'ok', 'white'] : ['ok', 'accent', 'white'], 6 + Math.min(6, state.combo));
