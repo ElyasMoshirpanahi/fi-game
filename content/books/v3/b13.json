@@ -218,9 +218,25 @@
             {
               "kind": "card",
               "id": "b13c1l1p12",
+              "mine": {
+                "en": "If all of your {capital} fell 30 percent, you would be down about {fall30}.",
+                "fa": "اگر همهٔ {capital} تو ۳۰ درصد افت کند، حدود {fall30} کمتر می‌شود."
+              },
               "text": {
                 "en": "Before markets drop, write in your decision journal what you will do when VWCE falls 30 percent. A rule set in calm protects you from your own panic.",
                 "fa": "پیش از آنکه بازار بریزد، در دفتر تصمیم‌هایت بنویس وقتی VWCE ۳۰ درصد افت کرد چه می‌کنی. قاعده‌ای که در آرامش گذاشته شود تو را از وحشت خودت محافظت می‌کند."
+              }
+            },
+            {
+              "kind": "widget",
+              "id": "b13c1l1w1",
+              "widget": "own",
+              "asks": [
+                "capital"
+              ],
+              "title": {
+                "en": "Your capital",
+                "fa": "سرمایهٔ تو"
               }
             },
             {
@@ -658,9 +674,25 @@
             {
               "kind": "card",
               "id": "b13c1l3p11",
+              "mine": {
+                "en": "At {expenses} a year, 25 times is {target}. Any padding goes on top of that.",
+                "fa": "با خرج سالانهٔ {expenses}، ۲۵ برابرش {target} می‌شود. هر حاشیه‌ای را به همین عدد اضافه کن."
+              },
               "text": {
                 "en": "Applied: if your estimate of annual expenses in the Netherlands is a guess, pad the 25 times target, because a margin protects you from errors, bad luck and a changing world.",
                 "fa": "کاربرد: اگر برآوردت از هزینهٔ سالانه در هلند یک حدس است، به هدف ۲۵ برابر حاشیه اضافه کن، چون حاشیه از خطا، بدشانسی و تغییر دنیا محافظتت می‌کند."
+              }
+            },
+            {
+              "kind": "widget",
+              "id": "b13c1l3w1",
+              "widget": "own",
+              "asks": [
+                "expenses"
+              ],
+              "title": {
+                "en": "Your yearly spending",
+                "fa": "خرج سالانهٔ تو"
               }
             },
             {

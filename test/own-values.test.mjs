@@ -262,3 +262,66 @@ describe('Books 3, 4, 5, 8, 9 and 11', () => {
     expect(asks).toEqual(['b03c1l1w1', 'b03c1l3w1', 'b08c2l3w1']);
   });
 });
+
+// Issue #64: books 12, 13, 14, 18, 19 and 20 read through. Graham's Lessons ask the reader to set a rule for a 30 percent
+// fall and to pad the 25 times target. The other books have none: Lynch's mirror test names no figure, and the figures
+// of books 12, 18, 19 and 20 are Berkshire's, a company's or an experiment's, never the reader's capital or spending.
+describe('Books 12, 13, 14, 18, 19 and 20', () => {
+  const dir = new URL('../content/books/v3/', import.meta.url);
+  const books = {};
+  beforeAll(() => {
+    for (const id of ['b12', 'b13', 'b14', 'b18', 'b19', 'b20']) {
+      books[id] = JSON.parse(fs.readFileSync(new URL(id + '.json', dir), 'utf8'));
+      FI.content.registerBook(books[id], id);
+    }
+  });
+  const items = (id) => books[id].circles.flatMap((c) => c.lessons.flatMap((l) => l.items.map((i) => ({ ...i, lesson: l.id }))));
+  const cardHtml = (lesson, cardId, mine, mode = 'EN') => {
+    let s = R({ ...E.initial(), mode }, { type: 'OPEN_STATION', value: lesson });
+    let guard = 40;
+    while (s.current !== cardId && guard-- > 0) {
+      const k = FI.content.item(lesson, s.current);
+      s = R(s, s.phase === 'check' ? { type: 'ANSWER', value: k.answer } : { type: 'CONTINUE' });
+    }
+    expect(s.current, cardId).toBe(cardId);
+    return html({ ...s, mine });
+  };
+  const line = (out) => { const m = out.match(/<p class="ownline"[^>]*><span>[^<]*<\/span>([^<]*)<\/p>/); return m && m[1]; };
+  const mine = { capital: 12000, expenses: 30000 };
+
+  it('works out a fall of 30 percent', () => {
+    expect(E.ownFacts({ mine: { capital: 12000 } }).fall30).toBe(3600);
+    expect(E.ownFacts({ mine: { capital: 10001 } }).fall30).toBe(3000); // rounded to whole euros
+    expect(E.ownFacts({ mine: { expenses: 30000 } }).fall30).toBe(undefined);
+  });
+
+  const LINES = {
+    b13c1l1p12: 'If all of your €12,000 fell 30 percent, you would be down about €3,600.',
+    b13c1l3p11: 'At €30,000 a year, 25 times is €750,000. Any padding goes on top of that.',
+  };
+
+  it('each new Card shows its own line once the values are held, and none before', () => {
+    for (const [id, text] of Object.entries(LINES)) {
+      const card = Object.keys(books).flatMap((b) => items(b)).find((i) => i.id === id);
+      expect(card && card.mine, id).toBeTruthy();
+      expect(line(cardHtml(card.lesson, id, {})), id).toBe(null);
+      expect(line(cardHtml(card.lesson, id, mine)), id).toBe(text);
+      const fa = line(cardHtml(card.lesson, id, mine, 'FA'));
+      expect(fa, id).toBeTruthy();
+      expect(fa, id).not.toMatch(/[{}]|[0-9]/);
+    }
+  });
+
+  it('only the listed Cards carry an own line, and books 12, 14, 18, 19 and 20 carry none', () => {
+    const got = Object.keys(books).flatMap((b) => items(b).filter((i) => i.mine).map((i) => i.id)).sort();
+    expect(got).toEqual(Object.keys(LINES).sort());
+  });
+
+  it('asks for capital after the 30 percent rule, and spending after the padded target', () => {
+    const after = (book, cardId) => { const l = items(book); return l[l.findIndex((i) => i.id === cardId) + 1]; };
+    expect(after('b13', 'b13c1l1p12')).toMatchObject({ kind: 'widget', widget: 'own', asks: ['capital'] });
+    expect(after('b13', 'b13c1l3p11')).toMatchObject({ kind: 'widget', widget: 'own', asks: ['expenses'] });
+    const asks = Object.keys(books).flatMap((b) => items(b).filter((i) => i.widget === 'own').map((i) => i.id)).sort();
+    expect(asks).toEqual(['b13c1l1w1', 'b13c1l3w1']);
+  });
+});
