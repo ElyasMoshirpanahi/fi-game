@@ -56,6 +56,8 @@ const ADVANCE = (id) => `
     if (k.sure && find('SURE', true)) { find('SURE', true).click(); await wait(80); } // issue #43: the answers wait for the Sure mark
     if (k.type === 'order') { for (const i of k.answer) { find('UI_ORDER_ADD', i).click(); await wait(40); } qa('.station.run .actions .btn.primary')[0].click(); }
     else if (k.type === 'guess') q('[data-guess-lock]').click(); // the slider's start: outside the tolerance, so the far-off screen is measured
+    else if (k.type === 'draw') { for (let i = 1; i < k.xs.length; i++) { q('[data-draw-pt="' + i + '"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); await wait(30); } q('[data-draw-lock]').click(); } // issue #44: a flat line, far off, so the far-off screen is measured
+    else if (k.type === 'build') q('[data-build-run]').click(); // the start split misses its goal: the missed screen and the free run are measured
     else if (k.type === 'sort') { for (const it of k.items) { find('UI_SORT_PICK', it.id).click(); await wait(60); find('SORT_DROP', { item: it.id, bucket: it.bucket }).click(); await wait(80); } }
     else if (wrongFirst) { window.__missed = true; const bad = k.type === 'tf' ? !k.answer : (k.answer + 1) % k.options.length; find('ANSWER', bad).click(); await wait(120); if (find('ANSWER', bad)) find('ANSWER', bad).click(); }
     else find('ANSWER', k.answer).click();
@@ -69,6 +71,15 @@ for (const [tag, w, h] of [['small', 360, 640], ['tall', 390, 844]]) {
   for (const mode of ['EN', 'FA', 'BOTH']) {
     await b.go(U + tag + mode + 1); await b.js(`localStorage.clear(); return 1;`); await b.go(U + tag + mode + Date.now()); await b.sleep(700);
     await b.js(`find('SET_MODE', '${mode}').click(); await wait(300); return 1;`);
+    // Issue #62: the onboarding screen, now with six topics, fits the phone: every topic and the button are on screen, nothing sideways.
+    const onb = await b.js(`const p = q('.onboardwall'); if (!p) return ['no onboarding screen']; const bad = []; const likes = qa('.onboardwall [data-action]').filter((x) => JSON.parse(x.getAttribute('data-action')).type === 'ONBOARD_LIKE');
+      const want = Object.keys(FI.engine.TOPICS).length; if (likes.length !== want) bad.push(likes.length + ' topics, not ' + want);
+      for (const el of [...likes, qa('.onboardwall .btn.primary')[0]]) { if (!el) { bad.push('no Show my Path button'); continue; } el.scrollIntoView({ block: 'nearest' }); await wait(20); const r = el.getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1) bad.push('off screen: ' + el.textContent.trim()); if (r.height < 40) bad.push('too small: ' + el.textContent.trim()); }
+      if (document.documentElement.scrollWidth > innerWidth || p.scrollWidth > p.clientWidth + 1) bad.push('wider than the screen');
+      return bad;`);
+    report.steps += 1;
+    for (const p of onb) report.problems.push(`${tag} ${mode} onboarding: ${p}`);
+    if (tag === 'small') await shot(`${tag}-${mode}-onboarding`);
     for (const id of ['s1', 's2', book]) { // s2 holds the Sort (issue #43)
       // A book Lesson is opened as a player opens it: tap its Circle, then Start in the pop-up.
       const opened = await b.js(`window.__missOnce = true; window.__missed = false; let btn = find('OPEN_STATION', '${id}'); if (!btn) { const c = FI.content.circleOf('${id}'); const circle = q('[data-circle="' + c.id + '"] .ubtn'); circle.scrollIntoView({ block: 'center' }); circle.click(); await wait(400); btn = find('OPEN_STATION', '${id}'); } if (!btn) return 'no way in'; btn.click(); for (let i = 0; i < 40 && !q('.station.run'); i++) await wait(150); await wait(400); return q('.station.run') ? 'ok' : 'not opened';`);

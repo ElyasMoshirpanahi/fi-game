@@ -1,0 +1,694 @@
+{
+  "id": "b32",
+  "title": "Built From Broken",
+  "author": {
+    "en": "Scott H. Hogan",
+    "fa": "Scott H. Hogan"
+  },
+  "year": 2021,
+  "edition": {
+    "en": "1st edition, 2021",
+    "fa": "ویراست اول، ۲۰۲۱"
+  },
+  "stage": 7,
+  "must": false,
+  "why": {
+    "en": "Why joints hurt and how tissue rebuilds",
+    "fa": "چرا مفصل‌ها درد می‌گیرند و بافت چگونه بازسازی می‌شود"
+  },
+  "badge": {
+    "en": "The Big Three: back, knees, shoulders",
+    "fa": "سه مفصل بزرگ: کمر، زانو، شانه"
+  },
+  "tier": "low",
+  "complexity": 2,
+  "circles": [
+    {
+      "id": "b32c1",
+      "title": {
+        "en": "A body that lasts",
+        "fa": "بدنی که دوام بیاورد"
+      },
+      "lessons": [
+        {
+          "id": "b32c1l1",
+          "title": {
+            "en": "Why joints break down",
+            "fa": "چرا مفصل‌ها فرسوده می‌شوند"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b32c1l1p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils why the book says joints break down, which matters for a desk career meant to last decades. Pain or an injury is a matter for a doctor or physiotherapist, not for this game.",
+                "fa": "این درس خلاصهٔ این است که کتاب می‌گوید چرا مفصل‌ها فرسوده می‌شوند؛ موضوعی مهم برای کار پشت میزی که قرار است چند دهه دوام بیاورد. درد یا آسیب کار پزشک یا فیزیوتراپ است، نه این بازی."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l1p2",
+              "text": {
+                "en": "The author, Hogan, is a certified personal trainer and orthopedic exercise specialist. He wrote the book after mainstream fitness advice stopped working for his own chronic aches and pains.",
+                "fa": "Scott H. Hogan مربی شخصی و متخصص ورزش ارتوپدی با مدرک رسمی است. او کتاب را زمانی نوشت که توصیه‌های رایج تناسب اندام دیگر برای دردهای مزمن خودش کاری نمی‌کرد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l1p3",
+              "text": {
+                "en": "He self-published the book in 2021, citing nearly 300 peer-reviewed articles. Part 1 explains why joints break down; Part 2 is a corrective training program.",
+                "fa": "او کتاب را در سال ۲۰۲۱ خودش منتشر کرد و به نزدیک ۳۰۰ مقالهٔ داوری‌شده ارجاع داد. بخش اول توضیح می‌دهد چرا مفصل‌ها فرسوده می‌شوند و بخش دوم یک برنامهٔ تمرینی اصلاحی است."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l1k1",
+              "type": "tap",
+              "source": "b32c1l1p3",
+              "prompt": {
+                "en": "What does Part 1 of the book explain?",
+                "fa": "بخش اول کتاب چه چیزی را توضیح می‌دهد؟"
+              },
+              "fare": {
+                "en": "The first half of the book is about what?",
+                "fa": "نیمهٔ نخست کتاب دربارهٔ چیست؟"
+              },
+              "options": [
+                {
+                  "en": "Which supplements to take",
+                  "fa": "کدام مکمل‌ها را مصرف کنی"
+                },
+                {
+                  "en": "Why joints break down",
+                  "fa": "چرا مفصل‌ها فرسوده می‌شوند"
+                },
+                {
+                  "en": "How to train for a race",
+                  "fa": "چطور برای مسابقهٔ دو آماده شوی"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l1p4",
+              "text": {
+                "en": "The book's central claim: load training, also called resistance training, is the most effective lever for joint pain. Stretching, foam rolling and massage come second, in the author's view.",
+                "fa": "ادعای اصلی کتاب این است که تمرین با بار، یا همان تمرین مقاومتی، مؤثرترین اهرم برای درد مفصل است. به نظر نویسنده، کشش، فوم‌رولر و ماساژ در درجهٔ دوم قرار دارند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l1p5",
+              "text": {
+                "en": "For sports injuries, part of the science points the same way. A 2014 review of 25 trials found that strength training cut sports injuries to less than a third, while stretching showed no clear benefit.",
+                "fa": "دربارهٔ آسیب‌های ورزشی، بخشی از علم در همین جهت است. یک مرور در سال ۲۰۱۴ روی ۲۵ کارآزمایی نشان داد تمرین قدرتی آسیب‌های ورزشی را به کمتر از یک‌سوم رساند، اما کشش فایدهٔ روشنی نشان نداد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l1k2",
+              "type": "tf",
+              "source": "b32c1l1p5",
+              "prompt": {
+                "en": "In the 2014 review, stretching cut sports injuries the most.",
+                "fa": "در مرور سال ۲۰۱۴، کشش بیشترین کاهش را در آسیب‌های ورزشی ایجاد کرد."
+              },
+              "fare": {
+                "en": "The 2014 review of 25 trials found stretching to be the best injury shield.",
+                "fa": "مرور ۲۵ کارآزمایی در سال ۲۰۱۴ کشش را بهترین سپر در برابر آسیب دانست."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l1p6",
+              "text": {
+                "en": "The book cites a 15-year study of US adults aged 65 and over: those who did strength training had lower odds of dying, even after other health habits were counted. That shows a link, not proof of cause.",
+                "fa": "کتاب به پژوهشی ۱۵ ساله روی آمریکایی‌های ۶۵ سال به بالا اشاره می‌کند: کسانی که تمرین قدرتی می‌کردند، حتی پس از در نظر گرفتن دیگر عادت‌های سلامت، احتمال کمتری برای مرگ داشتند. این یک همبستگی است، نه اثبات علت."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l1p7",
+              "text": {
+                "en": "The book names five main causes of joint pain: posture, movement quality, muscle imbalances, tendinopathy and collagen degradation. It argues load training is the one approach that works on all five.",
+                "fa": "کتاب پنج علت اصلی درد مفصل را نام می‌برد: وضعیت بدن (posture)، کیفیت حرکت، عدم تعادل عضلانی، tendinopathy و تخریب کلاژن. استدلالش این است که تمرین با بار تنها راهی است که روی هر پنج اثر می‌گذارد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l1k3",
+              "type": "tap",
+              "source": "b32c1l1p7",
+              "prompt": {
+                "en": "Which of these is one of the book's five causes of joint pain?",
+                "fa": "کدام یک از پنج علت درد مفصل در کتاب است؟"
+              },
+              "fare": {
+                "en": "Pick the item that appears on the book's list of five causes.",
+                "fa": "موردی را انتخاب کن که در فهرست پنج علت کتاب آمده است."
+              },
+              "options": [
+                {
+                  "en": "Cold, damp weather",
+                  "fa": "هوای سرد و مرطوب"
+                },
+                {
+                  "en": "Too much sleep",
+                  "fa": "خواب بیش از حد"
+                },
+                {
+                  "en": "Muscle imbalances",
+                  "fa": "عدم تعادل عضلانی"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l1p8",
+              "text": {
+                "en": "Treat the first cause with care. The book calls poor posture the top non-disease cause of joint pain, but a 2020 review of 41 reviews found no agreement that posture causes low back pain.",
+                "fa": "با علت اول محتاط باش. کتاب وضعیت بد بدن را مهم‌ترین علت غیربیماری درد مفصل می‌داند، اما مروری در سال ۲۰۲۰ بر ۴۱ مرور دیگر هیچ توافقی پیدا نکرد که وضعیت بدن علت کمردرد باشد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l1p9",
+              "text": {
+                "en": "The book argues that neglected small stabilising muscles around a joint cause muscle imbalance, changing how it moves and leading to compensation, pain and injury. This is the book's model, not a proven finding.",
+                "fa": "به گفتهٔ کتاب، نادیده گرفتن عضلات کوچک تثبیت‌کنندهٔ اطراف مفصل باعث عدم تعادل عضلانی می‌شود؛ این عدم تعادل حرکت مفصل را تغییر می‌دهد و به جبران، درد و آسیب می‌انجامد. این مدل کتاب است، نه یافته‌ای که پژوهش‌ها تأیید کرده باشند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l1p10",
+              "text": {
+                "en": "Hogan says most joint pain occurs in, or stems from, what he calls the Big Three: the low back, the knees and the shoulders.",
+                "fa": "Hogan می‌گوید بیشتر دردهای مفصل در چیزی رخ می‌دهد یا از چیزی سرچشمه می‌گیرد که او «سه مفصل بزرگ» (Big Three) می‌نامد: کمر، زانوها و شانه‌ها."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l1k4",
+              "type": "tf",
+              "source": "b32c1l1p10",
+              "prompt": {
+                "en": "The book's Big Three are the neck, the wrists and the ankles.",
+                "fa": "«سه مفصل بزرگ» کتاب گردن، مچ دست و مچ پا هستند."
+              },
+              "fare": {
+                "en": "Hogan's Big Three joints sit in the neck, wrists and ankles.",
+                "fa": "سه مفصل بزرگ Hogan در گردن، مچ دست و مچ پا قرار دارند."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l1p11",
+              "text": {
+                "en": "He also leans on the weak-link idea: a chain is only as strong as its weakest link. The wider the gap between your strongest and weakest links, the book argues, the higher the injury risk.",
+                "fa": "او به ایدهٔ حلقهٔ ضعیف هم تکیه می‌کند: زنجیر فقط به اندازهٔ ضعیف‌ترین حلقه‌اش محکم است. به استدلال کتاب، هرچه فاصلهٔ قوی‌ترین و ضعیف‌ترین حلقه‌ها بیشتر باشد، خطر آسیب بالاتر است."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l1p12",
+              "text": {
+                "en": "Research on pain at the front of the knee fits part of this. A 2015 review found that rehabilitation including the muscles around the hip reduced that knee pain.",
+                "fa": "پژوهش‌ها دربارهٔ درد جلوی زانو با بخشی از این ایده جور درمی‌آیند. مروری در سال ۲۰۱۵ نشان داد توان‌بخشی‌ای که عضلات اطراف لگن را هم در بر می‌گیرد، این درد زانو را کم کرد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l1k5",
+              "type": "tap",
+              "source": "b32c1l1p11",
+              "prompt": {
+                "en": "What does the book say comes with a wider gap between strongest and weakest links?",
+                "fa": "به گفتهٔ کتاب، فاصلهٔ بیشتر میان قوی‌ترین و ضعیف‌ترین حلقه‌ها چه پیامدی دارد؟"
+              },
+              "fare": {
+                "en": "As your weak links fall further behind your strong ones, what follows in the book?",
+                "fa": "در کتاب، وقتی حلقه‌های ضعیف از حلقه‌های قوی عقب‌تر می‌مانند، چه پیش می‌آید؟"
+              },
+              "options": [
+                {
+                  "en": "Higher injury risk",
+                  "fa": "خطر آسیب بالاتر"
+                },
+                {
+                  "en": "Faster strength gains",
+                  "fa": "قوی‌تر شدن سریع‌تر"
+                },
+                {
+                  "en": "Pain that fades alone",
+                  "fa": "دردی که خودش می‌رود"
+                }
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "b32c1l2",
+          "title": {
+            "en": "Pain, inflammation and tendons",
+            "fa": "درد، التهاب و تاندون‌ها"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b32c1l2p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils the book's chapters on pain and inflammation, and where medicine agrees or differs. It matters because the roadmap is long, and reading health claims well protects the body that carries it.",
+                "fa": "این درس فصل‌های کتاب دربارهٔ درد و التهاب را خلاصه می‌کند و نشان می‌دهد پزشکی کجا موافق است و کجا نه. مهم است چون مسیر نقشهٔ راه طولانی است و خوب خواندن ادعاهای سلامت از بدنی که این مسیر را می‌رود محافظت می‌کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l2p2",
+              "text": {
+                "en": "The book says pain is not without value: it guides you back to health. It gives pain two roles, communication and protection.",
+                "fa": "کتاب می‌گوید درد بی‌ارزش نیست و راه بازگشت به سلامت را نشانت می‌دهد. کتاب برای درد دو نقش قائل است: خبر دادن و محافظت."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l2k1",
+              "type": "tf",
+              "source": "b32c1l2p2",
+              "prompt": {
+                "en": "The book treats pain as having no value at all.",
+                "fa": "کتاب درد را کاملاً بی‌ارزش می‌داند."
+              },
+              "fare": {
+                "en": "In the book, pain is pure noise with nothing to tell you.",
+                "fa": "در کتاب، درد فقط پارازیت است و هیچ پیامی ندارد."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l2p3",
+              "text": {
+                "en": "In 2020 the IASP, the international body of pain researchers, revised its definition: pain is an unpleasant sensory and emotional experience linked to actual or potential tissue damage.",
+                "fa": "در سال ۲۰۲۰، IASP، انجمن بین‌المللی پژوهشگران درد، تعریفش را بازنگری کرد: درد تجربه‌ای حسی و هیجانی و ناخوشایند است که با آسیب واقعی یا احتمالی بافت پیوند دارد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l2p4",
+              "text": {
+                "en": "The book describes sensitization: after an injury, the nervous system can turn up its pain signals. It argues this can last after the tissue itself has healed.",
+                "fa": "کتاب پدیدهٔ حساس‌شدن (sensitization) را شرح می‌دهد: پس از آسیب، دستگاه عصبی می‌تواند صدای پیام‌های درد را بلندتر کند. استدلال کتاب این است که این حالت ممکن است پس از ترمیم خود بافت هم بماند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l2p5",
+              "text": {
+                "en": "Research describes the same process. A 2011 review in the journal Pain describes central sensitization as a prolonged but reversible increase in how strongly pain pathways respond.",
+                "fa": "پژوهش هم همین فرایند را شرح می‌دهد. مروری در سال ۲۰۱۱ در مجلهٔ Pain حساس‌شدن مرکزی (central sensitization) را افزایشی طولانی اما برگشت‌پذیر در شدت پاسخ مسیرهای درد توصیف می‌کند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l2k2",
+              "type": "tap",
+              "source": "b32c1l2p5",
+              "prompt": {
+                "en": "How does the 2011 review describe central sensitization?",
+                "fa": "مرور سال ۲۰۱۱ حساس‌شدن مرکزی را چگونه توصیف می‌کند؟"
+              },
+              "fare": {
+                "en": "In the journal Pain, how is the louder pain signal described?",
+                "fa": "در مجلهٔ Pain، بلندتر شدن پیام درد چگونه توصیف شده است؟"
+              },
+              "options": [
+                {
+                  "en": "Permanent and untreatable",
+                  "fa": "دائمی و درمان‌ناپذیر"
+                },
+                {
+                  "en": "Rare and only in athletes",
+                  "fa": "نادر و فقط در ورزشکاران"
+                },
+                {
+                  "en": "Prolonged but reversible",
+                  "fa": "طولانی اما برگشت‌پذیر"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l2p6",
+              "text": {
+                "en": "On inflammation, the book says treatments aimed only at blocking it are not the answer. Inflammation clears dead cells, protects wounds and supplies nutrients for repair.",
+                "fa": "دربارهٔ التهاب، کتاب می‌گوید درمان‌هایی که فقط هدفشان مهار آن است راه‌حل نیستند. التهاب سلول‌های مرده را پاک می‌کند، از زخم محافظت می‌کند و مواد لازم برای ترمیم را می‌رساند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l2p7",
+              "text": {
+                "en": "Some sports physiotherapists agree. Their PEACE and LOVE guide in the BJSM says anti-inflammatory drugs help pain and function but may harm optimal tissue repair.",
+                "fa": "برخی فیزیوتراپ‌های ورزشی موافق‌اند. راهنمای PEACE and LOVE آن‌ها در مجلهٔ BJSM می‌گوید داروهای ضدالتهاب به درد و کارکرد کمک می‌کنند اما ممکن است به ترمیم مطلوب بافت آسیب بزنند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l2p8",
+              "text": {
+                "en": "The NHS still lists PRICE (protection, rest, ice, compression, elevation) for a new sprain, and painkillers if needed. Advice differs, which is why a doctor or physiotherapist decides.",
+                "fa": "NHS هنوز برای پیچ‌خوردگی تازه PRICE (محافظت، استراحت، یخ، فشرده‌سازی، بالا نگه داشتن) و در صورت نیاز مسکن را توصیه می‌کند. توصیه‌ها با هم فرق دارند و برای همین تصمیم با پزشک یا فیزیوتراپ است."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l2k3",
+              "type": "tf",
+              "source": "b32c1l2p8",
+              "prompt": {
+                "en": "The NHS has dropped ice from its advice for sprains.",
+                "fa": "NHS یخ را از توصیه‌هایش برای پیچ‌خوردگی حذف کرده است."
+              },
+              "fare": {
+                "en": "Ice no longer appears in the NHS steps for a fresh sprain.",
+                "fa": "یخ دیگر در گام‌های NHS برای پیچ‌خوردگی تازه نیامده است."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l2p9",
+              "text": {
+                "en": "Instead of blocking pain, the book sets four goals: modulate inflammation, resolve and prevent tendinopathy, improve synovial fluid health and protect collagen health.",
+                "fa": "کتاب به جای مهار درد چهار هدف می‌گذارد: تنظیم التهاب، رفع و پیشگیری از tendinopathy، بهبود سلامت مایع مفصلی (synovial fluid) و محافظت از سلامت کلاژن."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l2p10",
+              "text": {
+                "en": "Many experts prefer the term tendinopathy to tendinitis. A 2002 BMJ paper said classic inflammatory cells are usually absent in painful overuse tendons.",
+                "fa": "بسیاری از متخصصان واژهٔ tendinopathy را به tendinitis ترجیح می‌دهند. مقاله‌ای در سال ۲۰۰۲ در BMJ گفت در تاندون‌های دردناکِ ناشی از استفادهٔ بیش از حد، سلول‌های التهابی معمولاً دیده نمی‌شوند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l2k4",
+              "type": "tap",
+              "source": "b32c1l2p10",
+              "prompt": {
+                "en": "What did the 2002 BMJ paper say about painful overuse tendons?",
+                "fa": "مقالهٔ سال ۲۰۰۲ در BMJ دربارهٔ تاندون‌های دردناک ناشی از استفادهٔ زیاد چه گفت؟"
+              },
+              "fare": {
+                "en": "Why did the BMJ authors question the word tendinitis?",
+                "fa": "چرا نویسندگان BMJ واژهٔ tendinitis را زیر سؤال بردند؟"
+              },
+              "options": [
+                {
+                  "en": "They nearly always need surgery",
+                  "fa": "تقریباً همیشه جراحی لازم دارند"
+                },
+                {
+                  "en": "Inflammatory cells are usually absent",
+                  "fa": "سلول‌های التهابی معمولاً دیده نمی‌شوند"
+                },
+                {
+                  "en": "A virus usually causes them",
+                  "fa": "معمولاً یک ویروس عامل آن‌هاست"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l2p11",
+              "text": {
+                "en": "The book reports that corticosteroid injections for tendon pain bring short-term relief but poor long-term tendon health. A 2010 Lancet review found the early pain relief reversed later in many trials.",
+                "fa": "کتاب می‌گوید تزریق کورتیکواستروئید برای درد تاندون آرامش کوتاه‌مدت می‌آورد اما در بلندمدت با سلامت ضعیف تاندون همراه است. مروری در سال ۲۰۱۰ در Lancet نشان داد در بسیاری از کارآزمایی‌ها این آرامش اولیه بعداً برعکس شد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l2p12",
+              "text": {
+                "en": "These are the book's arguments and results from groups of people, not a plan for anyone. A doctor or physiotherapist weighs them against one person's case.",
+                "fa": "این‌ها استدلال‌های کتاب و نتایجی از گروه‌هایی از مردم‌اند، نه برنامه‌ای برای کسی. پزشک یا فیزیوتراپ آن‌ها را با وضعیت یک فرد مشخص می‌سنجد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l2k5",
+              "type": "tf",
+              "source": "b32c1l2p11",
+              "prompt": {
+                "en": "In the 2010 Lancet review, corticosteroid injections gave the best long-term pain results.",
+                "fa": "در مرور سال ۲۰۱۰ در Lancet، تزریق کورتیکواستروئید بهترین نتیجهٔ بلندمدت را برای درد داشت."
+              },
+              "fare": {
+                "en": "The Lancet review found steroid shots kept tendon pain away best over time.",
+                "fa": "مرور Lancet نشان داد تزریق استروئید درد تاندون را در درازمدت بهتر از همه دور نگه داشت."
+              },
+              "answer": false
+            }
+          ]
+        },
+        {
+          "id": "b32c1l3",
+          "title": {
+            "en": "Training connective tissue",
+            "fa": "تمرین بافت همبند"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b32c1l3p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils the book's case for training tendons and other connective tissue, and how far studies support it. It matters because the whole program in Part 2 rests on this idea.",
+                "fa": "این درس استدلال کتاب برای تمرین دادن تاندون‌ها و دیگر بافت‌های همبند را خلاصه می‌کند و نشان می‌دهد پژوهش‌ها تا کجا از آن پشتیبانی می‌کنند. مهم است چون کل برنامهٔ بخش دوم روی همین ایده بنا شده است."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l3p2",
+              "text": {
+                "en": "Connective tissue binds joints and muscles together. The book names five kinds: fascia, intramuscular tissue, ligaments, cartilage and tendons.",
+                "fa": "بافت همبند مفصل‌ها و عضلات را به هم وصل می‌کند. کتاب پنج نوع آن را نام می‌برد: فاسیا، بافت درون‌عضلانی، رباط، غضروف و تاندون."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l3p3",
+              "text": {
+                "en": "Tendons connect muscle to bone. The book argues they grow stronger under load through mechanotransduction: cells sensing and responding to mechanical load.",
+                "fa": "تاندون‌ها عضله را به استخوان وصل می‌کنند. کتاب استدلال می‌کند که تاندون‌ها زیر بار و از راه mechanotransduction قوی‌تر می‌شوند: سلول‌هایی که بار مکانیکی را حس می‌کنند و به آن پاسخ می‌دهند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l3k1",
+              "type": "tap",
+              "source": "b32c1l3p3",
+              "prompt": {
+                "en": "What is mechanotransduction?",
+                "fa": "mechanotransduction چیست؟"
+              },
+              "fare": {
+                "en": "The book's word for how tendons adapt to load means what?",
+                "fa": "واژه‌ای که کتاب برای سازگاری تاندون با بار به کار می‌برد چه معنایی دارد؟"
+              },
+              "options": [
+                {
+                  "en": "Cells sensing and responding to load",
+                  "fa": "سلول‌هایی که بار را حس می‌کنند و پاسخ می‌دهند"
+                },
+                {
+                  "en": "A supplement that rebuilds tendons",
+                  "fa": "مکملی که تاندون‌ها را بازسازی می‌کند"
+                },
+                {
+                  "en": "A scan that measures joint damage",
+                  "fa": "اسکنی که آسیب مفصل را اندازه می‌گیرد"
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l3p4",
+              "text": {
+                "en": "A 2009 paper in the BJSM calls exercise used to treat injuries mechanotherapy. It says trials show that exercise helps patients with a wide range of muscle and joint problems.",
+                "fa": "مقاله‌ای در سال ۲۰۰۹ در BJSM به ورزشی که برای درمان آسیب به کار می‌رود mechanotherapy می‌گوید. به گفتهٔ آن، کارآزمایی‌ها نشان می‌دهند ورزش به بیمارانی با طیف گسترده‌ای از مشکلات عضله و مفصل کمک می‌کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l3p5",
+              "text": {
+                "en": "The book describes a cycle: after training, connective tissue breaks down and rebuilds, as muscle does. If the cycle is cut short again and again, it argues, damage builds up.",
+                "fa": "کتاب یک چرخه را شرح می‌دهد: پس از تمرین، بافت همبند هم مثل عضله تخریب و بازسازی می‌شود. استدلالش این است که اگر این چرخه بارها نیمه‌کاره قطع شود، آسیب روی هم انباشته می‌شود."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l3p6",
+              "text": {
+                "en": "A 2010 review supports the first part. After exercise, both the breakdown and the building of tendon collagen rise, with breakdown peaking earlier than building.",
+                "fa": "مروری در سال ۲۰۱۰ بخش اول را تأیید می‌کند. پس از ورزش، هم تخریب و هم ساخت کلاژن تاندون بالا می‌رود و اوج تخریب زودتر از اوج ساخت است."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l3k2",
+              "type": "tf",
+              "source": "b32c1l3p6",
+              "prompt": {
+                "en": "After exercise, collagen breakdown in tendons peaks later than collagen building.",
+                "fa": "پس از ورزش، اوج تخریب کلاژن در تاندون دیرتر از اوج ساخت آن است."
+              },
+              "fare": {
+                "en": "In the 2010 review, tendon collagen is built first and broken down afterwards.",
+                "fa": "در مرور سال ۲۰۱۰، کلاژن تاندون اول ساخته و بعد تخریب می‌شود."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l3p7",
+              "text": {
+                "en": "The book leans on trials such as one from 2009 on patellar tendinopathy, at the knee. There, heavy slow resistance training gave good short- and long-term results.",
+                "fa": "کتاب به کارآزمایی‌هایی مثل پژوهشی در سال ۲۰۰۹ دربارهٔ tendinopathy تاندون کشکک در زانو تکیه می‌کند. در آن پژوهش، تمرین مقاومتی سنگین و آهسته (heavy slow resistance) نتیجهٔ خوب کوتاه‌مدت و بلندمدت داشت."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l3p8",
+              "text": {
+                "en": "In the same trial, the injection group improved at first but got worse again by follow-up. The heavy slow group also showed a higher turnover of collagen.",
+                "fa": "در همان کارآزمایی، گروه تزریق اول بهتر شد اما تا زمان پیگیری دوباره بدتر شد. گروه تمرین سنگین و آهسته گردش کلاژن بیشتری هم نشان داد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l3k3",
+              "type": "tap",
+              "source": "b32c1l3p7",
+              "prompt": {
+                "en": "In the 2009 knee trial, which method gave good short- and long-term results?",
+                "fa": "در کارآزمایی سال ۲۰۰۹ روی زانو، کدام روش نتیجهٔ خوب کوتاه‌مدت و بلندمدت داشت؟"
+              },
+              "fare": {
+                "en": "Which approach held up both early and later in the patellar tendon trial?",
+                "fa": "در کارآزمایی تاندون کشکک، کدام روش هم در آغاز و هم بعدتر نتیجه داد؟"
+              },
+              "options": [
+                {
+                  "en": "Corticosteroid injections alone",
+                  "fa": "فقط تزریق کورتیکواستروئید"
+                },
+                {
+                  "en": "Heavy slow resistance training",
+                  "fa": "تمرین مقاومتی سنگین و آهسته"
+                },
+                {
+                  "en": "Complete rest for the knee",
+                  "fa": "استراحت کامل زانو"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l3p9",
+              "text": {
+                "en": "A small 2007 study of elite football players with Achilles tendon pain found that eccentric training, which loads the lowering phase of a movement, raised collagen building in the injured tendons.",
+                "fa": "پژوهشی کوچک در سال ۲۰۰۷ روی فوتبالیست‌های حرفه‌ای با درد تاندون آشیل نشان داد تمرین eccentric، که فاز پایین آوردن حرکت را بارگذاری می‌کند، ساخت کلاژن را در تاندون‌های آسیب‌دیده بالا برد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l3p10",
+              "text": {
+                "en": "On stretching, the author is sceptical: he says research on static stretching is not encouraging. The 2014 injury review fits this, finding no clear benefit from stretching.",
+                "fa": "نویسنده دربارهٔ کشش بدبین است و می‌گوید پژوهش‌ها دربارهٔ کشش ایستا امیدوارکننده نیستند. مرور سال ۲۰۱۴ دربارهٔ آسیب‌ها هم با این جور است و فایدهٔ روشنی از کشش پیدا نکرد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l3k4",
+              "type": "tf",
+              "source": "b32c1l3p9",
+              "prompt": {
+                "en": "The 2007 Achilles study was a large trial of thousands of runners.",
+                "fa": "پژوهش سال ۲۰۰۷ دربارهٔ تاندون آشیل کارآزمایی بزرگی روی هزاران دونده بود."
+              },
+              "fare": {
+                "en": "The Achilles collagen finding came from a huge study of amateur runners.",
+                "fa": "یافتهٔ کلاژن تاندون آشیل از پژوهشی بسیار بزرگ روی دونده‌های آماتور به دست آمد."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l3p11",
+              "text": {
+                "en": "On rest, the book argues that early rest helps but long rest slows recovery. The NHS likewise tells people with back pain to stay active and not stay in bed for long periods.",
+                "fa": "دربارهٔ استراحت، کتاب می‌گوید استراحت در آغاز کمک می‌کند اما استراحت طولانی بهبود را کند می‌کند. NHS هم به کسانی که کمردرد دارند می‌گوید فعال بمانند و مدت طولانی در رختخواب نمانند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b32c1l3p12",
+              "text": {
+                "en": "Read the book with care. One reader who checked its sources on anti-inflammatories found opinion articles rather than experiments, and the author also runs a company that sells supplements.",
+                "fa": "کتاب را با دقت بخوان. خواننده‌ای که منابع آن دربارهٔ داروهای ضدالتهاب را بررسی کرد به جای آزمایش، مقاله‌های نظری پیدا کرد؛ و نویسنده شرکتی هم دارد که مکمل می‌فروشد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b32c1l3k5",
+              "type": "tap",
+              "source": "b32c1l3p12",
+              "prompt": {
+                "en": "What did one reader find when checking the book's sources on anti-inflammatories?",
+                "fa": "یک خواننده وقتی منابع کتاب دربارهٔ داروهای ضدالتهاب را بررسی کرد چه یافت؟"
+              },
+              "fare": {
+                "en": "A reader looked up the anti-inflammatory references. What were they?",
+                "fa": "خواننده‌ای منابع مربوط به داروهای ضدالتهاب را دنبال کرد. آن منابع چه بودند؟"
+              },
+              "options": [
+                {
+                  "en": "Mostly large, recent clinical trials",
+                  "fa": "بیشتر کارآزمایی‌های بالینی بزرگ و تازه"
+                },
+                {
+                  "en": "No references to any studies",
+                  "fa": "هیچ ارجاعی به هیچ پژوهشی"
+                },
+                {
+                  "en": "Opinion articles rather than experiments",
+                  "fa": "مقاله‌های نظری به جای آزمایش"
+                }
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
