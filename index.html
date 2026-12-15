@@ -647,6 +647,8 @@ main.path[data-colour="lime"], main.path[data-colour="lime"] [data-theme="book"]
 @keyframes spin { to { transform: rotate(360deg); } }
 /* ---- Neon overhaul (spec 8): Combo and the effects layer ---- */
 .combo { position: fixed; top: 78px; inset-inline: 0; width: fit-content; margin-inline: auto; z-index: 9; padding: 1px 10px; border-radius: var(--cut); background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: .02em; box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 60%, transparent); }
+.squash { animation: squash .3s; }
+@keyframes squash { 30% { transform: scale(1.06, .9); } 60% { transform: scale(.97, 1.05); } 100% { transform: none; } }
 .combo[data-new] { animation: comboin .4s cubic-bezier(.2,1.6,.4,1) both; }
 .xpnum[data-new] { animation: bump .5s cubic-bezier(.2,1.6,.4,1); color: var(--accent); }
 @keyframes comboin { from { transform: scale(.4) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -3907,13 +3909,14 @@ FI.fx = (() => {
     o.start(c.currentTime + start); o.stop(c.currentTime + start + dur + 0.02);
   };
   const semis = (n) => Math.pow(2, n / 12);
+  const SCALE = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16];
   const SOUNDS = {
     tap: () => { tone(1320, 0, 0.03, 'square', 0.012); },
     // Issue #44: a tick a year while a Build runs; a rising sweep while the real line of a Draw draws.
     years: (n) => { for (let i = 0; i < Math.min(12, n || 10); i++) tone(480 + i * 55, i * 0.22, 0.05, 'triangle', 0.025); },
     line: () => { for (let i = 0; i < 7; i++) tone(400 + i * i * 22, i * 0.19, 0.08, 'triangle', 0.03); },
-    // The Combo lifts the pitch a tone per step, up to an octave.
-    correct: (combo) => { const up = semis(Math.min(12, Math.max(0, combo - 1) * 2)); tone(523.25 * up, 0, 0.1, 'triangle', 0.07); tone(659.25 * up, 0.07, 0.1, 'triangle', 0.07); tone(1046.5 * up, 0.14, 0.2, 'sine', 0.05); },
+    // Each right answer in a row sounds one step of a major scale higher; the tenth is the top (issue #45).
+    correct: (combo) => { const up = semis(SCALE[Math.min(SCALE.length, Math.max(1, combo)) - 1]); tone(523.25 * up, 0, 0.1, 'triangle', 0.07); tone(659.25 * up, 0.07, 0.1, 'triangle', 0.07); tone(1046.5 * up, 0.14, 0.2, 'sine', 0.05); },
     wrong: () => { tone(110, 0, 0.2, 'sawtooth', 0.045); tone(104, 0.02, 0.22, 'square', 0.02); },
     lit: () => { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, i * 0.08, 0.16, 'triangle', 0.07)); tone(261.63, 0, 0.6, 'sawtooth', 0.02); tone(2093, 0.4, 0.5, 'sine', 0.03); },
     'fare-failed': () => { tone(220, 0, 0.14, 'sawtooth', 0.04); tone(165, 0.14, 0.26, 'sawtooth', 0.04); },
@@ -3952,6 +3955,26 @@ FI.fx = (() => {
     const el = document.activeElement; if (!el || !el.getBoundingClientRect) return;
     const r = el.getBoundingClientRect(); at.x = r.left + r.width / 2; at.y = r.top + r.height / 2;
   }, true);
+
+  // ---- the squash of the answer button (issue #45). The repaint replaces the button, so its place is kept:
+  // the box it sat in and its number there. A lock or check button leaves; the button that takes its place squashes.
+  // A Fare answer brings the next question at once, so nothing squashes there.
+  const ANSWERS = ['ANSWER', 'REVIEW_ANSWER', 'SORT_DROP'];
+  const BOXES = ['opts', 'tf', 'buckets', 'actions'];
+  let pressed = null, squashAt = null;
+  document.addEventListener('click', (e) => { pressed = e.target.closest ? e.target.closest('button') : null; }, true);
+  function placeOf(el) {
+    const box = el && el.closest(BOXES.map((c) => `.${c}`).join(', '));
+    const name = box && BOXES.find((c) => box.classList.contains(c));
+    return name ? { name, i: [...box.querySelectorAll('button')].indexOf(el) } : null;
+  }
+  function squash() {
+    if (!squashAt) return;
+    const box = document.querySelector(`main .${squashAt.name}`);
+    const el = (box && box.querySelectorAll('button')[squashAt.i]) || document.querySelector('main .feedback button');
+    squashAt = null;
+    if (el) el.classList.add('squash');
+  }
 
   // ---- particles on one full-screen canvas
   // Colours come from the theme tokens of the screen on show, so sparks take the Station's hue.
@@ -4015,12 +4038,15 @@ FI.fx = (() => {
   const QUIET = ['SET_SLIDER', 'SET_MINE', 'UI_SEARCH', 'UI_FIND', 'UI_FOUND', 'UI_RESTORE_TEXT', 'UI_RESTORE_FILE', 'SET_JOURNAL', 'SET_NOTE'];
   function tap(action, state) {
     if (!action || action.silent || QUIET.includes(action.type)) return;
+    const inFare = state.screen === 'station' && state.phase === 'fare';
+    squashAt = ANSWERS.includes(action.type) && !inFare && !still() ? placeOf(pressed) : null;
     if (!state.muted) SOUNDS.tap();
     buzz(6, state);
     burst(at.x, at.y, 5, ['accent', 'white'], 2.4);
   }
   // `before` holds xp and coins from before the action, so gains can be shown.
   function run(events, state, before) {
+    squash();
     if (!events || !events.length) return;
     const has = (e) => events.includes(e);
     const sound = (name, arg) => { if (!state.muted) SOUNDS[name](arg); };
