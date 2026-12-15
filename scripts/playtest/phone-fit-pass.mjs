@@ -56,6 +56,8 @@ const ADVANCE = (id) => `
     if (k.sure && find('SURE', true)) { find('SURE', true).click(); await wait(80); } // issue #43: the answers wait for the Sure mark
     if (k.type === 'order') { for (const i of k.answer) { find('UI_ORDER_ADD', i).click(); await wait(40); } qa('.station.run .actions .btn.primary')[0].click(); }
     else if (k.type === 'guess') q('[data-guess-lock]').click(); // the slider's start: outside the tolerance, so the far-off screen is measured
+    else if (k.type === 'draw') { for (let i = 1; i < k.xs.length; i++) { q('[data-draw-pt="' + i + '"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); await wait(30); } q('[data-draw-lock]').click(); } // issue #44: a flat line, far off, so the far-off screen is measured
+    else if (k.type === 'build') q('[data-build-run]').click(); // the start split misses its goal: the missed screen and the free run are measured
     else if (k.type === 'sort') { for (const it of k.items) { find('UI_SORT_PICK', it.id).click(); await wait(60); find('SORT_DROP', { item: it.id, bucket: it.bucket }).click(); await wait(80); } }
     else if (wrongFirst) { window.__missed = true; const bad = k.type === 'tf' ? !k.answer : (k.answer + 1) % k.options.length; find('ANSWER', bad).click(); await wait(120); if (find('ANSWER', bad)) find('ANSWER', bad).click(); }
     else find('ANSWER', k.answer).click();

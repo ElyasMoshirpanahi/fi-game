@@ -37,7 +37,7 @@ One idea from the source, shown in the active Language Mode, at most two sentenc
 _Avoid_: slide, page, tip, fact
 
 **Check**:
-One question that follows a Card or a group of Cards. Five kinds exist: Tap-one (pick one of several answers), True/false, Order (place items in sequence), Guess and Sort. A Tap-one or True/false Check can also ask the Sure mark first. A Check is only fair when its answer appeared in a Card earlier in the same Station.
+One question that follows a Card or a group of Cards. Eight kinds exist: Tap-one (pick one of several answers), True/false, Order (place items in sequence), Guess, Sort, and three that run a Model: Tweak, Build and Draw. A Tap-one or True/false Check can also ask the Sure mark first. A Check is only fair when its answer appeared in a Card earlier in the same Station.
 _Avoid_: quiz, question, exercise, test
 
 **Guess**:
@@ -47,6 +47,22 @@ _Avoid_: estimate, slider question
 **Sort**:
 A Check with 2 or 3 buckets and 4 to 6 items: the player taps an item, then the bucket it belongs in. A right drop shows why; a wrong drop is a miss and the item stays. When every item is placed the Sort is right with no miss, or one wrong answer (one Heart at most) with any. In Review it is asked again in full (issue #43).
 _Avoid_: buckets, drag and drop, matching
+
+**Model**:
+A small piece of money maths the engine runs by name, with no clock and no chance: `compound` (an amount a month, years and a yearly rate, to the end value, the amount paid in and the growth) and `paycheck` (an income split into spend, cash at 0 percent and invested money, to the totals after some years). A Tweak, a Build or a Draw runs one (issue #44).
+_Avoid_: simulator, calculator, formula
+
+**Tweak**:
+A Check with a live Model: sliders for its inputs, its numbers and a curve that follow them, then a Tap-one question the Model answers. It is graded as a Tap-one, may be a Fare question, and Returns like one. Review and the Recap never ask it: there its Card is asked with a plain kind (issue #44).
+_Avoid_: playground, sandbox
+
+**Build**:
+A Check where the player splits an income with steppers, never spending less than its floor, then presses Run and sees the years pass. It is right when the first run meets its goal; a first run short of it is one wrong answer. It can be run again as often as the player likes, at no cost and with no reward. At most one per Station; never asked in a Fare, a Return, Review or a Recap (issue #44).
+_Avoid_: budget game, simulation
+
+**Draw**:
+A Check where the player sets one point a year on a chart, by tap, drag or the arrow keys (the first point is given), then the real line of its Model draws over it. It is graded like a Guess on the last point: within its tolerance it is right, outside it costs nothing and its Card is due in Review the next day. Never asked in a Fare, a Return, Review or a Recap (issue #44).
+_Avoid_: sketch, plot, chart question
 
 **Sure mark**:
 "Sure" or "Not sure", asked before the first answer of a Check that carries it, in a Lesson and in Review; the answers stay locked until it is set. Sure and right pays 2 more Coins; sure and wrong loses nothing more than a wrong answer does. In Review, not sure and right moves the Card up one step less than normal. The Lesson end shows "Sure N times, right M". Not asked in a Fare, a Return or a Recap (issue #43).

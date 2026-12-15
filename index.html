@@ -169,6 +169,34 @@ bdi.nw { white-space: nowrap; }
 .feedback .btn { flex: 0 0 auto; padding: 10px 18px; }
 .feedback.ok .btn { background: var(--ok); border-color: color-mix(in srgb, var(--ok) 70%, #000); color: var(--ink); }
 .feedback.bad .btn { background: var(--bad); border-color: color-mix(in srgb, var(--bad) 70%, #000); color: var(--ink); }
+/* Issue #44: Tweak the inputs, Build then run, Draw the line */
+.chart { display: block; width: 100%; height: auto; margin: 6px 0 10px; touch-action: auto; }
+.chart .gl { stroke: var(--line); stroke-width: 1; } .chart .col { stroke: var(--line); stroke-dasharray: 2 4; }
+.chart .al { fill: var(--muted); font-size: 9px; font-family: var(--hud-font); }
+.chart .guide { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.chart .mine { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.chart .pt { fill: var(--accent); stroke: var(--bg, #000); stroke-width: 1.5; } .chart .pt.fixed { fill: var(--muted); }
+.chart .pt.unset { fill: transparent; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.chart .pt:focus { outline: none; stroke: var(--gold); stroke-width: 3; } .chart .pt:focus-visible { outline: none; stroke: var(--gold); stroke-width: 3; }
+.chart .real { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: drawline 1.4s ease-out both; }
+.chart .realpt { fill: var(--gold); stroke: none; animation: rise .3s ease-out 1.2s both; }
+.drawsvg[data-draw] { touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; }
+@keyframes drawline { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.model { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 14px; display: grid; gap: 6px; }
+.model .kicker { margin: 0; } .model .help { margin: 0; }
+.mnums { display: grid; gap: 2px; } .mbig { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.mbig span { font-size: 13px; color: var(--muted); } .mbig b { font-family: var(--hud-font); font-size: 24px; color: var(--accent); }
+.msmall { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); } .msmall b { color: var(--text); } .msmall b.gold { color: var(--gold); }
+.mrow { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; align-items: center; font-size: 14px; } .mrow b { font-family: var(--hud-font); } .mrow input { grid-column: 1 / -1; }
+.bbar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin: 4px 0 10px; background: var(--line); }
+.bbar i { display: block; height: 100%; transition: width .2s ease-out; } .bbar .spend, .sw.spend { background: var(--muted); } .bbar .cash, .sw.cash { background: var(--accent); } .bbar .invest, .sw.invest { background: var(--gold); }
+.brow { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(78px, auto) 48px; gap: 6px; align-items: center; margin: 0 0 6px; }
+.bname { display: flex; align-items: center; gap: 6px; font-size: 14px; min-width: 0; overflow-wrap: anywhere; } .sw { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.bval { font-family: var(--hud-font); text-align: center; font-size: 16px; white-space: nowrap; } .brow .bstep { width: 48px; min-width: 48px; min-height: 44px; padding: 0; font-size: 22px; justify-self: center; }
+.brun { margin: 0 0 12px; } .brun .btn { width: 100%; min-height: 48px; }
+.bresult { margin: 12px 0 0; } .bresult .kicker { margin: 0 0 6px; }
+.guessout.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .guessout.three .guesscell { padding: 8px 4px; } .guessout.three .guesscell b { font-size: 14px; overflow-wrap: normal; word-break: keep-all; }
+.bgoal { margin: 0 0 10px; font-weight: 700; display: flex; align-items: center; gap: 6px; } .bgoal svg { width: 18px; height: 18px; flex: 0 0 auto; } .bgoal.ok { color: var(--ok); } .bgoal.bad { color: var(--bad); }
 /* Issue #43: the Sure mark, Guess first and Sort into buckets */
 .feedback.mid { background: var(--gold-soft); color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); }
 .feedback.mid .btn { background: var(--gold); border-color: color-mix(in srgb, var(--gold) 70%, #000); color: var(--ink); }
@@ -785,6 +813,12 @@ FI.content = (() => {
       sureAsk: 'First, how sure are you?', sureYes: 'Sure', sureNo: 'Not sure', sureLine: 'Sure {n} times, right {m}', sureBonus: '+{n} for being sure',
       guessLock: 'Lock my guess', guessYours: 'Your guess', guessReal: 'The real number', guessSlider: 'Your guess. Use the arrow keys to move it.', guessClose: 'Close enough. That counts as right.', guessFar: 'Not close this time. No Heart lost, and this Card comes back in Review tomorrow.',
       sortHelp: 'Tap an item, then tap the bucket it belongs in.', sortMiss: 'Not there. Try another bucket.', sortRight: 'Right.', sortPicked: '{x} picked. Now tap its bucket.', sortLeft: 'Items to sort', sortMissed: '{n} missed on the way. Each item is now in its bucket.',
+      modelKicker: 'Model', modelHelp: 'Move the sliders. The answer is in the numbers.', modelEnd: 'At the end', modelPaid: 'You paid in', modelGrowth: 'Growth',
+      buildSpend: 'Spend', buildCash: 'Cash, 0%', buildInvest: 'Invest, {n}%', buildFloor: 'You need at least {n} a month to live.', buildLess: 'Less: {x}', buildMore: 'More: {x}',
+      buildRun: 'Run {n} years', buildAgain: 'Run again', buildYear: 'Year {n}', buildFree: 'Change the split and run again as often as you like. Only the first run counted.',
+      goal_growth: 'Growth', goal_invested: 'Invested', goal_cash: 'Cash', goal_total: 'In all', goalLine: '{x} of at least {n}', buildNotMet: 'Goal not met on the first run.',
+      drawHelp: 'Tap or drag on each line to set a point. The grey line is what you paid in.', drawChart: 'Chart to draw on', drawPoint: 'Year {x}: {y}. Use the arrow keys to move it.', drawUnset: 'Year {x}: not set yet. Use the arrow keys to set it.',
+      drawSetAll: 'Set every point first', drawLock: 'Show the real line', drawAt: 'At year {n}', drawFar: 'Not close at the end this time. No Heart lost, and this Card comes back in Review tomorrow.', drawClose: 'Close enough at the end. That counts as right.',
     },
     fa: {
       title: 'نقشه راه استقلال مالی', subtitle: 'استقلال مالی با سرمایه و دانش',
@@ -848,6 +882,12 @@ FI.content = (() => {
       sureAsk: 'اول بگو چقدر مطمئنی.', sureYes: 'مطمئنم', sureNo: 'مطمئن نیستم', sureLine: '{n} بار مطمئن، {m} بار درست', sureBonus: '+{n} برای اطمینان',
       guessLock: 'حدسم را ثبت کن', guessYours: 'حدس تو', guessReal: 'عدد واقعی', guessSlider: 'حدس تو. با کلیدهای جهت جابه‌جایش کن.', guessClose: 'به اندازه کافی نزدیک بود. درست حساب می‌شود.', guessFar: 'این بار نزدیک نبود. قلبی از دست نرفت و این کارت فردا در مرور برمی‌گردد.',
       sortHelp: 'یک مورد را بزن، بعد دسته‌ای را که به آن تعلق دارد.', sortMiss: 'آنجا نیست. دسته دیگری را امتحان کن.', sortRight: 'درست.', sortPicked: '{x} انتخاب شد. حالا دسته‌اش را بزن.', sortLeft: 'موردهای مانده', sortMissed: '{n} بار در راه اشتباه شد. حالا هر مورد در دسته خودش است.',
+      modelKicker: 'مدل', modelHelp: 'لغزنده‌ها را جابه‌جا کن. جواب در عددهاست.', modelEnd: 'در پایان', modelPaid: 'خودت گذاشتی', modelGrowth: 'رشد',
+      buildSpend: 'خرج', buildCash: 'نقد، ۰٪', buildInvest: 'سرمایه‌گذاری، {n}٪', buildFloor: 'برای زندگی دست‌کم ماهی {n} لازم داری.', buildLess: 'کمتر: {x}', buildMore: 'بیشتر: {x}',
+      buildRun: '{n} سال را اجرا کن', buildAgain: 'دوباره اجرا کن', buildYear: 'سال {n}', buildFree: 'تقسیم را عوض کن و هر چند بار خواستی دوباره اجرا کن. فقط اجرای اول حساب شد.',
+      goal_growth: 'رشد', goal_invested: 'سرمایه‌گذاری‌شده', goal_cash: 'نقد', goal_total: 'روی هم', goalLine: '{x} دست‌کم {n}', buildNotMet: 'در اجرای اول به هدف نرسید.',
+      drawHelp: 'روی هر خط بزن یا بکش تا نقطه‌اش را بگذاری. خط خاکستری پولی است که خودت گذاشته‌ای.', drawChart: 'نموداری برای کشیدن', drawPoint: 'سال {x}: {y}. با کلیدهای جهت جابه‌جایش کن.', drawUnset: 'سال {x}: هنوز گذاشته نشده. با کلیدهای جهت بگذارش.',
+      drawSetAll: 'اول همه نقطه‌ها را بگذار', drawLock: 'خط واقعی را نشان بده', drawAt: 'در سال {n}', drawFar: 'این بار در پایان نزدیک نبود. قلبی از دست نرفت و این کارت فردا در مرور برمی‌گردد.', drawClose: 'در پایان به اندازه کافی نزدیک بود. درست حساب می‌شود.',
     },
   };
 
@@ -902,6 +942,33 @@ FI.content = (() => {
         { kind: 'check', id: 's1k6', type: 'tap', source: 's1c7',
           prompt: T('What is the role of investing?', 'نقش سرمایه‌گذاری چیست؟'), fare: T('What is investing there to do, in the roadmap’s view?', 'از نگاه نقشه راه، سرمایه‌گذاری قرار است چه کاری بکند؟'),
           options: [T('Building the wealth', 'ساختن ثروت'), T('Making wealth permanent', 'دائمی کردن ثروت'), T('Beating the market', 'غلبه بر بازار')], answer: 1 },
+        // Issue #44: three Checks that run a Model. A Draw, a Tweak and a Build, each on its own Card.
+        { kind: 'card', id: 's1c8', addition: true, source: 'compounding maths (issue #44)', cite: 'future value of a monthly saving, m((1 + r/12)^(12y) - 1)/(r/12): the engine Model compound',
+          text: T('€100 a month at 5 percent a year after inflation grows to about €83k in 30 years, and €36k of it is what you paid in. The line bends up: more than half of it comes in the last ten years.',
+                  '۱۰۰ یورو در ماه با بازده ۵ درصد در سال پس از تورم، در ۳۰ سال حدود ۸۳ هزار یورو می‌شود و ۳۶ هزارش پولی است که خودت گذاشته‌ای. خط رو به بالا خم می‌شود: بیش از نیمی از آن در ده سال آخر می‌آید.') },
+        { kind: 'check', id: 's1k8', type: 'draw', source: 's1c8', model: 'compound', params: { monthly: 100, rate: 5 }, guide: 'paid',
+          prompt: T('You put €100 a month into a fund that earns 5 percent a year. Set how much there is every 5 years, up to 30.', 'ماهی ۱۰۰ یورو در صندوقی می‌گذاری که سالی ۵ درصد بازده دارد. برای هر ۵ سال، تا ۳۰ سال، نشان بده چقدر جمع شده.'),
+          xs: [0, 5, 10, 15, 20, 25, 30], max: 100000, tolerance: 0.25, unit: T('€{n}', '{n} یورو'),
+          explain: T('After 30 years it is about €83k, and €36k of it is what you paid in. The last ten years add more than the first twenty.', 'بعد از ۳۰ سال حدود ۸۳ هزار یورو است و ۳۶ هزارش پولی است که خودت گذاشته‌ای. ده سال آخر بیشتر از بیست سال اول اضافه می‌کند.') },
+        { kind: 'card', id: 's1c9', addition: true, source: 'compounding maths (issue #44)', cite: 'future value of a monthly saving, m((1 + r/12)^(12y) - 1)/(r/12): the engine Model compound',
+          text: T('Time does more than amount. €100 a month for 40 years ends near €153k; €200 a month for 20 years ends near €82k.',
+                  'زمان بیشتر از مبلغ اثر دارد. ۱۰۰ یورو در ماه برای ۴۰ سال به حدود ۱۵۳ هزار یورو می‌رسد؛ ۲۰۰ یورو در ماه برای ۲۰ سال به حدود ۸۲ هزار یورو.') },
+        { kind: 'check', id: 's1k9', type: 'tweak', source: 's1c9', model: 'compound', params: { rate: 5 },
+          inputs: [
+            { key: 'monthly', label: T('A month', 'در ماه'), min: 50, max: 400, step: 50, start: 100, unit: T('€{n}', '{n} یورو') },
+            { key: 'years', label: T('Years', 'سال‌ها'), min: 5, max: 40, step: 5, start: 20 },
+          ],
+          prompt: T('Start from €100 a month for 20 years. Which change gives you more at the end?', 'از ۱۰۰ یورو در ماه برای ۲۰ سال شروع کن. کدام تغییر در پایان بیشتر به تو می‌دهد؟'),
+          fare: T('From €100 a month for 20 years, which change ends with the bigger total?', 'از ۱۰۰ یورو در ماه برای ۲۰ سال، کدام تغییر به جمع بزرگ‌تری می‌رسد؟'),
+          options: [T('Twice the amount: €200 a month', 'دو برابر مبلغ: ۲۰۰ یورو در ماه'), T('Twice the time: 40 years', 'دو برابر زمان: ۴۰ سال'), T('Both give the same total', 'هر دو به یک جمع می‌رسند')], answer: 1,
+          explain: T('Twice the amount ends near €82k. Twice the time ends near €153k: the extra years give the growth time to grow.', 'دو برابر مبلغ به حدود ۸۲ هزار یورو می‌رسد. دو برابر زمان به حدود ۱۵۳ هزار یورو: سال‌های بیشتر به رشد فرصت رشد می‌دهند.') },
+        { kind: 'card', id: 's1c10', addition: true, source: 'compounding maths (issue #44)', cite: 'future value of a monthly saving, m((1 + r/12)^(12y) - 1)/(r/12): the engine Model compound',
+          text: T('Cash kept at home does not grow. Money invested at 5 percent a year grows on top of what you put in.',
+                  'پول نقدی که در خانه می‌ماند رشد نمی‌کند. پولی که با بازده ۵ درصد در سال سرمایه‌گذاری شود، روی آنچه گذاشته‌ای رشد می‌کند.') },
+        { kind: 'check', id: 's1k10', type: 'build', source: 's1c10', model: 'paycheck', income: 2000, floor: 1000, years: 10, rate: 5, step: 100, start: { cash: 300, invest: 100 },
+          goal: { key: 'growth', min: 10000 }, unit: T('€{n}', '{n} یورو'),
+          prompt: T('You earn €2,000 a month and need €1,000 of it to live. Split the rest so your money grows by at least €10,000 on its own in 10 years.', 'ماهی ۲٬۰۰۰ یورو درآمد داری و ۱٬۰۰۰ یورویش را برای زندگی لازم داری. بقیه را طوری تقسیم کن که پولت در ۱۰ سال خودش دست‌کم ۱۰٬۰۰۰ یورو رشد کند.'),
+          explain: T('Cash stays what you put in. Each €100 a month you invest grows by about €3,500 in 10 years at 5 percent, so it takes €300 a month or more.', 'پول نقد همان می‌ماند که گذاشته‌ای. هر ۱۰۰ یورو در ماه که سرمایه‌گذاری کنی، با ۵ درصد در ۱۰ سال حدود ۳٬۵۰۰ یورو رشد می‌کند؛ پس دست‌کم ۳۰۰ یورو در ماه لازم است.') },
       ],
     },
     {
@@ -1149,7 +1216,15 @@ FI.content = (() => {
   // A Sort Check (issue #43) carries its answer in its items. The content adds it as `answer`, item id to bucket id,
   // so a Sort placed in one go is judged like any other Check.
   const withSortAnswer = (k) => (k.kind === 'check' && k.type === 'sort' && Array.isArray(k.items) ? { ...k, answer: Object.fromEntries(k.items.map((i) => [i.id, i.bucket])) } : k);
-  for (const st of pathStations) st.items = st.items.map(withSortAnswer);
+  // Build and Draw (issue #44) carry no answer in the content. One is added, so a walker that answers every Check keeps working.
+  // A Build's answer spends the floor and puts the rest where its goal counts. A Draw's is the real line of its Model, read from the engine when asked.
+  const withModelAnswer = (k) => {
+    if (k.kind !== 'check') return k;
+    if (k.type === 'build') { const rest = k.income - k.floor; return { ...k, answer: k.goal && k.goal.key === 'cash' ? { cash: rest, invest: 0 } : { cash: 0, invest: rest } }; }
+    if (k.type === 'draw') { const d = { ...k }; Object.defineProperty(d, 'answer', { enumerable: true, get: () => FI.engine.drawLine(d).map((v) => Math.round(v)) }); return d; }
+    return k;
+  };
+  for (const st of pathStations) st.items = st.items.map(withSortAnswer).map(withModelAnswer);
   const stations = pathStations.concat(lessonStations);
   const allStations = () => pathStations;
   const rank = (bk) => bk.stage * 2 + (bk.must ? 0 : 1);
@@ -1176,7 +1251,7 @@ FI.content = (() => {
   };
   const registerBook = (json, expectedId) => {
     if (!json || !Array.isArray(json.circles) || (expectedId && json.id !== expectedId)) return false;
-    for (const c of json.circles) for (const l of c.lessons || []) { const st = station(l.id); if (st) st.items = l.items.map(shuffleTap).map(withSortAnswer); }
+    for (const c of json.circles) for (const l of c.lessons || []) { const st = station(l.id); if (st) st.items = l.items.map(shuffleTap).map(withSortAnswer).map(withModelAnswer); }
     loadedBooks[json.id] = true;
     return true;
   };
@@ -1267,6 +1342,8 @@ FI.engine = (() => {
     // issue #43, never saved: sure = the Sure mark of the open Check (true, false, or null before it is marked);
     // guess = the value a Guess was locked at; sort = the items of the open Sort placed so far and its misses.
     sure: null, guess: null, sort: null,
+    // issue #44, never saved: drawn = the points a Draw was locked with; build = the open Build's last run ({ id, runs, split, out }).
+    drawn: null, build: null,
     returns: [], fare: null, fareAttempt: 0, run: null,
     coins: 0, awarded: {}, rings: {}, lit: {}, farePassed: {}, xp: 0,
     sliders: { capital: 40000, ret: 5, expenses: 30000 },
@@ -1301,13 +1378,48 @@ FI.engine = (() => {
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   // ---- Check kinds of issue #43: Guess first, Sort into buckets, the Sure mark.
   // A Guess is never a Fare, a Return, a Review or a Recap question. Right within its tolerance; outside it, neither right nor wrong.
-  const askable = (k) => k.type !== 'guess';
+  // Issue #44: a Draw is asked like a Guess, and a Build only once, in its Lesson: neither is a Fare, a Return, a Review or a Recap question.
+  const askable = (k) => k.type !== 'guess' && k.type !== 'draw' && k.type !== 'build';
+  // Review and the Recap ask the source Card of a Tweak with a plain kind, so a Tweak is never copied into the Deck.
+  const reviewable = (k) => askable(k) && k.type !== 'tweak';
+  const soft = (k) => k.type === 'guess' || k.type === 'draw'; // far off is neither right nor wrong
+  // ---- Models (issue #44): pure functions named by id. A Tweak, a Build or a Draw runs one.
+  // compound: `monthly` paid in at the end of each month for `years`, growing at `rate` percent a year, compounded each month.
+  // paycheck: a monthly `income` split into spend, `cash` (0 percent) and `invest` (`rate` percent a year), totals after `years`.
+  const MODELS = {
+    compound: ({ monthly = 0, years = 0, rate = 0 }) => {
+      const i = rate / 1200; const n = years * 12; const paid = monthly * n;
+      const end = i ? (monthly * (Math.pow(1 + i, n) - 1)) / i : paid;
+      return { end, paid, growth: end - paid };
+    },
+    paycheck: ({ income = 0, cash = 0, invest = 0, years = 0, rate = 0 }) => {
+      const inv = MODELS.compound({ monthly: invest, years, rate }); const kept = cash * 12 * years;
+      return { spend: income - cash - invest, cash: kept, invested: inv.end, paid: inv.paid, growth: inv.growth, total: kept + inv.end };
+    },
+  };
+  const runModel = (id, inputs) => (MODELS[id] ? MODELS[id](inputs) : null);
+  // A Draw: the real value of its Model at each of its `xs` (the input `x`, years unless named; the output `y`, end unless named).
+  const drawLine = (k) => k.xs.map((x) => runModel(k.model, { ...k.params, [k.x || 'years']: x })[k.y || 'end']);
+  const drawHit = (k, v) => {
+    const real = drawLine(k); const last = v[v.length - 1]; const want = real[real.length - 1];
+    return Math.abs(last - want) <= k.tolerance * Math.abs(want);
+  };
+  const drawable = (k, v) => Array.isArray(v) && v.length === k.xs.length && v.every((y) => typeof y === 'number' && Number.isFinite(y) && y >= 0 && y <= k.max);
+  // A Build run: the split it was given, or null when the split is not allowed (spend below the floor, a negative or off-step part).
+  const buildRun = (k, v) => {
+    if (!v || typeof v !== 'object') return null;
+    const step = k.step || 100; const { cash, invest } = v;
+    const fine = (x) => Number.isInteger(x) && x >= 0 && x % step === 0;
+    if (!fine(cash) || !fine(invest) || k.income - cash - invest < k.floor) return null;
+    return { split: { cash, invest }, out: runModel(k.model, { income: k.income, cash, invest, years: k.years, rate: k.rate || 0 }) };
+  };
+  const buildMet = (k, out) => out[k.goal.key] >= k.goal.min;
   const guessHit = (k, v) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v - k.answer) <= k.tolerance * Math.abs(k.answer);
-  const judge = (k, v) => (k.type === 'guess' ? guessHit(k, v) : same(v, k.answer));
+  const judge = (k, v) => (k.type === 'guess' ? guessHit(k, v) : k.type === 'draw' ? drawable(k, v) && drawHit(k, v) : k.type === 'build' ? !!buildRun(k, v) && buildMet(k, buildRun(k, v).out) : same(v, k.answer));
   const SURE_PAY = 2; // a first right answer marked Sure pays this on top
   // The copy of a Check kept in the Deck or a Recap, enough to ask it again without the Lesson loaded.
   const snap = (k) => ({ id: k.id, type: k.type, prompt: k.prompt, options: k.options || null, answer: k.answer, ...(k.type === 'sort' ? { buckets: k.buckets, items: k.items } : {}), ...(k.sure ? { sure: true } : {}) });
-  const clearCheck = (s) => { s.sure = null; s.guess = null; s.sort = null; };
+  const clearCheck = (s) => { s.sure = null; s.guess = null; s.sort = null; s.drawn = null; s.build = null; };
   // Notes: the player's own page for a book. A page is about NOTE_PAGE_WORDS words (the roadmap asks for one page per book).
   const NOTE_MAX_CHARS = 20000;
   const NOTE_PAGE_WORDS = 300;
@@ -1618,7 +1730,7 @@ FI.engine = (() => {
     if (!st || !st.items) return;
     const card = st.items.find((i) => i.id === cardId && i.kind === 'card');
     if (!card) return;
-    const own = st.items.filter((i) => i.kind === 'check' && i.source === cardId && askable(i));
+    const own = st.items.filter((i) => i.kind === 'check' && i.source === cardId && reviewable(i));
     const want = checkId || (entry.check && entry.check.id);
     const check = own.find((i) => i.id === want) || own[0];
     entry.text = card.text;
@@ -1673,7 +1785,7 @@ FI.engine = (() => {
     const asEntry = (st, k) => { const card = st.items.find((i) => i.id === k.source && i.kind === 'card'); if (!card) return null; const check = snap(k); delete check.sure; return { stationId: st.id, cardId: card.id, text: card.text, check }; };
     const missed = []; const fill = [];
     for (const st of lessons) {
-      const checks = st.items.filter((i) => i.kind === 'check' && askable(i));
+      const checks = st.items.filter((i) => i.kind === 'check' && reviewable(i));
       const mine = checks.filter((k) => s.deck[k.source] && s.deck[k.source].missed).map((k) => asEntry(st, k)).filter(Boolean);
       const seen = new Set(); // one question a Card
       for (const e of mine) if (!seen.has(e.cardId)) { seen.add(e.cardId); missed.push(e); }
@@ -1765,7 +1877,8 @@ FI.engine = (() => {
   function answered(s, content, k, ok, at) {
     if (s.phase === 'check') {
       const after = () => { if (s.run && !s.run.returning) s.run.pos = indexIn(content, s.stationId, k.id) + 1; }; // a reload resumes on the next item
-      if (k.type === 'guess' && !ok) {
+      if (k.type === 'draw') s.events.push('drawn');
+      if (soft(k) && !ok) {
         // No Heart lost, the Combo kept, the Lesson still clean: the Card is due in Review tomorrow.
         s.phase = 'guessed'; s.events.push('guessed');
         enqueue(s, content, s.stationId, k.source, 'later');
@@ -1788,7 +1901,8 @@ FI.engine = (() => {
         s.misses += 1; comboDown(s); s.events.push('wrong'); loseHeart(s, at);
         // Spec 15: the first wrong answer is the sign the Card was not understood. It Returns in this Lesson and enters the Deck.
         // A Sort ends with its last item placed, so a Sort with a miss is revealed at once: one wrong answer, one Heart at most.
-        if (s.misses === 1 && k.type !== 'sort') { s.hint = true; s.events.push('hint'); queueReturn(s, k.source); enqueue(s, content, s.stationId, k.source, 'missed', k.id); }
+        // A Build is judged on its first run only, so it is revealed at once too (issue #44).
+        if (s.misses === 1 && k.type !== 'sort' && k.type !== 'build') { s.hint = true; s.events.push('hint'); queueReturn(s, k.source); enqueue(s, content, s.stationId, k.source, 'missed', k.id); }
         else { s.phase = 'revealed'; queueReturn(s, k.source); enqueue(s, content, s.stationId, k.source, 'missed', k.id); s.events.push('revealed'); }
       }
       return s;
@@ -2020,8 +2134,15 @@ FI.engine = (() => {
       case 'ANSWER': {
         if (s.phase !== 'check' && s.phase !== 'fare') return s;
         const k = content.item(s.stationId, s.current);
-        if (atRisk(s) && s.hearts.n === 0 && k.type !== 'guess') { s.heartWall = true; return s; } // the Lesson is paused until a heart is back; a Guess costs none
+        if (atRisk(s) && s.hearts.n === 0 && !soft(k)) { s.heartWall = true; return s; } // the Lesson is paused until a heart is back; a Guess or a Draw costs none
         if (k.type === 'guess') { if (s.phase !== 'check' || typeof action.value !== 'number' || !Number.isFinite(action.value)) return s; s.guess = action.value; }
+        if (k.type === 'draw') { if (s.phase !== 'check' || !drawable(k, action.value)) return s; s.drawn = action.value.slice(); }
+        if (k.type === 'build') {
+          // The first run of a Build is its answer. Later runs (BUILD_RUN) are free and change nothing.
+          const run = s.phase === 'check' ? buildRun(k, action.value) : null;
+          if (!run) return s;
+          s.build = { id: k.id, runs: 1, ...run }; s.events.push('built');
+        }
         return answered(s, content, k, judge(k, action.value), action.at);
       }
       case 'SURE': {
@@ -2032,6 +2153,15 @@ FI.engine = (() => {
         const k = inLesson ? content.item(s.stationId, s.current) : inReview && entryOf(s, r.ids[r.index]) ? entryOf(s, r.ids[r.index]).check : null;
         if (!k || !k.sure || typeof action.value !== 'boolean') return s;
         s.sure = action.value;
+        return s;
+      }
+      case 'BUILD_RUN': {
+        // A Build run again after its graded first run: shown, never judged, never paid (issue #44).
+        if (s.screen !== 'station' || (s.phase !== 'correct' && s.phase !== 'revealed')) return s;
+        const k = content.item(s.stationId, s.current);
+        const run = k && k.type === 'build' ? buildRun(k, action.value) : null;
+        if (!run || !s.build || s.build.id !== k.id) return s;
+        s.build = { id: k.id, runs: s.build.runs + 1, ...run }; s.events.push('built');
         return s;
       }
       case 'SORT_DROP': {
@@ -2228,7 +2358,7 @@ FI.engine = (() => {
     const st = reduce(initial(), { type: 'HYDRATE', value: { ...data, run: null } }, content);
     return { xp: st.xp, coins: st.coins, lit: Object.keys(st.lit).filter((k) => st.lit[k]).length, deck: Object.keys(st.deck).length, notes: Object.keys(st.notes).length };
   };
-  return { initial, reduce, SURE_PAY, judge, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, PICK, pickOffers, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, MINE, MINE_START, mineLadder, mineStop, ownFacts, TOPICS, KNOWN, orderedSections, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, partCost, machineIncome };
+  return { initial, reduce, SURE_PAY, judge, MODELS, runModel, drawLine, MODES, SHELF_STATES, DURABLE, LADDER, dueCount, backupNudge, preview, badKeys, wordCount, NOTE_PAGE_WORDS, NOTE_MAX_CHARS, continueTarget, comboPay, CLEAN_BONUS, PICK, pickOffers, reviewMinutes, recapOpen, RECAP_MAX, RECAP_PAY, FREEZE_PRICE, FREEZE_MAX, QUEST_CHEST, STREAK_MILESTONES, streakToday, questsToday, HEART_MAX, HEART_MS, HEART_PRICE, heartRefillPrice, MINE, MINE_START, mineLadder, mineStop, ownFacts, TOPICS, KNOWN, orderedSections, HEART_SAFE, heartsOn, replayTarget, LEVELS, levelOf, PATH_CHEST, COLOURS, COLOUR_PRICE, weekPace, PARTS, PART_KINDS, PART_RISE, DAILY_COST, MACHINE_AWAY_MAX, partPrice, partCost, machineIncome };
 })();
 </script>
 
@@ -2306,7 +2436,7 @@ FI.store = (() => {
 // screen, the shelf with Book Units, per-Station themes and the Milestone.
 // ---------------------------------------------------------------------------
 FI.render = (() => {
-  const ui = { guess: null, sortPick: null, order: [], confirmReset: false, lastCurrent: null, lastPhase: null, stage: 'all', must: 'all', search: '', milestone: false, seenEvents: null, introDone: false, pullout: null, lastScreen: null, dolly: false, picker: false, scrollTo: null, openCircle: null, pickLesson: null, popFresh: false, touched: [], loading: false, error: null, restoreOpen: false, restore: null, restoreText: '', restoredNote: false, find: '', finding: false, offline: { supported: false, ready: 0, downloading: null, failed: 0, unstored: 0, installable: false, standalone: false } };
+  const ui = { guess: null, sortPick: null, tweak: null, draw: null, build: null, live: null, order: [], confirmReset: false, lastCurrent: null, lastPhase: null, stage: 'all', must: 'all', search: '', milestone: false, seenEvents: null, introDone: false, pullout: null, lastScreen: null, dolly: false, picker: false, scrollTo: null, openCircle: null, pickLesson: null, popFresh: false, touched: [], loading: false, error: null, restoreOpen: false, restore: null, restoreText: '', restoredNote: false, find: '', finding: false, offline: { supported: false, ready: 0, downloading: null, failed: 0, unstored: 0, installable: false, standalone: false } };
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // One isolate per run, parentheses included, so a wrap never re-orders the pieces (see test/rtl.test.mjs).
@@ -3106,6 +3236,117 @@ FI.render = (() => {
     const buckets = k.buckets.map((b) => `<button class="bucket" ${locked || !pick ? 'disabled' : A({ type: 'SORT_DROP', value: { item: pick, bucket: b.id } })}><b>${pair(b.label, one(s.mode))}</b>${k.items.filter((i) => placed[i.id] === b.id).map((i) => `<em>${pair(i.label, one(s.mode))}</em>`).join('')}</button>`).join('');
     return `${note}${left.length ? `<div class="sortitems" role="group" aria-label="${t('sortLeft', s.mode)}">${chips}</div>` : ''}<div class="buckets n${k.buckets.length}">${buckets}</div>`;
   }
+  // ---- Issue #44: Tweak the inputs, Build then run, Draw the line. Each runs a Model of the engine.
+  // Charts are inline SVG in a fixed box. In Persian the x axis runs right to left; the SVG stays ltr so numbers read left to right.
+  const CH = { w: 320, h: 196, l: 44, r: 10, t: 10, b: 24 };
+  const plotOf = (x0, x1, ymax, fa) => ({
+    x: (x) => { const v = CH.l + ((x - x0) / (x1 - x0 || 1)) * (CH.w - CH.l - CH.r); return +(fa ? CH.w - v : v).toFixed(1); },
+    y: (v) => +(CH.t + (1 - Math.min(1, Math.max(0, v / ymax))) * (CH.h - CH.t - CH.b)).toFixed(1),
+    fromY: (py) => (1 - (py - CH.t) / (CH.h - CH.t - CH.b)) * ymax,
+  });
+  const niceMax = (v) => { const e = Math.pow(10, Math.floor(Math.log10(Math.max(1, v)))); return [1, 2, 2.5, 5, 10].map((m) => m * e).find((m) => m >= v) || 10 * e; };
+  const unitText = (unit, v, mode) => (unit ? (mode === 'FA' ? unit.fa : unit.en) : '{n}').replace('{n}', FI.content.fmt(Math.round(v), mode === 'FA' ? 'FA' : 'EN'));
+  function axes(p, xs, ymax, mode) {
+    const ys = [0, 0.25, 0.5, 0.75, 1].map((f) => f * ymax);
+    const fa = mode === 'FA';
+    const lx = fa ? CH.w - CH.l + 4 : CH.l - 4;
+    return ys.map((v) => `<line class="gl" x1="${CH.l}" x2="${CH.w - CH.r}" y1="${p.y(v)}" y2="${p.y(v)}"/><text class="al" x="${lx}" y="${p.y(v) + 3}" text-anchor="${fa ? 'start' : 'end'}">${num(Math.round(v), mode)}</text>`).join('')
+      + xs.map((x) => `<text class="al" x="${p.x(x)}" y="${CH.h - 8}" text-anchor="middle">${num(x, mode)}</text>`).join('');
+  }
+  const pts = (p, xs, ys) => xs.map((x, i) => (ys[i] === null || ys[i] === undefined ? null : `${p.x(x)},${p.y(ys[i])}`)).filter(Boolean).join(' ');
+  // Tweak: the live Model (numbers and a curve) from the inputs as they stand.
+  function tweakView(k, vals, mode) {
+    const inputs = { ...k.params, ...vals };
+    const out = FI.engine.runModel(k.model, inputs);
+    const yk = k.model === 'paycheck' ? 'total' : 'end';
+    const years = inputs.years || 0;
+    const steps = Array.from({ length: 21 }, (_, i) => (years * i) / 20);
+    const ys = steps.map((y) => FI.engine.runModel(k.model, { ...inputs, years: y })[yk]);
+    const paid = steps.map((y) => FI.engine.runModel(k.model, { ...inputs, years: y }).paid);
+    const ymax = niceMax(out[yk]);
+    const ticks = Array.from({ length: 5 }, (_, i) => Math.round((years * i) / 4));
+    const p = plotOf(0, years || 1, ymax, mode === 'FA');
+    const money = (v) => esc(unitText(k.unit || (k.inputs.find((i) => i.unit) || {}).unit, v, mode));
+    return `<div class="mnums"><div class="mbig"><span>${t('modelEnd', mode)}</span><b>${money(out[yk])}</b></div>
+        <div class="msmall"><span>${t('modelPaid', mode)} <b>${money(out.paid)}</b></span><span>${t('modelGrowth', mode)} <b class="gold">${money(out.growth)}</b></span></div></div>
+      <svg class="chart" viewBox="0 0 ${CH.w} ${CH.h}" direction="ltr" aria-hidden="true">${axes(p, [...new Set(ticks)], ymax, mode)}
+        <polyline class="guide" points="${pts(p, steps, paid)}"/><polyline class="mine" points="${pts(p, steps, ys)}"/></svg>`;
+  }
+  function tweakBody(s, k, locked, off) {
+    if (!ui.tweak) ui.tweak = Object.fromEntries(k.inputs.map((i) => [i.key, i.start]));
+    ui.live = { k, mode: s.mode };
+    const sliders = k.inputs.map((i) => {
+      const shown = esc(unitText(i.unit, ui.tweak[i.key], s.mode));
+      return `<label class="mrow"><span>${pair(i.label, one(s.mode))}</span><b data-tweak-out="${esc(i.key)}">${shown}</b>
+        <input type="range" class="guessrange" data-tweak="${esc(i.key)}" min="${i.min}" max="${i.max}" step="${i.step}" value="${ui.tweak[i.key]}" aria-valuetext="${shown}"></label>`;
+    }).join('');
+    const opts = `<div class="opts">${k.options.map((o, i) => `<button class="btn opt ${locked && i === k.answer ? 'right' : ''}" ${off ? 'disabled' : A({ type: 'ANSWER', value: i })}>${pair(o, s.mode)}</button>`).join('')}</div>`;
+    return `<div class="model"><p class="kicker">${t('modelKicker', s.mode)}</p><div data-model-view>${tweakView(k, ui.tweak, s.mode)}</div>${sliders}<p class="help">${t('modelHelp', s.mode)}</p></div>${opts}${locked ? `<p class="explain">${pair(k.explain, s.mode)}</p>` : ''}`;
+  }
+  // Draw: one point per x, set by tap, drag or arrow keys. The first point is given. After the lock the real line draws over.
+  const drawStep = (k) => k.max / 100;
+  function drawInner(k, mine, real, mode) {
+    const p = plotOf(k.xs[0], k.xs[k.xs.length - 1], k.max, mode === 'FA');
+    const guide = k.guide ? `<polyline class="guide" points="${pts(p, k.xs, k.xs.map((x) => FI.engine.runModel(k.model, { ...k.params, [k.x || 'years']: x })[k.guide]))}"/>` : '';
+    const cols = k.xs.map((x) => `<line class="col" x1="${p.x(x)}" x2="${p.x(x)}" y1="${CH.t}" y2="${CH.h - CH.b}"/>`).join('');
+    const dots = k.xs.map((x, i) => {
+      const v = mine[i]; const set = v !== null && v !== undefined;
+      if (i === 0) return `<circle class="pt fixed" cx="${p.x(x)}" cy="${p.y(v)}" r="5"/>`;
+      if (real) return set ? `<circle class="pt" cx="${p.x(x)}" cy="${p.y(v)}" r="5"/>` : '';
+      const label = set ? t('drawPoint', mode).replace('{x}', num(x, mode)).replace('{y}', unitText(k.unit, v, mode)) : t('drawUnset', mode).replace('{x}', num(x, mode));
+      return `<circle class="pt${set ? '' : ' unset'}" data-draw-pt="${i}" tabindex="0" role="slider" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="${k.max}"${set ? ` aria-valuenow="${Math.round(v)}"` : ''} aria-valuetext="${esc(label)}" aria-label="${esc(label)}" cx="${p.x(x)}" cy="${set ? p.y(v) : p.y(k.max / 2)}" r="${set ? 7 : 6}"/>`;
+    }).join('');
+    const realLine = real ? `<polyline class="real" pathLength="1" points="${pts(p, k.xs, real)}"/>${k.xs.map((x, i) => `<circle class="pt realpt" cx="${p.x(x)}" cy="${p.y(real[i])}" r="3.5"/>`).join('')}` : '';
+    return `${axes(p, k.xs, k.max, mode)}${cols}${guide}<polyline class="mine" points="${pts(p, k.xs, mine)}"/>${dots}${realLine}`;
+  }
+  function drawBody(s, k, locked) {
+    const real = FI.engine.drawLine(k);
+    if (!ui.draw) ui.draw = k.xs.map((x, i) => (i === 0 ? Math.round(real[0]) : null));
+    ui.live = { k, mode: s.mode };
+    const mine = locked && s.drawn ? s.drawn : ui.draw;
+    const ready = ui.draw.every((v) => v !== null);
+    const svg = `<svg class="chart drawsvg${locked ? ' done' : ''}" viewBox="0 0 ${CH.w} ${CH.h}" direction="ltr" role="group" aria-label="${t('drawChart', s.mode)}" ${locked ? '' : 'data-draw'}>${drawInner(k, mine, locked ? real : null, s.mode)}</svg>`;
+    if (locked) {
+      const last = k.xs.length - 1;
+      return `<p class="help">${t('drawAt', s.mode).replace('{n}', num(k.xs[last], s.mode))}</p>${svg}<div class="guessout"><div class="guesscell"><span>${t('guessYours', s.mode)}</span><b>${esc(unitText(k.unit, mine[last], s.mode))}</b></div><div class="guesscell real"><span>${t('guessReal', s.mode)}</span><b>${esc(unitText(k.unit, real[last], s.mode))}</b></div></div><p class="explain">${pair(k.explain, s.mode)}</p>`;
+    }
+    return `<p class="help">${t('drawHelp', s.mode)}</p>${svg}
+      <div class="actions"><button class="btn primary wide" data-draw-lock ${ready ? A({ type: 'ANSWER', value: ui.draw }) : 'disabled'}>${t(ready ? 'drawLock' : 'drawSetAll', s.mode)}</button></div>`;
+  }
+  // Build: steppers split the income, Run shows the years pass. Only the first run is judged; later runs are free.
+  const goalText = (k, mode) => t('goalLine', mode).replace('{x}', t(`goal_${k.goal.key}`, mode)).replace('{n}', unitText(k.unit, k.goal.min, mode));
+  function buildBody(s, k, locked) {
+    if (!ui.build) ui.build = { ...k.start };
+    ui.live = { k, mode: s.mode };
+    const step = k.step || 100; const b = ui.build;
+    const spend = k.income - b.cash - b.invest;
+    const money = (v) => esc(unitText(k.unit, v, s.mode));
+    const pct = (v) => `${((v / k.income) * 100).toFixed(2)}%`;
+    const row = (key, label) => {
+      const lessOk = b[key] >= step; const moreOk = spend - step >= k.floor;
+      const name = t(label, s.mode).replace('{n}', num(k.rate || 0, s.mode));
+      return `<div class="brow"><span class="bname"><i class="sw ${key}"></i>${name}</span>
+        <button class="btn bstep" aria-label="${esc(t('buildLess', s.mode).replace('{x}', name))}" ${lessOk ? A({ type: 'UI_BUILD_STEP', value: { key, d: -1 } }) : 'disabled'}>−</button>
+        <b class="bval">${money(b[key])}</b>
+        <button class="btn bstep" aria-label="${esc(t('buildMore', s.mode).replace('{x}', name))}" ${moreOk ? A({ type: 'UI_BUILD_STEP', value: { key, d: 1 } }) : 'disabled'}>+</button></div>`;
+    };
+    const bar = `<div class="bbar" aria-hidden="true"><i class="spend" style="width:${pct(spend)}"></i><i class="cash" style="width:${pct(b.cash)}"></i><i class="invest" style="width:${pct(b.invest)}"></i></div>`;
+    const run = s.build && s.build.id === k.id ? s.build : null;
+    const runBtn = `<button class="btn ${locked ? '' : 'primary '}wide" data-build-run ${A({ type: locked ? 'BUILD_RUN' : 'ANSWER', value: { cash: b.cash, invest: b.invest } })}${locked ? '' : ' data-focus'}>${locked ? t('buildAgain', s.mode) : t('buildRun', s.mode).replace('{n}', num(k.years, s.mode))}</button>`;
+    let result = '';
+    if (run) {
+      const met = run.out[k.goal.key] >= k.goal.min;
+      const cell = (key, label, cls = '') => `<div class="guesscell ${cls}"><span>${t(label, s.mode)}</span><b data-build-out="${key}">${money(run.out[key])}</b></div>`;
+      const feed = esc(JSON.stringify({ income: k.income, cash: run.split.cash, invest: run.split.invest, years: k.years, rate: k.rate || 0, unit: k.unit ? (s.mode === 'FA' ? k.unit.fa : k.unit.en) : '{n}', fa: s.mode === 'FA', year: t('buildYear', s.mode) }));
+      result = `<div class="bresult" data-build-result="${feed}" data-runs="${run.runs}"><p class="kicker" data-build-year>${t('buildYear', s.mode).replace('{n}', num(k.years, s.mode))}</p>
+        <div class="guessout three">${cell('cash', 'goal_cash')}${cell('invested', 'goal_invested')}${cell('growth', 'goal_growth', 'real')}</div>
+        <p class="bgoal ${met ? 'ok' : 'bad'}">${met ? ICONS.check : ICONS.close} ${esc(goalText(k, s.mode))}</p></div>`;
+    }
+    return `${bar}<div class="brow"><span class="bname"><i class="sw spend"></i>${t('buildSpend', s.mode)}</span><span></span><b class="bval">${money(spend)}</b><span></span></div>
+      ${row('cash', 'buildCash')}${row('invest', 'buildInvest')}
+      <p class="help">${t('buildFloor', s.mode).replace('{n}', money(k.floor))} <b>${esc(goalText(k, s.mode))}</b></p>
+      ${locked ? '' : `<div class="actions">${runBtn}</div>`}${result}${locked ? `<div class="brun">${runBtn}</div>` : ''}${locked ? `<p class="explain">${pair(k.explain, s.mode)}</p><p class="help">${t('buildFree', s.mode)}</p>` : ''}`;
+  }
   function checkPanel(s, content, k, st) {
     const locked = s.phase === 'correct' || s.phase === 'revealed' || s.phase === 'guessed';
     const inFare = s.phase === 'fare';
@@ -3122,6 +3363,12 @@ FI.render = (() => {
     } else if (k.type === 'tf') {
       const b = (v, label) => `<button class="btn ${locked && v === k.answer ? 'right' : ''}" ${off ? 'disabled' : A({ type: 'ANSWER', value: v })} ${v && !wait ? 'data-focus' : ''}>${label}</button>`;
       body += `<div class="tf">${b(true, t('trueLabel', s.mode))}${b(false, t('falseLabel', s.mode))}</div>`;
+    } else if (k.type === 'tweak') {
+      body = tweakBody(s, k, locked, off);
+    } else if (k.type === 'draw') {
+      body = drawBody(s, k, locked);
+    } else if (k.type === 'build') {
+      body = buildBody(s, k, locked);
     } else if (k.type === 'guess') {
       body = guessBody(s, k, locked);
     } else if (k.type === 'sort') {
@@ -3150,19 +3397,22 @@ FI.render = (() => {
   }
   function feedback(s, content, k) {
     if (s.phase === 'guessed') {
-      return `<div class="feedback mid fwd" aria-live="polite"><span class="msg"><span>${t('guessFar', s.mode)}</span></span><button class="btn" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div>`;
+      return `<div class="feedback mid fwd" aria-live="polite"><span class="msg"><span>${t(k.type === 'draw' ? 'drawFar' : 'guessFar', s.mode)}</span></span><button class="btn" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div>`;
     }
     if (s.phase === 'correct') {
       const coin = s.events.includes('coin') ? `<small>+${num(s.paid || 1, s.mode)} ${t('coins', s.mode)}</small>` : '';
-      const extra = k.type === 'guess' ? `<small>${t('guessClose', s.mode)}</small>` : s.events.includes('sure-paid') ? `<small>${t('sureBonus', s.mode).replace('{n}', num(FI.engine.SURE_PAY, s.mode))}</small>` : '';
+      const extra = k.type === 'guess' || k.type === 'draw' ? `<small>${t(k.type === 'draw' ? 'drawClose' : 'guessClose', s.mode)}</small>` : s.events.includes('sure-paid') ? `<small>${t('sureBonus', s.mode).replace('{n}', num(FI.engine.SURE_PAY, s.mode))}</small>` : '';
       return `<div class="feedback ok fwd" aria-live="polite"><span class="fbico">${ICONS.check}</span><span class="msg"><span>${t('correct', s.mode)}</span>${coin}${extra}</span><button class="btn" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div>`;
+    }
+    if (s.phase === 'revealed' && k.type === 'build') {
+      return `<div class="feedback bad fwd" aria-live="polite"><span class="fbico">${ICONS.close}</span><span class="msg"><span>${t('buildNotMet', s.mode)}</span><small>${esc(goalText(k, s.mode))}</small></span><button class="btn" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div>`;
     }
     if (s.phase === 'revealed' && k.type === 'sort') {
       const n = s.sort && s.sort.id === k.id ? s.sort.miss : 1;
       return `<div class="feedback bad fwd" aria-live="polite"><span class="fbico">${ICONS.close}</span><span class="msg"><span>${t('sortMissed', s.mode).replace('{n}', num(n, s.mode))}</span></span><button class="btn" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div>`;
     }
     if (s.phase === 'revealed') {
-      const ans = k.type === 'tf' ? (k.answer ? t('trueLabel', s.mode) : t('falseLabel', s.mode)) : k.type === 'tap' ? pair(k.options[k.answer], one(s.mode)) : '';
+      const ans = k.type === 'tf' ? (k.answer ? t('trueLabel', s.mode) : t('falseLabel', s.mode)) : k.type === 'tap' || k.type === 'tweak' ? pair(k.options[k.answer], one(s.mode)) : '';
       return `<div class="feedback bad fwd" aria-live="polite"><span class="fbico">${ICONS.close}</span><span class="msg"><span>${t('revealed', s.mode)}</span><small>${ans}</small></span><button class="btn" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div>`;
     }
     if (s.phase === 'check' && s.hint) return `<div class="feedback bad" aria-live="polite"><span class="msg"><span>${t('wrong', s.mode)}</span></span></div>`;
@@ -3275,7 +3525,7 @@ FI.render = (() => {
   }
 
   function render(root, s, content) {
-    if (s.current !== ui.lastCurrent || (s.phase === 'check' && ui.lastPhase !== 'check')) { ui.order = []; ui.guess = null; ui.sortPick = null; }
+    if (s.current !== ui.lastCurrent || (s.phase === 'check' && ui.lastPhase !== 'check')) { ui.order = []; ui.guess = null; ui.sortPick = null; ui.tweak = null; ui.draw = null; ui.build = null; }
     const rkey = s.review ? `${s.review.index}:${s.review.phase}` : null; // placed Order chips reset per review step
     if (rkey !== ui.lastReview) { ui.order = []; ui.sortPick = null; ui.lastReview = rkey; }
     if (s.events !== ui.seenEvents && s.events.includes('sorted')) ui.sortPick = null; // a right drop: the next item is picked afresh
@@ -3426,6 +3676,14 @@ FI.render = (() => {
       case 'UI_ORDER_ADD': if (!ui.order.includes(action.value)) ui.order.push(action.value); return 'full';
       case 'UI_ORDER_CLEAR': ui.order = []; return 'full';
       case 'UI_SORT_PICK': ui.sortPick = ui.sortPick === action.value ? null : action.value; return 'full';
+      case 'UI_BUILD_STEP': {
+        // One step more or less cash or invest in a Build. Spending never drops below the floor.
+        const k = ui.live && ui.live.k && ui.live.k.type === 'build' ? ui.live.k : null; const { key, d } = action.value || {};
+        if (!k || !ui.build || (key !== 'cash' && key !== 'invest') || (d !== 1 && d !== -1)) return false;
+        const step = k.step || 100; const next = ui.build[key] + d * step;
+        if (next < 0 || k.income - (ui.build.cash + ui.build.invest + d * step) < k.floor) return false;
+        ui.build = { ...ui.build, [key]: next }; return 'full';
+      }
       case 'UI_ORDER_MOVE': { const { from, to } = action.value; if (from !== to && ui.order[from] !== undefined && ui.order[to] !== undefined) { const [x] = ui.order.splice(from, 1); ui.order.splice(to, 0, x); } return 'full'; }
       case 'UI_RESET_ASK': ui.confirmReset = true; return 'full';
       case 'UI_RESET_CANCEL': ui.confirmReset = false; return 'full';
@@ -3503,8 +3761,69 @@ FI.render = (() => {
     document.addEventListener('visibilitychange', () => { if (document.hidden) saveNote(); });
     window.addEventListener('pagehide', saveNote);
     let journalTimer = null;
+    // ---- Issue #44: a Tweak slider repaints its Model; a Draw takes a tap, a drag (touch or mouse) or the arrow keys.
+    const liveOf = (type) => (ui.live && ui.live.k && ui.live.k.type === type ? ui.live : null);
+    const paintDraw = (focusIdx) => {
+      const svg = root.querySelector('svg[data-draw]'); const live = liveOf('draw');
+      if (!svg || !live || !ui.draw) return;
+      svg.innerHTML = drawInner(live.k, ui.draw, null, live.mode);
+      const lock = root.querySelector('[data-draw-lock]');
+      if (lock && ui.draw.every((v) => v !== null)) { lock.disabled = false; lock.setAttribute('data-action', JSON.stringify({ type: 'ANSWER', value: ui.draw })); lock.textContent = t('drawLock', live.mode); }
+      if (focusIdx !== undefined) { const el = svg.querySelector(`[data-draw-pt="${focusIdx}"]`); if (el) el.focus({ preventScroll: true }); }
+    };
+    const setDraw = (i, v) => { const k = ui.live.k; const st = drawStep(k); ui.draw = ui.draw.slice(); ui.draw[i] = Math.min(k.max, Math.max(0, Math.round(v / st) * st)); };
+    let drawing = null; let lastDrag = null;
+    const drawAtPointer = (e) => {
+      const live = liveOf('draw'); if (!drawing || !live || !ui.draw) return;
+      const k = live.k; const r = drawing.getBoundingClientRect(); if (!r.width || !r.height) return;
+      const px = ((e.clientX - r.left) / r.width) * CH.w; const py = ((e.clientY - r.top) / r.height) * CH.h;
+      const p = plotOf(k.xs[0], k.xs[k.xs.length - 1], k.max, live.mode === 'FA');
+      let best = -1; let gap = Infinity;
+      k.xs.forEach((x, i) => { const d = Math.abs(p.x(x) - px); if (i > 0 && d < gap) { gap = d; best = i; } }); // the first point is given
+      if (best < 1) return;
+      const v = p.fromY(py);
+      // A fast drag can jump a column: the points it passed over are set on the straight line between.
+      if (lastDrag && Math.abs(best - lastDrag.i) > 1) {
+        const dir = Math.sign(best - lastDrag.i);
+        for (let j = lastDrag.i + dir; j !== best; j += dir) if (j > 0) setDraw(j, lastDrag.v + ((v - lastDrag.v) * (j - lastDrag.i)) / (best - lastDrag.i));
+      }
+      lastDrag = { i: best, v };
+      setDraw(best, v); paintDraw();
+    };
+    root.addEventListener('pointerdown', (e) => {
+      const svg = e.target.closest ? e.target.closest('svg[data-draw]') : null;
+      if (!svg || !liveOf('draw') || !ui.draw) return;
+      e.preventDefault(); drawing = svg; lastDrag = null;
+      try { svg.setPointerCapture(e.pointerId); } catch (err) { /* capture is a nicety */ }
+      drawAtPointer(e);
+    });
+    root.addEventListener('pointermove', (e) => { if (drawing) { e.preventDefault(); drawAtPointer(e); } });
+    const stopDraw = () => { drawing = null; };
+    root.addEventListener('pointerup', stopDraw); root.addEventListener('pointercancel', stopDraw);
+    root.addEventListener('keydown', (e) => {
+      const pt = e.target.closest ? e.target.closest('[data-draw-pt]') : null; const live = liveOf('draw');
+      if (!pt || !live || !ui.draw) return;
+      const k = live.k; const i = +pt.getAttribute('data-draw-pt'); const st = drawStep(k) * 2;
+      const moves = { ArrowUp: st, ArrowRight: st, ArrowDown: -st, ArrowLeft: -st, PageUp: st * 5, PageDown: -st * 5 };
+      // The first key on a point not yet set puts it level with the point before it.
+      const from = ui.draw[i] !== null ? ui.draw[i] : ui.draw[i - 1] !== null ? ui.draw[i - 1] : 0;
+      let v;
+      if (Object.prototype.hasOwnProperty.call(moves, e.key)) v = ui.draw[i] === null ? from : from + moves[e.key];
+      else if (e.key === 'Home') v = 0; else if (e.key === 'End') v = k.max; else return;
+      e.preventDefault(); setDraw(i, v); paintDraw(i);
+    });
     root.addEventListener('input', (e) => {
       const el = e.target;
+      if (el.matches('[data-tweak]')) {
+        const live = liveOf('tweak'); if (!live || !ui.tweak) return;
+        const key = el.getAttribute('data-tweak'); const inp = live.k.inputs.find((i) => i.key === key); if (!inp) return;
+        ui.tweak = { ...ui.tweak, [key]: +el.value };
+        const shown = unitText(inp.unit, +el.value, live.mode);
+        const out = root.querySelector(`[data-tweak-out="${key}"]`); if (out) out.textContent = shown;
+        el.setAttribute('aria-valuetext', shown);
+        const view = root.querySelector('[data-model-view]'); if (view) view.innerHTML = tweakView(live.k, ui.tweak, live.mode);
+        return;
+      }
       if (el.matches('[data-guess]')) {
         ui.guess = +el.value;
         const out = root.querySelector('[data-guess-out]'); const lock = root.querySelector('[data-guess-lock]');
@@ -3574,6 +3893,9 @@ FI.fx = (() => {
   const semis = (n) => Math.pow(2, n / 12);
   const SOUNDS = {
     tap: () => { tone(1320, 0, 0.03, 'square', 0.012); },
+    // Issue #44: a tick a year while a Build runs; a rising sweep while the real line of a Draw draws.
+    years: (n) => { for (let i = 0; i < Math.min(12, n || 10); i++) tone(480 + i * 55, i * 0.22, 0.05, 'triangle', 0.025); },
+    line: () => { for (let i = 0; i < 7; i++) tone(400 + i * i * 22, i * 0.19, 0.08, 'triangle', 0.03); },
     // The Combo lifts the pitch a tone per step, up to an octave.
     correct: (combo) => { const up = semis(Math.min(12, Math.max(0, combo - 1) * 2)); tone(523.25 * up, 0, 0.1, 'triangle', 0.07); tone(659.25 * up, 0.07, 0.1, 'triangle', 0.07); tone(1046.5 * up, 0.14, 0.2, 'sine', 0.05); },
     wrong: () => { tone(110, 0, 0.2, 'sawtooth', 0.045); tone(104, 0.02, 0.22, 'square', 0.02); },
@@ -3756,6 +4078,28 @@ FI.fx = (() => {
     else if (has('heart') && !has('bought')) sound('bookmark');
     if (has('bought')) { sound('bookmark'); burst(at.x, at.y, 24, ['accent', 'white'], 5); return; }
     if (has('fare-failed')) { sound('fare-failed'); glitch(); buzz([40, 60, 40], state); return; }
+    if (has('built')) {
+      // Build then run: the years pass, and the totals count up with them. With motion reduced they are shown at once.
+      const box = document.querySelector('[data-build-result]');
+      const d = box ? JSON.parse(box.getAttribute('data-build-result')) : null;
+      if (d && !still()) {
+        const lang = d.fa ? 'FA' : 'EN';
+        const yr = box.querySelector('[data-build-year]'); const cells = [...box.querySelectorAll('[data-build-out]')];
+        const money = (v) => d.unit.replace('{n}', FI.content.fmt(Math.round(v), lang));
+        const t0 = performance.now(); const ms = 2400;
+        const step = (now) => {
+          if (!box.isConnected) return;
+          const p = Math.min(1, (now - t0) / ms); const out = FI.engine.runModel('paycheck', { ...d, years: d.years * p });
+          cells.forEach((c) => { c.textContent = money(out[c.getAttribute('data-build-out')]); });
+          if (yr) yr.textContent = d.year.replace('{n}', FI.content.fmt(Math.floor(d.years * p), lang));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+      sound('years', d ? d.years : 10);
+      if (!has('correct') && !has('wrong')) { buzz(10, state); return; } // a free run again: no verdict
+    }
+    if (has('drawn')) sound('line');
     if (has('guessed')) {
       // Guess first: the real number counts up beside the guess. With motion reduced it is shown at once.
       const el = document.querySelector('[data-countup]');
