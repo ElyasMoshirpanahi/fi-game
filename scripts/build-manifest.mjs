@@ -29,7 +29,8 @@ const start = html.indexOf('  // MANIFEST:START');
 const end = html.indexOf('  // MANIFEST:END');
 if (start < 0 || end < 0) { console.error('markers not found'); process.exit(1); }
 const json = JSON.stringify(manifest).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029').replace(/<\/script/gi, '<\\/script');
-const out = html.slice(0, start) + '  // MANIFEST:START\n  const BOOKS_MANIFEST = ' + json + ';\n' + html.slice(end);
+const eol = html.includes('\r\n') ? '\r\n' : '\n'; // keep the file's own line endings (index.html is CRLF in a checkout)
+const out = html.slice(0, start) + '  // MANIFEST:START' + eol + '  const BOOKS_MANIFEST = ' + json + ';' + eol + html.slice(end);
 fs.writeFileSync(indexPath, out);
 const lessons = manifest.reduce((a, b) => a + b.circles.reduce((x, c) => x + c.lessons.length, 0), 0);
 const points = manifest.reduce((a, b) => a + b.circles.reduce((x, c) => x + c.lessons.reduce((y, l) => y + l.points, 0), 0), 0);
