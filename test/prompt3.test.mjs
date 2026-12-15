@@ -35,11 +35,12 @@ describe('Prompt 3: six Stations on the Path, Book Units off the Path', () => {
     for (const l of lessons) expect(content.allStations().some((s) => s.id === l.id)).toBe(false);
   });
 
-  it('Station 3 derives only true/false Checks and has at least four', () => {
+  it('Station 3 keeps at least four true/false Checks, and its other Checks are a Sort and a Guess (issue #46)', () => {
     const s3 = content.station('s3');
     const checks = s3.items.filter((i) => i.kind === 'check');
     expect(checks.length).toBeGreaterThanOrEqual(4);
-    expect(checks.every((k) => k.type === 'tf')).toBe(true);
+    expect(checks.filter((k) => k.type === 'tf').length).toBeGreaterThanOrEqual(4);
+    expect(checks.filter((k) => k.type !== 'tf').map((k) => k.type).sort()).toEqual(['guess', 'sort']);
   });
 });
 
