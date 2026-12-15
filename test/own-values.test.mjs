@@ -370,3 +370,63 @@ describe('Basics 2 to 6', () => {
     expect(s.mine).toEqual({});
   });
 });
+
+describe('Books 21, 22, 25, 26, 27 and 28', () => {
+  const dir = new URL('../content/books/v3/', import.meta.url);
+  const books = {};
+  beforeAll(() => {
+    for (const id of ['b21', 'b22', 'b25', 'b26', 'b27', 'b28']) {
+      books[id] = JSON.parse(fs.readFileSync(new URL(id + '.json', dir), 'utf8'));
+      FI.content.registerBook(books[id], id);
+    }
+  });
+  const items = (id) => books[id].circles.flatMap((c) => c.lessons.flatMap((l) => l.items.map((i) => ({ ...i, lesson: l.id }))));
+  const cardHtml = (lesson, cardId, mine, mode = 'EN') => {
+    let s = R({ ...E.initial(), mode }, { type: 'OPEN_STATION', value: lesson });
+    let guard = 40;
+    while (s.current !== cardId && guard-- > 0) {
+      const k = FI.content.item(lesson, s.current);
+      s = R(s, s.phase === 'check' ? { type: 'ANSWER', value: k.answer } : { type: 'CONTINUE' });
+    }
+    expect(s.current, cardId).toBe(cardId);
+    return html({ ...s, mine });
+  };
+  const line = (out) => { const m = out.match(/<p class="ownline"[^>]*><span>[^<]*<\/span>([^<]*)<\/p>/); return m && m[1]; };
+  const mine = { capital: 12000, expenses: 30000 };
+
+  it('works out 10 percent of capital', () => {
+    expect(E.ownFacts({ mine: { capital: 12000 } }).tenPct).toBe(1200);
+    expect(E.ownFacts({ mine: { capital: 10005 } }).tenPct).toBe(1001); // rounded to whole euros
+    expect(E.ownFacts({ mine: { expenses: 30000 } }).tenPct).toBe(undefined);
+  });
+
+  const LINES = {
+    b25c2l1p4: 'In the book&#39;s 90/10 example, only the risky 10 percent can be lost: on your €12,000, about €1,200.',
+    b26c1l3p12: 'Now invert for your own money: what would guarantee losing your €12,000?',
+  };
+
+  it('each new Card shows its own line once the values are held, and none before', () => {
+    for (const [id, text] of Object.entries(LINES)) {
+      const card = Object.keys(books).flatMap((b) => items(b)).find((i) => i.id === id);
+      expect(card && card.mine, id).toBeTruthy();
+      expect(line(cardHtml(card.lesson, id, {})), id).toBe(null);
+      expect(line(cardHtml(card.lesson, id, mine)), id).toBe(text);
+      const fa = line(cardHtml(card.lesson, id, mine, 'FA'));
+      expect(fa, id).toBeTruthy();
+      expect(fa, id).not.toMatch(/[{}]|[0-9]/);
+    }
+  });
+
+  it('only the listed Cards carry an own line, and books 21, 22, 27 and 28 carry none', () => {
+    const got = Object.keys(books).flatMap((b) => items(b).filter((i) => i.mine).map((i) => i.id)).sort();
+    expect(got).toEqual(Object.keys(LINES).sort());
+  });
+
+  it('asks for capital after the barbell split and after the inversion before the net worth log', () => {
+    const after = (book, cardId) => { const l = items(book); return l[l.findIndex((i) => i.id === cardId) + 1]; };
+    expect(after('b25', 'b25c2l1p4')).toMatchObject({ kind: 'widget', id: 'b25c2l1w1', widget: 'own', asks: ['capital'] });
+    expect(after('b26', 'b26c1l3p12')).toMatchObject({ kind: 'widget', id: 'b26c1l3w1', widget: 'own', asks: ['capital'] });
+    const asks = Object.keys(books).flatMap((b) => items(b).filter((i) => i.widget === 'own').map((i) => i.id)).sort();
+    expect(asks).toEqual(['b25c2l1w1', 'b26c1l3w1']);
+  });
+});
