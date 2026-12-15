@@ -25,3 +25,12 @@ Status: accepted (2026-11-13, spec 14, issue #31). Owner verdict on the gamifica
 - A restored backup is judged against today at once, so a Freeze cannot be bought to repair a Streak that had already ended.
 - A Lesson entered part-way (a reload, a bookmark) is never judged clean: its earlier answers are not known.
 - Hearts (spec 14, release 3) return by the hour, so every action now carries the time the app read (`at`). The engine stores and compares only that number; it still reads no clock. The durable `hearts` holds the count, the time the wait began and the day they were last made full; `paused` holds the place of a Lesson that ran out of hearts.
+
+## Amendment, 2026-12-11 (issue #42)
+
+- **The Lesson Chest is replaced by a Pick.** The player takes one of up to three rewards: Coins (15, or 25 after a clean Lesson), a Part discount (20%, or 35%), and a Shard after a clean Lesson or a Heart after any other, when Hearts are on and one is missing. The choice is the player's, so nothing is drawn. This goes back toward the research note, which advises against random rewards.
+- **The Circle Chest pays a fixed 30 Coins.**
+- **The Quest Chest is the one random amount left:** 30 to 60 Coins, the range shown before it is opened. The app still draws its number, and the deal of the Quests.
+- A clean Lesson no longer gives a Shard by itself. It offers one, against Coins and a discount.
+- A Pick left open is offered again after a reload. When the player leaves it, or its Lesson cannot be shown after a reload, it pays its Coins.
+- A save from before this change can hold a Chest that was not opened (`owed` with a range). It loads into the Pick, and the range is ignored.

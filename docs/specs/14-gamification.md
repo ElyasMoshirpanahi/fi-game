@@ -1,3 +1,5 @@
+> Changed on 2026-12-11 (issue #42, ADR-0012): the Lesson chest described below is now a Pick of up to three rewards, and the chest of a Circle pays a fixed 30 Coins. The Quest Chest is as written here.
+
 ## Problem Statement
 
 I finish a Lesson and nothing asks me to come back. The game counts XP on one long bar, counts Coins that buy nothing, shows a Combo that pays nothing, and ends every Lesson on the same one-line screen. Review, the part that makes the learning stick, waits behind a button I have to remember. There is no reason to open the game on a given day and no sense of building something over weeks.
