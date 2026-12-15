@@ -342,7 +342,7 @@ describe('Basics 2 to 6', () => {
 
   it('the quarterly net worth log shows the player their capital once it is held, and none before', () => {
     expect(line(cardHtml('s4', 's4c3', {}))).toBe(null);
-    expect(line(cardHtml('s4', 's4c3', { capital: 12000 }))).toBe('Your first entry could be your capital, €12,000, less any debts.');
+    expect(line(cardHtml('s4', 's4c3', { capital: 12000 }))).toBe('Your first net worth entry starts from your capital, €12,000, plus anything else you own, less your debts.');
     const fa = line(cardHtml('s4', 's4c3', { capital: 12000 }, 'FA'));
     expect(fa).toBeTruthy();
     expect(fa).not.toMatch(/[{}]|[0-9]/);

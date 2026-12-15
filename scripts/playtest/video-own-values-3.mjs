@@ -1,5 +1,4 @@
-// Issue #65: one video on a small phone (360x640), with the game's sound, of Basics 4 and books 25 and 26 using the
-// player's own values.
+// Issue #65: one video on a small phone (360x640), with the game's sound, of Basics 4 using the player's own values.
 //   own-values-3.mp4   the player sets capital 12,000 and yearly spending 30,000 in the first Lesson; then every changed
 //                      Lesson is played through: each ask and each Card with an own line stops on screen; the last
 //                      Lesson is shown again in Persian
