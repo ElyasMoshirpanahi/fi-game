@@ -37,8 +37,20 @@ One idea from the source, shown in the active Language Mode, at most two sentenc
 _Avoid_: slide, page, tip, fact
 
 **Check**:
-One question that follows a Card or a group of Cards. Three kinds exist: Tap-one (pick one of several answers), True/false, and Order (place items in sequence). A Check is only fair when its answer appeared in a Card earlier in the same Station.
+One question that follows a Card or a group of Cards. Five kinds exist: Tap-one (pick one of several answers), True/false, Order (place items in sequence), Guess and Sort. A Tap-one or True/false Check can also ask the Sure mark first. A Check is only fair when its answer appeared in a Card earlier in the same Station.
 _Avoid_: quiz, question, exercise, test
+
+**Guess**:
+A Check answered with a slider: the player sets a number and locks it, the real number counts up beside it, then a short explanation follows. Within its tolerance (a share of the real number) it is a right answer. Outside it, it is neither right nor wrong: no Heart is lost, the Combo goes on, the Lesson can still be clean, and its Card is due in Review the next day. A Guess is never asked in a Fare, a Return, Review or a Recap (issue #43).
+_Avoid_: estimate, slider question
+
+**Sort**:
+A Check with 2 or 3 buckets and 4 to 6 items: the player taps an item, then the bucket it belongs in. A right drop shows why; a wrong drop is a miss and the item stays. When every item is placed the Sort is right with no miss, or one wrong answer (one Heart at most) with any. In Review it is asked again in full (issue #43).
+_Avoid_: buckets, drag and drop, matching
+
+**Sure mark**:
+"Sure" or "Not sure", asked before the first answer of a Check that carries it, in a Lesson and in Review; the answers stay locked until it is set. Sure and right pays 2 more Coins; sure and wrong loses nothing more than a wrong answer does. In Review, not sure and right moves the Card up one step less than normal. The Lesson end shows "Sure N times, right M". Not asked in a Fare, a Return or a Recap (issue #43).
+_Avoid_: confidence, certainty
 
 **Hint**:
 The source line, in both languages, revealed after one wrong answer on a Check.

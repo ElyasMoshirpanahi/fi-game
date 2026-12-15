@@ -72,7 +72,7 @@ describe('Combo', () => {
 
   it('a Card that is only rated is no part of the Combo: it neither adds, resets, nor counts as wrong', () => {
     const st = FI.content.station('s1');
-    const bare = st.items.find((i) => i.kind === 'card' && !st.items.some((k) => k.kind === 'check' && k.source === i.id));
+    const bare = st.items.find((i) => i.kind === 'card' && !st.items.some((k) => k.kind === 'check' && k.type !== 'guess' && k.source === i.id));
     let s = R(play(FI.engine.initial(), [true, true]), { type: 'BACK_TO_PATH' }, { type: 'TICK', value: 100 }, { type: 'TOGGLE_BOOKMARK', value: { stationId: 's1', cardId: bare.id } }, { type: 'TICK', value: 101 }, { type: 'OPEN_REVIEW' });
     expect(s.combo).toBe(2);
     s = R(s, { type: 'REVIEW_RATE', value: 'didnt' });
