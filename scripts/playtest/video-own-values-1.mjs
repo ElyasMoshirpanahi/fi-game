@@ -34,7 +34,8 @@ const H = `
   // One step on in a Lesson: Continue, or the right answer to the Check on screen.
   const advance = async (id) => {
     const st = FI.content.station(id);
-    if (q('.onward')) return 'end';
+    if (q('.onward') || q('.picktaken')) return 'end'; // the Lesson is played; the Pick at its end is not this video's subject
+    const pick = q('.pickcards') && qa('.pickcards [data-action]').find((x) => !x.disabled); if (pick) { await tap(pick, 900); return 'go'; }
     const chest = act('OPEN_CHEST'); if (chest) { await tap(chest, 300); return 'go'; }
     const cont = act('CONTINUE'); if (cont) { await tap(cont, 260); return 'go'; }
     const prompt = q('h2.prompt');
