@@ -325,3 +325,48 @@ describe('Books 12, 13, 14, 18, 19 and 20', () => {
     expect(asks).toEqual(['b13c1l1w1', 'b13c1l3w1']);
   });
 });
+
+describe('Basics 2 to 6', () => {
+  const ids = ['s2', 's3', 's4', 's5', 's6'];
+  const cardHtml = (station, cardId, mine, mode = 'EN') => {
+    let s = R({ ...E.initial(), mode }, { type: 'OPEN_STATION', value: station });
+    let guard = 60;
+    while (s.current !== cardId && guard-- > 0) {
+      const k = FI.content.item(station, s.current);
+      s = R(s, s.phase === 'check' ? { type: 'ANSWER', value: k.answer } : { type: 'CONTINUE' });
+    }
+    expect(s.current, cardId).toBe(cardId);
+    return html({ ...s, mine });
+  };
+  const line = (out) => { const m = out.match(/<p class="ownline"[^>]*><span>[^<]*<\/span>([^<]*)<\/p>/); return m && m[1]; };
+
+  it('the quarterly net worth log shows the player their capital once it is held, and none before', () => {
+    expect(line(cardHtml('s4', 's4c3', {}))).toBe(null);
+    expect(line(cardHtml('s4', 's4c3', { capital: 12000 }))).toBe('Your first net worth entry starts from your capital, €12,000, plus anything else you own, less your debts.');
+    const fa = line(cardHtml('s4', 's4c3', { capital: 12000 }, 'FA'));
+    expect(fa).toBeTruthy();
+    expect(fa).not.toMatch(/[{}]|[0-9]/);
+  });
+
+  it('only the net worth log carries an own line, and Basics 2, 3, 5 and 6 carry none', () => {
+    const got = ids.flatMap((id) => FI.content.station(id).items.filter((i) => i.mine).map((i) => i.id));
+    expect(got).toEqual(['s4c3']);
+  });
+
+  it('asks for capital right after the net worth log, and Continue skips it', () => {
+    const items = FI.content.station('s4').items;
+    expect(items[items.findIndex((i) => i.id === 's4c3') + 1]).toMatchObject({ kind: 'widget', id: 's4w2', widget: 'own', asks: ['capital'] });
+    const asks = ids.flatMap((id) => FI.content.station(id).items.filter((i) => i.widget === 'own').map((i) => i.id));
+    expect(asks).toEqual(['s4w2']);
+    let s = R(E.initial(), { type: 'OPEN_STATION', value: 's4' });
+    let guard = 40;
+    while (s.current !== 's4w2' && guard-- > 0) {
+      const k = FI.content.item('s4', s.current);
+      s = R(s, s.phase === 'check' ? { type: 'ANSWER', value: k.answer } : { type: 'CONTINUE' });
+    }
+    expect(html(s)).toContain('data-mine="capital"');
+    s = R(s, { type: 'CONTINUE' });
+    expect(s.current).toBe('s4k3');
+    expect(s.mine).toEqual({});
+  });
+});
