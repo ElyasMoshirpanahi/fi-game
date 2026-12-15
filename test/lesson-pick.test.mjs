@@ -229,8 +229,7 @@ describe('What the player sees', () => {
     const s = R({ ...E.initial(), coins: 500, earned: 500, discount: 35 }, { type: 'OPEN_MACHINE' });
     const out = html(s);
     expect(out).toContain('Your next Part is 35% off.');
-    expect(out).toContain('Buy · 39 Coins');
-    expect(out).toContain('<s>60</s>');
+    expect(out).toContain('Buy · <s>60</s> 39 Coins'); // the old price sits next to the new one, after the verb
     const after = html(R(s, { type: 'BUY_PART', value: 'fund' }));
     expect(after).not.toContain('% off');
     expect(after).not.toContain('<s>');

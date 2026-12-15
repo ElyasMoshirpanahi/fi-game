@@ -99,7 +99,7 @@ await run(`caption('A clean Lesson again, and the page is closed before the pick
 await edit(`d.owed = { lo: 15, hi: 40, gold: true }; delete d.discount;`);
 const before = await b.js(`${H}\nreturn saved().coins;`);
 await rec.go(U + Date.now()); await b.sleep(700);
-await fact('oldSave', `const d = look(); return { picks: !!q('.picks'), ...d };`, { picks: true, coins: before, discount: 0 });
+await fact('oldSave', `const d = look(); return { picks: !!q('.pickcards'), ...d };`, { picks: true, coins: before, discount: 0 });
 await run(`caption('A save from the old version, with a chest not yet opened, comes back to the pick.'); await wait(3200); await tap(act('TAKE_PICK', 'coins'), 3000)`);
 await fact('tookCoins', `const d = look(); return { text: q('.chestwon').innerText.trim(), header: q('.coins .n').textContent, ...d };`, { coins: before + 25, shards: 0, owed: null, text: '+25' });
 await run(`caption(''); await onward()`);

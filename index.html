@@ -2006,6 +2006,7 @@ FI.engine = (() => {
         // `value` is the kind of reward the player chose. A kind that is not offered changes nothing.
         const e = s.end;
         if (s.phase !== 'fare-passed' || !e || e.step !== 'pick' || !e.pick || e.pick.taken) return s;
+        // A Heart card can be gone by the tap (a Heart came back by the hour): nothing is taken and the cards left are shown.
         e.pick.taken = takePick(s, action.value);
         if (e.pick.taken) s.events.push('chest');
         return s;
@@ -2400,7 +2401,7 @@ FI.render = (() => {
     const rows = E.PART_KINDS.map((k) => {
       const owned = s.machine.parts[k]; const price = E.partCost(s, k); const can = s.coins >= price;
       const was = s.discount ? `<s>${num(E.partPrice(k, owned), s.mode)}</s> ` : '';
-      return `<div class="part" data-part="${k}"><div class="parttext"><b>${t(`part_${k}`, s.mode)}</b><small>${tf(s, 'partPays', { n: E.PARTS[k].pay })} · ${tf(s, 'partOwned', { n: owned })}</small></div><button class="btn small${can ? ' primary' : ''}" ${A({ type: 'BUY_PART', value: k })}${can ? '' : ' disabled'}>${was}${tf(s, 'partBuy', { n: price })}</button></div>`;
+      return `<div class="part" data-part="${k}"><div class="parttext"><b>${t(`part_${k}`, s.mode)}</b><small>${tf(s, 'partPays', { n: E.PARTS[k].pay })} · ${tf(s, 'partOwned', { n: owned })}</small></div><button class="btn small${can ? ' primary' : ''}" ${A({ type: 'BUY_PART', value: k })}${can ? '' : ' disabled'}>${t('partBuy', s.mode).replace('{n}', was + num(price, s.mode))}</button></div>`;
     }).join('');
     return `<main class="station tools machine" data-theme="teal">
       <div class="shead"><button class="icon" ${A({ type: 'BACK_TO_PATH' })} aria-label="${t('back', s.mode)}">${ICONS.close}</button><h2 class="ttitle">${t('machine', s.mode)}</h2></div>
@@ -3031,7 +3032,7 @@ FI.render = (() => {
           const [title, sub] = words[o.kind](o);
           return `<button class="btn wide pickcard" ${o.ok === false ? 'disabled' : A({ type: 'TAKE_PICK', value: o.kind })}${i === 0 ? ' data-focus' : ''}><span class="pickico ${o.kind}" aria-hidden="true">${icon(o)}</span><span class="picktext"><b>${title}</b><small>${sub}</small></span></button>`;
         }).join('');
-        return `<section class="panel result"><h2>${t('pickTitle', s.mode)}</h2><p>${t(e.pick.clean ? 'pickClean' : 'pickPlain', s.mode)}</p><div class="actions col picks">${cards}</div></section>`;
+        return `<section class="panel result"><h2>${t('pickTitle', s.mode)}</h2><p>${t(e.pick.clean ? 'pickClean' : 'pickPlain', s.mode)}</p><div class="actions col pickcards">${cards}</div></section>`;
       }
       if (e.step === 'level' && e.level !== null && e.level !== undefined) {
         return `<section class="panel result levelup">${burst}<p class="kicker">${t('levelUp', s.mode)}</p><div class="levelbig"><b>${num(e.level + 1, s.mode)}</b></div><h2>${t(`lv${e.level}`, s.mode)}</h2>${levelPanel(s)}<div class="actions col">${go}</div></section>`;

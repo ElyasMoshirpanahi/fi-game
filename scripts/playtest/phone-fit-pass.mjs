@@ -15,7 +15,7 @@ const STEP = `
   const vh = innerHeight; const disc = q('.disc').getBoundingClientRect(); const problems = [];
   const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
   const fwd = qa('.station.run .actions .btn, .station.run .feedback .btn').filter(vis);
-  const kind = q('.scoreboard') ? 'scoreboard' : q('.picks') ? 'pick' : q('.picktaken') ? 'pick-taken' : q('.streakbig') ? 'streak' : q('.onward') ? 'onward' : q('.recapscore') ? 'recap-done' : q('.feedback .btn') ? 'feedback' : q('h2.prompt') ? 'question' : q('.ctext') ? 'card' : q('.result') ? 'result' : 'other';
+  const kind = q('.scoreboard') ? 'scoreboard' : q('.pickcards') ? 'pick' : q('.picktaken') ? 'pick-taken' : q('.streakbig') ? 'streak' : q('.onward') ? 'onward' : q('.recapscore') ? 'recap-done' : q('.feedback .btn') ? 'feedback' : q('h2.prompt') ? 'question' : q('.ctext') ? 'card' : q('.result') ? 'result' : 'other';
   if (!fwd.length && kind !== 'question') problems.push(kind + ': no forward button');
   scrollTo(0, 0); await wait(30);
   for (const el of fwd) {
