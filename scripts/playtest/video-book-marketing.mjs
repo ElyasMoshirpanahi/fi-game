@@ -40,7 +40,7 @@ const H = `
   const playLesson = async (lessonId, slow) => {
     let guard = 300; let checks = 0;
     while (guard-- > 0) {
-      if (q('.scoreboard') || q('.onward') || q('.chestpick, .chestwon') || act('OPEN_CHEST')) break;
+      if (q('.scoreboard') || q('.onward') || q('.chestpick, .chestwon') || act('OPEN_CHEST') || act('TAKE_PICK')) break;
       const k = checkOnScreen(lessonId); const cont = act('CONTINUE'); const knew = act('RATE', 'knew');
       if (k && !cont) {
         checks++;
@@ -54,11 +54,11 @@ const H = `
     if (guard <= 0) throw new Error('never ended ' + lessonId);
     return checks;
   };
-  // From the scoreboard back to the Path: Continue, open or pick a chest, Continue.
+  // From the scoreboard back to the Path: Continue, take a Pick (issue #42) or open a chest, Continue.
   const finish = async () => {
     let guard = 20;
     while (guard-- > 0 && !q('.onward')) {
-      const pick = act('PICK_CHEST') || acts('PICK_CHEST')[0]; const open = act('OPEN_CHEST'); const cont = act('CONTINUE');
+      const pick = acts('TAKE_PICK')[0]; const open = act('OPEN_CHEST'); const cont = act('CONTINUE');
       if (pick) await tap(pick, 1600); else if (open) await tap(open, 1600); else if (cont) await tap(cont, 900); else break;
     }
   };
