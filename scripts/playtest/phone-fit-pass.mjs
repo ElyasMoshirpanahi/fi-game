@@ -12,6 +12,7 @@ const U = (process.env.GAME_URL || 'http://localhost:8766/index.html') + '?fit='
 const shot = async (name) => { const r = await b.send('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(path.join(out, name + '.png'), Buffer.from(r.result.data, 'base64')); };
 // One step of a run, measured as a thumb meets it. Returns the problems of this step and what the step was.
 const STEP = `
+  await Promise.all(qa('.squash').flatMap((el) => el.getAnimations()).map((a) => a.finished)); // the answer button squashes (issue #45): it is measured at rest
   const vh = innerHeight; const disc = q('.disc').getBoundingClientRect(); const problems = [];
   const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
   const fwd = qa('.station.run .actions .btn, .station.run .feedback .btn').filter(vis);
