@@ -188,7 +188,7 @@ One of the two persisted to-do lists in the Next 6 Months Station: Before the Ne
 _Avoid_: tasks, todo
 
 **Shelf**:
-The Library Station's index of all 28 books, each with a reading state: To-read, Reading, Read. Each book jumps to its Section on the Path.
+The Library Station's index of every book (the 28 of the source roadmap and the owner-approved additions), each with a reading state: To-read, Reading, Read. Each book jumps to its Section on the Path.
 _Avoid_: bookshelf, list, grid
 
 **Book Unit**:
@@ -339,6 +339,10 @@ _Avoid_: essential, required
 
 **Optional** (○ اختیاری):
 A book marked ○ in the source Library, for later.
+
+**Added book** (کتاب افزوده):
+A book the owner approved beyond the 28 of the source Library, such as The 1-Page Marketing Plan (`b29`). It is never a Must-read and never in the Reading Order. On the Path it follows the standard order, or comes right after a named book when the content block's `placeAfter` says so (issue #60).
+_Avoid_: bonus book, extra book
 
 **Reading Order** (ترتیب خواندن):
 The source's numbered list of ten Must-reads for the first six months, with the rule "2 books per month, one page of notes in your own language".
