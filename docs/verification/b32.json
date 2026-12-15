@@ -1,0 +1,362 @@
+{
+  "book": "b32",
+  "edition": {
+    "text": "1st edition, 2021",
+    "source": "https://authorsequity.substack.com/p/have-joint-pain-start-here",
+    "note": "Publisher Authors Equity: \"Since Scott self-published the book in 2021\". Goodreads lists a spiral-bound edition dated 7 June 2021 (https://www.goodreads.com/book/show/123875139-built-from-broken) and the Kindle edition of 29 September 2021, ISBN 9781735728513 (https://www.goodreads.com/book/show/59121046-built-from-broken); IndieReader reviewed the paperback, ISBN 978-1735728506, on 13 July 2021 (https://indiereader.com/book_review/built-from-broken/). The \"Revised & Expanded 2026 Edition\", called the Second Edition, is published by Authors Equity, ISBN 9798893311051, 27 January 2026 (https://www.goodreads.com/book/show/236044938-built-from-broken). Book wording is checked against a reader's Kindle highlights of the 2021 edition on Goodreads; the Big Three list and the stretching remark come from the 2026 publisher interview. No copy of the book was read. Every exercise, pain, injury and healing claim also has a medical source where one could be opened (field medical_source); claims with medical_source null are stated only as the book's argument."
+  },
+  "rows": [
+    {
+      "id": "b32c1l1p2",
+      "kind": "other",
+      "claim": "The author, Hogan, is a certified personal trainer and orthopedic exercise specialist. He wrote the book after mainstream fitness advice stopped working for his own chronic aches and pains.",
+      "verdict": "verified",
+      "source": "https://indiereader.com/book_review/built-from-broken/",
+      "basis": "secondary",
+      "note": "IndieReader review (July 2021, paperback ISBN 978-1735728506): Hogan is a personal trainer and exercise specialist and founder of Saltwrap.com; blurb: \"NCCA accredited Certified Personal Trainer and Certified Orthopedic Exercise Specialist\"; \"Exhausted by his own chronic aches and pains\" he found mainstream methods \"just weren't working\".",
+      "medical_source": null,
+      "medical_note": null
+    },
+    {
+      "id": "b32c1l1p3",
+      "kind": "figure",
+      "claim": "He self-published the book in 2021, citing nearly 300 peer-reviewed articles. Part 1 explains why joints break down; Part 2 is a corrective training program.",
+      "verdict": "verified",
+      "source": "https://authorsequity.substack.com/p/have-joint-pain-start-here",
+      "basis": "author-or-publisher",
+      "note": "Authors Equity (the 2026 publisher) interview: \"Since Scott self-published the book in 2021\". IndieReader (https://indiereader.com/book_review/built-from-broken/): cites \"nearly 300 peer-reviewed articles\". Goodreads 1st-edition description (https://www.goodreads.com/book/show/59121046-built-from-broken): \"Part 1 lays the foundation for understanding why your joints are breaking down\"; \"Part 2 gives you a step-by-step corrective exercise guide\".",
+      "medical_source": null,
+      "medical_note": null
+    },
+    {
+      "id": "b32c1l1p4",
+      "kind": "quote",
+      "claim": "The book's central claim: load training, also called resistance training, is the most effective lever for joint pain. Stretching, foam rolling and massage come second, in the author's view.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=1",
+      "basis": "secondary",
+      "note": "Reader's Kindle highlights of the 1st edition on Goodreads: \"Load training (a.k.a. resistance training) is the most effective lever for resolving joint pain and building a resilient body. Everything else (stretching, foam rolling, manual therapy, massage, ...) is secondary.\" Card paraphrases, no quotation marks.",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/24100287/",
+      "medical_note": "Medical support in the next Card (Lauersen 2014)."
+    },
+    {
+      "id": "b32c1l1p5",
+      "kind": "figure",
+      "claim": "For sports injuries, part of the science points the same way. A 2014 review of 25 trials found that strength training cut sports injuries to less than a third, while stretching showed no clear benefit.",
+      "verdict": "verified",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/24100287/",
+      "basis": "secondary",
+      "note": "MEDICAL. Lauersen, Bertelsen, Andersen, Br J Sports Med 2014;48:871-7, meta-analysis of 25 RCTs (26,610 participants): \"no beneficial effect for stretching\"; \"Strength training reduced sports injuries to less than 1/3\". (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/24100287/",
+      "medical_note": "Systematic review and meta-analysis of randomised trials."
+    },
+    {
+      "id": "b32c1l1p6",
+      "kind": "figure",
+      "claim": "The book cites a 15-year study of US adults aged 65 and over: those who did strength training had lower odds of dying, even after other health habits were counted. That shows a link, not proof of cause.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=1",
+      "basis": "secondary",
+      "note": "Book (1st-edition highlights): people aged 65 or older tracked over 15 years; \"those who lifted weights had a 46% lower death rate\". The Card uses the study's own wording (odds), not the book's (\"death rate\"). Review fix: the abstract gives \"46% lower odds\" next to an adjusted odds ratio of 0.64 (about 36% lower odds), so the Card gives no figure.",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/26921660/",
+      "medical_note": "MEDICAL. Kraschnewski et al., Prev Med 2016;87:121-7, \"A 15year cohort study of US older adults\", age 65 and older, N=30,162: guideline-concordant strength training had \"46% lower odds of all-cause mortality\". Observational: the Card says it shows a link, not cause. (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)"
+    },
+    {
+      "id": "b32c1l1p7",
+      "kind": "other",
+      "claim": "The book names five main causes of joint pain: posture, movement quality, muscle imbalances, tendinopathy and collagen degradation. It argues load training is the one approach that works on all five.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=2",
+      "basis": "secondary",
+      "note": "Book (1st-edition highlights): \"Load training is the only therapeutic intervention that addresses all five primary causes of joint pain: posture, movement quality, muscle imbalances, tendinopathy, and collagen degradation.\" Goodreads description also lists \"The 5 primary causes of joint pain\".",
+      "medical_source": null,
+      "medical_note": "No medical source confirms the five-cause model; the Card states it only as the book's claim, and the next Card adds the medical caveat on posture."
+    },
+    {
+      "id": "b32c1l1p8",
+      "kind": "figure",
+      "claim": "Treat the first cause with care. The book calls poor posture the top non-disease cause of joint pain, but a 2020 review of 41 reviews found no agreement that posture causes low back pain.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=1",
+      "basis": "secondary",
+      "note": "Book (1st-edition highlights): \"Poor posture is the number one nondisease cause of joint pain.\"",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/31451200/",
+      "medical_note": "MEDICAL. Swain et al., J Biomech 2020;102:109312, umbrella review of 41 systematic reviews: \"there is no consensus regarding causality of physical exposure to LBP\"; spine posture is among the exposures studied. (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)"
+    },
+    {
+      "id": "b32c1l1p9",
+      "kind": "other",
+      "claim": "The book argues that neglected small stabilising muscles around a joint cause muscle imbalance, changing how it moves and leading to compensation, pain and injury. This is the book's model, not a proven finding.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=1",
+      "basis": "secondary",
+      "note": "Book (1st-edition highlights): \"If these smaller stabilizing muscles are neglected, muscle imbalances occur that quickly create movement faults, mobility restrictions, and joint irritation\"; page 2: \"muscle imbalance alters movement patterns and joint mechanics, which leads to postural faults, excessive compensatory loading ..., inflammation, pain, and injury.\"",
+      "medical_source": null,
+      "medical_note": "No medical source; stated only as the book's argument."
+    },
+    {
+      "id": "b32c1l1p10",
+      "kind": "other",
+      "claim": "Hogan says most joint pain occurs in, or stems from, what he calls the Big Three: the low back, the knees and the shoulders.",
+      "verdict": "verified",
+      "source": "https://authorsequity.substack.com/p/have-joint-pain-start-here",
+      "basis": "author-or-publisher",
+      "note": "Authors Equity interview with Hogan: \"the vast majority of joint pain occurs in, or stems from, what I call the Big Three joints: the low back, knees, and shoulders.\" The 1st-edition description (https://www.goodreads.com/book/show/59121046-built-from-broken) names the \"Big 3\" injuries; this interview is from the 2026 edition launch, so the exact list is confirmed from 2026 material (a Goodreads reviewer of the book also lists low back, shoulder and knee pain).",
+      "medical_source": null,
+      "medical_note": "Named term; no health figure."
+    },
+    {
+      "id": "b32c1l1p11",
+      "kind": "quote",
+      "claim": "He also leans on the weak-link idea: a chain is only as strong as its weakest link. The wider the gap between your strongest and weakest links, the book argues, the higher the injury risk.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=1",
+      "basis": "secondary",
+      "note": "Book (1st-edition highlights): \"A chain is only as strong as its weakest link\"; \"the bigger the gap between your strongest links and weakest links. The bigger this gap is, the greater your risk of injury.\"",
+      "medical_source": null,
+      "medical_note": "No medical source for the gap-and-risk claim; stated as the book's argument."
+    },
+    {
+      "id": "b32c1l1p12",
+      "kind": "other",
+      "claim": "Research on pain at the front of the knee fits part of this. A 2015 review found that rehabilitation including the muscles around the hip reduced that knee pain.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/book/show/59121046-built-from-broken",
+      "basis": "secondary",
+      "note": "A reader review on the Goodreads page reports the book's example: weak hips lead to compensation at the knees.",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/26175019/",
+      "medical_note": "MEDICAL. Lack et al., Br J Sports Med 2015;49:1365-76, systematic review on patellofemoral (front-of-knee) pain: \"proximal combined with quadriceps rehabilitation decreased pain and improved function\"; proximal rehabilitation increased \"isometric hip strength\". (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)"
+    },
+    {
+      "id": "b32c1l2p2",
+      "kind": "quote",
+      "claim": "The book says pain is not without value: it guides you back to health. It gives pain two roles, communication and protection.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=2",
+      "basis": "secondary",
+      "note": "Book (1st-edition highlights): \"Pain is not without value ... Its value lies in guiding you back to health.\" and \"Pain has a dual role in your body: communication and protection.\" Shortform (https://www.shortform.com/summary/built-from-broken-summary-scott-hogan): pain as \"a harbinger that directs you toward recovery\".",
+      "medical_source": null,
+      "medical_note": null
+    },
+    {
+      "id": "b32c1l2p3",
+      "kind": "quote",
+      "claim": "In 2020 the IASP, the international body of pain researchers, revised its definition: pain is an unpleasant sensory and emotional experience linked to actual or potential tissue damage.",
+      "verdict": "verified",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/32694387/",
+      "basis": "secondary",
+      "note": "MEDICAL. Raja et al., Pain 2020;161:1976-82: the IASP definition revised to \"An unpleasant sensory and emotional experience associated with, or resembling that associated with, actual or potential tissue damage\". Card shortens \"associated with\" to \"linked to\" and drops the \"resembling\" clause. (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/32694387/",
+      "medical_note": "Professional body definition."
+    },
+    {
+      "id": "b32c1l2p4",
+      "kind": "other",
+      "claim": "The book describes sensitization: after an injury, the nervous system can turn up its pain signals. It argues this can last after the tissue itself has healed.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=2",
+      "basis": "secondary",
+      "note": "Book (1st-edition highlights): sensitization is \"your body's way of protecting an injury\"; \"Upregulated pain receptors ... can make you sensitized to pain in the future, long after the original injury has healed.\"",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/20961685/",
+      "medical_note": "Medical support in the next Card (Woolf 2011)."
+    },
+    {
+      "id": "b32c1l2p5",
+      "kind": "quote",
+      "claim": "Research describes the same process. A 2011 review in the journal Pain describes central sensitization as a prolonged but reversible increase in how strongly pain pathways respond.",
+      "verdict": "verified",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/20961685/",
+      "basis": "secondary",
+      "note": "MEDICAL. Woolf, Pain 2011;152(3 Suppl):S2-15: central sensitization is \"a prolonged but reversible increase in the excitability and synaptic efficacy of neurons in central nociceptive pathways\". Card paraphrases the second half. (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/20961685/",
+      "medical_note": "Review article."
+    },
+    {
+      "id": "b32c1l2p6",
+      "kind": "quote",
+      "claim": "On inflammation, the book says treatments aimed only at blocking it are not the answer. Inflammation clears dead cells, protects wounds and supplies nutrients for repair.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=2",
+      "basis": "secondary",
+      "note": "Book (1st-edition highlights): \"Treatments aimed solely at blocking inflammation are not the solution to resolving your joint pain.\"; inflammation is \"in charge of clearing dead cells away from injury sites, protecting wounds from foreign invaders, and supplying regenerative nutrients for repair.\" Shortform: \"Inflammation plays a crucial role in the body's recovery process and should not be completely inhibited.\"",
+      "medical_source": "https://blogs.bmj.com/bjsm/2019/04/26/soft-tissue-injuries-simply-need-peace-love/",
+      "medical_note": "Medical support in the next Card."
+    },
+    {
+      "id": "b32c1l2p7",
+      "kind": "other",
+      "claim": "Some sports physiotherapists agree. Their PEACE and LOVE guide in the BJSM says anti-inflammatory drugs help pain and function but may harm optimal tissue repair.",
+      "verdict": "verified",
+      "source": "https://blogs.bmj.com/bjsm/2019/04/26/soft-tissue-injuries-simply-need-peace-love/",
+      "basis": "secondary",
+      "note": "MEDICAL. BJSM blog by Dubois and Esculier (The Running Clinic; UBC Department of Physical Therapy), published as Br J Sports Med 2020;54:72-73 (PMID 31377722): \"anti-inflammatories show benefits on pain and function\" but the acronyms \"flag their potentially harmful effects on optimal tissue repair\".",
+      "medical_source": "https://blogs.bmj.com/bjsm/2019/04/26/soft-tissue-injuries-simply-need-peace-love/",
+      "medical_note": "Editorial by physiotherapists in a sports-medicine journal, not a trial: the Card says \"may harm\"."
+    },
+    {
+      "id": "b32c1l2p8",
+      "kind": "other",
+      "claim": "The NHS still lists PRICE (protection, rest, ice, compression, elevation) for a new sprain, and painkillers if needed. Advice differs, which is why a doctor or physiotherapist decides.",
+      "verdict": "verified",
+      "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "basis": "secondary",
+      "note": "MEDICAL. NHS: \"follow the 5 steps known as PRICE therapy\" (protection, rest, ice, compression, elevation) for the first 2 to 3 days; ibuprofen gel, mousse or spray, or tablets if needed. Review fix: the Card names no drug and no time window; it says painkillers if needed, as the NHS page does.",
+      "medical_source": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "medical_note": "NHS."
+    },
+    {
+      "id": "b32c1l2p9",
+      "kind": "quote",
+      "claim": "Instead of blocking pain, the book sets four goals: modulate inflammation, resolve and prevent tendinopathy, improve synovial fluid health and protect collagen health.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=2",
+      "basis": "secondary",
+      "note": "Book (1st-edition highlights): \"Instead of aiming to block pain, focus instead on these four goals: modulate inflammation, resolve and prevent tendinopathy, improve synovial fluid health, and protect collagen health.\"",
+      "medical_source": null,
+      "medical_note": "Named framework of the book; no medical claim beyond the listed goals."
+    },
+    {
+      "id": "b32c1l2p10",
+      "kind": "quote",
+      "claim": "Many experts prefer the term tendinopathy to tendinitis. A 2002 BMJ paper said classic inflammatory cells are usually absent in painful overuse tendons.",
+      "verdict": "verified",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1122566/",
+      "basis": "secondary",
+      "note": "MEDICAL. Khan, Cook, Kannus, Maffulli, Bonar, BMJ 2002;324:626-7, \"Time to abandon the 'tendinitis' myth\": \"classic inflammatory cells are usually absent\". A Goodreads reader review of the book (https://www.goodreads.com/book/show/59121046-built-from-broken) says Hogan explains why \"tendinitis\" is no longer used by professionals.",
+      "medical_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1122566/",
+      "medical_note": "BMJ editorial by tendon researchers."
+    },
+    {
+      "id": "b32c1l2p11",
+      "kind": "other",
+      "claim": "The book reports that corticosteroid injections for tendon pain bring short-term relief but poor long-term tendon health. A 2010 Lancet review found the early pain relief reversed later in many trials.",
+      "verdict": "verified",
+      "source": "https://angelaandthensome.wordpress.com/2022/07/24/built-from-broken-book-review/",
+      "basis": "secondary",
+      "note": "Book quoted in a review: patients with corticosteroid injections \"showed short-term improvements in pain levels but poor long-term tendon health.\"",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/20970844/",
+      "medical_note": "MEDICAL. Coombes, Bisset, Vicenzino, Lancet 2010;376:1751-67, systematic review of 41 RCTs: corticosteroid injections \"reduced pain in the short term ... but this effect was reversed at intermediate and long terms\"; the review warns response varies by tendon site, so the Card says \"in many trials\". (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)"
+    },
+    {
+      "id": "b32c1l3p2",
+      "kind": "other",
+      "claim": "Connective tissue binds joints and muscles together. The book names five kinds: fascia, intramuscular tissue, ligaments, cartilage and tendons.",
+      "verdict": "verified",
+      "source": "https://www.shortform.com/summary/built-from-broken-pbp18613-b-summary-scott-hogan",
+      "basis": "secondary",
+      "note": "Shortform preview: connective tissue binds joints and muscles; five types: fascia, intramuscular tissue, ligaments, cartilage, and tendons.",
+      "medical_source": null,
+      "medical_note": "Anatomical list from the book; no health claim."
+    },
+    {
+      "id": "b32c1l3p3",
+      "kind": "other",
+      "claim": "Tendons connect muscle to bone. The book argues they grow stronger under load through mechanotransduction: cells sensing and responding to mechanical load.",
+      "verdict": "verified",
+      "source": "https://www.shortform.com/summary/built-from-broken-summary-scott-hogan",
+      "basis": "secondary",
+      "note": "Shortform: mechanotransduction \"a biological process that enhances tissue repair and adaptation\"; tendons need loading. Authors Equity interview (https://authorsequity.substack.com/p/have-joint-pain-start-here): tendons \"connect muscle to bone\".",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/19244270/",
+      "medical_note": "MEDICAL. Khan and Scott, Br J Sports Med 2009;43:247-52: \"Mechanotransduction is the physiological process where cells sense and respond to mechanical loads\". (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)"
+    },
+    {
+      "id": "b32c1l3p4",
+      "kind": "other",
+      "claim": "A 2009 paper in the BJSM calls exercise used to treat injuries mechanotherapy. It says trials show that exercise helps patients with a wide range of muscle and joint problems.",
+      "verdict": "verified",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/19244270/",
+      "basis": "secondary",
+      "note": "MEDICAL. Khan and Scott 2009 re-introduce \"mechanotherapy\" for \"exercise prescription specifically to treat injuries\"; \"High-quality randomised controlled trials and systematic reviews show that various forms of exercise or movement prescription benefit patients with a wide range of musculoskeletal problems\". (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/19244270/",
+      "medical_note": "Review in a sports-medicine journal."
+    },
+    {
+      "id": "b32c1l3p5",
+      "kind": "other",
+      "claim": "The book describes a cycle: after training, connective tissue breaks down and rebuilds, as muscle does. If the cycle is cut short again and again, it argues, damage builds up.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=1",
+      "basis": "secondary",
+      "note": "Book (1st-edition highlights): \"connective tissue goes through a degradation and regeneration cycle after training, just as muscles do ... when this process is interrupted before full regeneration is complete, a net accumulation of damage adds up, leading to collagen base degradation.\"",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/20308995/",
+      "medical_note": "Medical support for the first part in the next Card."
+    },
+    {
+      "id": "b32c1l3p6",
+      "kind": "other",
+      "claim": "A 2010 review supports the first part. After exercise, both the breakdown and the building of tendon collagen rise, with breakdown peaking earlier than building.",
+      "verdict": "verified",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/20308995/",
+      "basis": "secondary",
+      "note": "MEDICAL. Magnusson, Langberg, Kjaer, Nat Rev Rheumatol 2010;6:262-8: loading increases collagen synthesis; \"The degradation of collagen proteins also rises after exercise, but seems to peak earlier than the synthesis.\" Timings left out of the Card on purpose. (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/20308995/",
+      "medical_note": "Review article."
+    },
+    {
+      "id": "b32c1l3p7",
+      "kind": "other",
+      "claim": "The book leans on trials such as one from 2009 on patellar tendinopathy, at the knee. There, heavy slow resistance training gave good short- and long-term results.",
+      "verdict": "verified",
+      "source": "https://angelaandthensome.wordpress.com/2022/07/24/built-from-broken-book-review/",
+      "basis": "secondary",
+      "note": "Book quoted in a review: \"A study of patients with patellar tendinopathy ... demonstrated that HSR and slow eccentric training improved\".",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/19793213/",
+      "medical_note": "MEDICAL. Kongsgaard et al., Scand J Med Sci Sports 2009;19:790-802, RCT in 39 men with patellar tendinopathy: \"HSR has good short- and long-term clinical effects accompanied by pathology improvement and increased collagen turnover.\" (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)"
+    },
+    {
+      "id": "b32c1l3p8",
+      "kind": "other",
+      "claim": "In the same trial, the injection group improved at first but got worse again by follow-up. The heavy slow group also showed a higher turnover of collagen.",
+      "verdict": "verified",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/19793213/",
+      "basis": "secondary",
+      "note": "MEDICAL. Same trial: improvements \"were maintained at follow-up in ECC and HSR but deteriorated in CORT\"; \"HSR yielded an elevated collagen network turnover\". (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/19793213/",
+      "medical_note": "Randomised controlled trial."
+    },
+    {
+      "id": "b32c1l3p9",
+      "kind": "other",
+      "claim": "A small 2007 study of elite football players with Achilles tendon pain found that eccentric training, which loads the lowering phase of a movement, raised collagen building in the injured tendons.",
+      "verdict": "verified",
+      "source": "https://angelaandthensome.wordpress.com/2022/07/24/built-from-broken-book-review/",
+      "basis": "secondary",
+      "note": "Book quoted in a review: \"12 weeks of slow, eccentric-focused training increased collagen synthesis\" (Achilles tendinopathy). Book (highlights page 2, https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=2): eccentric is the \"lowering\" phase. The study length is left out of the Card.",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/16787448/",
+      "medical_note": "MEDICAL. Langberg et al., Scand J Med Sci Sports 2007;17:61-6: 12 elite male soccer players, 6 with Achilles tendinosis; \"collagen synthesis was increased in the initially injured tendon\" after eccentric training. Small study: the Card says so. (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)"
+    },
+    {
+      "id": "b32c1l3p10",
+      "kind": "other",
+      "claim": "On stretching, the author is sceptical: he says research on static stretching is not encouraging. The 2014 injury review fits this, finding no clear benefit from stretching.",
+      "verdict": "verified",
+      "source": "https://authorsequity.substack.com/p/have-joint-pain-start-here",
+      "basis": "author-or-publisher",
+      "note": "Authors Equity interview: on static stretching \"Most of the research focuses on static stretching, and it's not particularly encouraging.\" Shortform: flexibility claims lack \"solid scientific evidence\".",
+      "medical_source": "https://pubmed.ncbi.nlm.nih.gov/24100287/",
+      "medical_note": "MEDICAL. Lauersen 2014: \"no beneficial effect for stretching\" on injury prevention. (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)"
+    },
+    {
+      "id": "b32c1l3p11",
+      "kind": "other",
+      "claim": "On rest, the book argues that early rest helps but long rest slows recovery. The NHS likewise tells people with back pain to stay active and not stay in bed for long periods.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/book/show/59121046-built-from-broken",
+      "basis": "secondary",
+      "note": "A reader review on the Goodreads page: the book's \"big takeaway that rest is great initially for injured joints, but ... can be a massive obstacle if its prolonged rest.\"",
+      "medical_source": "https://www.nhs.uk/conditions/back-pain/",
+      "medical_note": "MEDICAL. NHS back pain: \"stay active and try to continue with your daily activities\"; \"do not stay in bed for long periods of time\"."
+    },
+    {
+      "id": "b32c1l3p12",
+      "kind": "other",
+      "claim": "Read the book with care. One reader who checked its sources on anti-inflammatories found opinion articles rather than experiments, and the author also runs a company that sells supplements.",
+      "verdict": "verified",
+      "source": "https://www.goodreads.com/book/show/59121046-built-from-broken",
+      "basis": "secondary",
+      "note": "A reader review on the Goodreads page (switched to three stars): \"a review of his sources on just one topic (use of anti-inflammatories after an injury) showed that he was just citing opinion articles without real experiments or data.\" IndieReader (https://indiereader.com/book_review/built-from-broken/): Hogan is \"founder of Saltwrap.com\"; https://saltwrap.com/ sells supplements (collagen and joint products listed on its home page). Review fix: the company is not named, so the Card is no advertisement; saltwrap.com sells collagen and joint supplements (checked).",
+      "medical_source": null,
+      "medical_note": "Not a health claim; a note on how to read the book. No product is named or advised."
+    }
+  ]
+}

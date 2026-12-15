@@ -247,7 +247,7 @@ One of FA, EN or Both. FA shows Farsi with Persian digits in a right-to-left pag
 _Avoid_: locale, language setting, translation toggle
 
 **Disclaimer**:
-The always-visible line "آموزشی است، نه توصیه خرید" / "Educational, not investment advice".
+The always-visible line "آموزشی است، نه توصیه خرید" / "Educational, not investment advice". Inside a Lesson of a Body and mind book it reads "آموزشی است، نه توصیه پزشکی" / "Educational, not medical advice" instead.
 
 ## Finance language
 
@@ -345,8 +345,11 @@ Learning by explaining the idea in your own words, in your own language.
 **Net worth** (دارایی خالص):
 Assets minus debts, logged every three months in the source's plan.
 
+**Body and mind** (بدن و ذهن):
+Stage 7, the topic of books about the body: training, pain and recovery (issue #62). Built From Broken is its first book. It is an Onboarding topic that no experience level covers, and the line at the bottom of its Lessons says the content is not medical advice. The game asks for no health data.
+
 **Knowledge Stage** (مرحله):
-One of the five source stages of the knowledge roadmap, each 2 to 3 months: Foundations, Asset classes and portfolio, Valuation, Tax and geography, Ownership. The Library adds a sixth table, Getting better. A Knowledge Stage is source content; a Station is a game stop. They are not the same thing.
+One of the five source stages of the knowledge roadmap, each 2 to 3 months: Foundations, Asset classes and portfolio, Valuation, Tax and geography, Ownership. The Library adds a sixth table, Getting better, and a seventh, Body and mind. A Knowledge Stage is source content; a Station is a game stop. They are not the same thing.
 _Avoid_: level, phase, step, station
 
 **Must-read** (⭐ حتماً بخوان):
