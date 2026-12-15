@@ -142,26 +142,9 @@
             {
               "kind": "card",
               "id": "b14c1l1p8",
-              "mine": {
-                "en": "If your {capital} fell by a third, you would be down about {thirdOff}.",
-                "fa": "اگر {capital} تو یک‌سوم افت کند، حدود {thirdOff} کمتر می‌شود."
-              },
               "text": {
                 "en": "Before buying stocks at all, take his mirror test. Do I own a house, do I need this money soon, and do I have the patience and calm to sit through falling prices?",
                 "fa": "پیش از اینکه اصلاً سهام بخری، آزمون آینهٔ او را بده: آیا خانه دارم؟ آیا به زودی به این پول نیاز دارم؟ آیا صبر و آرامش لازم برای تحمل افت قیمت‌ها را دارم؟"
-              }
-            },
-            {
-              "kind": "widget",
-              "id": "b14c1l1w1",
-              "widget": "own",
-              "asks": [
-                "capital",
-                "expenses"
-              ],
-              "title": {
-                "en": "Your own numbers",
-                "fa": "عددهای خودت"
               }
             },
             {
@@ -227,10 +210,6 @@
             {
               "kind": "card",
               "id": "b14c1l1p11",
-              "mine": {
-                "en": "Three months of your spending is about {reserve}.",
-                "fa": "سه ماه از خرج تو حدود {reserve} است."
-              },
               "text": {
                 "en": "For you in the Netherlands, the mirror test comes first: an emergency fund and the 80 percent index core before any single stock. Your edge is the AI and developer tools your team really pays for.",
                 "fa": "برای تو در هلند، آزمون آینه اول می‌آید: صندوق اضطراری و هستهٔ ۸۰ درصدی شاخصی پیش از هر سهم منفرد. مزیت تو ابزارهای AI و توسعه‌ای است که تیمت واقعاً برایشان پول می‌دهد."

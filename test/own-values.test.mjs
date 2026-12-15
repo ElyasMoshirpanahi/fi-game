@@ -263,10 +263,9 @@ describe('Books 3, 4, 5, 8, 9 and 11', () => {
   });
 });
 
-// Issue #64: books 12, 13, 14, 18, 19 and 20 read through. Graham asks the reader to set a rule for a 30 percent fall
-// and to pad the 25 times target; Lynch's mirror test asks if the reader could sit through falling prices and comes
-// before any single stock, after an emergency fund. Books 12, 18, 19 and 20 have none: their figures are Berkshire's,
-// a company's or an experiment's, never the reader's own capital or spending.
+// Issue #64: books 12, 13, 14, 18, 19 and 20 read through. Graham's Lessons ask the reader to set a rule for a 30 percent
+// fall and to pad the 25 times target. The other books have none: Lynch's mirror test names no figure, and the figures
+// of books 12, 18, 19 and 20 are Berkshire's, a company's or an experiment's, never the reader's capital or spending.
 describe('Books 12, 13, 14, 18, 19 and 20', () => {
   const dir = new URL('../content/books/v3/', import.meta.url);
   const books = {};
@@ -297,10 +296,8 @@ describe('Books 12, 13, 14, 18, 19 and 20', () => {
   });
 
   const LINES = {
-    b13c1l1p12: 'A 30 percent fall would take about €3,600 off your €12,000.',
+    b13c1l1p12: 'If all of your €12,000 fell 30 percent, you would be down about €3,600.',
     b13c1l3p11: 'At €30,000 a year, 25 times is €750,000. Any padding goes on top of that.',
-    b14c1l1p8: 'If your €12,000 fell by a third, you would be down about €4,000.',
-    b14c1l1p11: 'Three months of your spending is about €7,500.',
   };
 
   it('each new Card shows its own line once the values are held, and none before', () => {
@@ -315,17 +312,16 @@ describe('Books 12, 13, 14, 18, 19 and 20', () => {
     }
   });
 
-  it('only the listed Cards carry an own line, and books 12, 18, 19 and 20 carry none', () => {
+  it('only the listed Cards carry an own line, and books 12, 14, 18, 19 and 20 carry none', () => {
     const got = Object.keys(books).flatMap((b) => items(b).filter((i) => i.mine).map((i) => i.id)).sort();
     expect(got).toEqual(Object.keys(LINES).sort());
   });
 
-  it('asks for capital after the 30 percent rule, spending after the padded target, and both after the mirror test', () => {
+  it('asks for capital after the 30 percent rule, and spending after the padded target', () => {
     const after = (book, cardId) => { const l = items(book); return l[l.findIndex((i) => i.id === cardId) + 1]; };
     expect(after('b13', 'b13c1l1p12')).toMatchObject({ kind: 'widget', widget: 'own', asks: ['capital'] });
     expect(after('b13', 'b13c1l3p11')).toMatchObject({ kind: 'widget', widget: 'own', asks: ['expenses'] });
-    expect(after('b14', 'b14c1l1p8')).toMatchObject({ kind: 'widget', widget: 'own', asks: ['capital', 'expenses'] });
     const asks = Object.keys(books).flatMap((b) => items(b).filter((i) => i.widget === 'own').map((i) => i.id)).sort();
-    expect(asks).toEqual(['b13c1l1w1', 'b13c1l3w1', 'b14c1l1w1']);
+    expect(asks).toEqual(['b13c1l1w1', 'b13c1l3w1']);
   });
 });

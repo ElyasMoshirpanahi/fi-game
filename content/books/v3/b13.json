@@ -219,8 +219,8 @@
               "kind": "card",
               "id": "b13c1l1p12",
               "mine": {
-                "en": "A 30 percent fall would take about {fall30} off your {capital}.",
-                "fa": "ریزش ۳۰ درصدی حدود {fall30} از {capital} تو کم می‌کند."
+                "en": "If all of your {capital} fell 30 percent, you would be down about {fall30}.",
+                "fa": "اگر همهٔ {capital} تو ۳۰ درصد افت کند، حدود {fall30} کمتر می‌شود."
               },
               "text": {
                 "en": "Before markets drop, write in your decision journal what you will do when VWCE falls 30 percent. A rule set in calm protects you from your own panic.",
@@ -676,7 +676,7 @@
               "id": "b13c1l3p11",
               "mine": {
                 "en": "At {expenses} a year, 25 times is {target}. Any padding goes on top of that.",
-                "fa": "با خرج سالانهٔ {expenses}، ۲۵ برابرش {target} می‌شود. هر حاشیه‌ای روی همین عدد می‌آید."
+                "fa": "با خرج سالانهٔ {expenses}، ۲۵ برابرش {target} می‌شود. هر حاشیه‌ای را به همین عدد اضافه کن."
               },
               "text": {
                 "en": "Applied: if your estimate of annual expenses in the Netherlands is a guess, pad the 25 times target, because a margin protects you from errors, bad luck and a changing world.",
