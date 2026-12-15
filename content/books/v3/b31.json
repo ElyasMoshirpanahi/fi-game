@@ -1,0 +1,979 @@
+{
+  "id": "b31",
+  "title": "Blue Ocean Strategy",
+  "author": {
+    "en": "W. Chan Kim and Renée Mauborgne",
+    "fa": "W. Chan Kim و Renée Mauborgne"
+  },
+  "year": 2005,
+  "edition": {
+    "en": "1st edition, 2005",
+    "fa": "ویراست اول، ۲۰۰۵"
+  },
+  "stage": 5,
+  "must": false,
+  "why": {
+    "en": "Tools for making new market space",
+    "fa": "ابزارهایی برای ساختن فضای بازار تازه"
+  },
+  "badge": {
+    "en": "Eliminate, Reduce, Raise, Create",
+    "fa": "حذف، کاهش، افزایش، خلق"
+  },
+  "tier": "low",
+  "complexity": 3,
+  "circles": [
+    {
+      "id": "b31c1",
+      "title": {
+        "en": "Tools for new market space",
+        "fa": "ابزارهای فضای بازار تازه"
+      },
+      "lessons": [
+        {
+          "id": "b31c1l1",
+          "title": {
+            "en": "Value innovation and the strategy canvas",
+            "fa": "نوآوری در ارزش و بوم استراتژی"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b31c1l1p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils the opening of the book: red and blue oceans, value innovation and the strategy canvas. It matters because your AI product needs a clear picture of what it offers next to the alternatives.",
+                "fa": "این درس آغاز کتاب را خلاصه می‌کند: اقیانوس قرمز و آبی، نوآوری در ارزش و بوم استراتژی. مهم است چون محصول AI تو به تصویری روشن نیاز دارد از اینکه در کنار گزینه‌های دیگر چه عرضه می‌کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l1p2",
+              "text": {
+                "en": "Red oceans are the known market space where today's industries exist. Blue oceans are untapped market space, marked by demand creation and room for highly profitable growth.",
+                "fa": "اقیانوس‌های قرمز فضای بازار شناخته‌شده‌ای هستند که صنایع امروز در آن قرار دارند. اقیانوس‌های آبی فضای بازار دست‌نخورده‌اند، با خلق تقاضا و جا برای رشدی بسیار سودآور."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l1p3",
+              "text": {
+                "en": "The book opens with Cirque du Soleil, founded in 1984 by a group of street performers. It reinvented the circus as a theatrical experience.",
+                "fa": "کتاب با Cirque du Soleil شروع می‌شود که در سال ۱۹۸۴ گروهی از هنرمندان خیابانی آن را بنا گذاشتند. این گروه سیرک را به شکل یک تجربهٔ تئاتری از نو ساخت."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l1k1",
+              "type": "tap",
+              "source": "b31c1l1p3",
+              "prompt": {
+                "en": "Who founded Cirque du Soleil in 1984?",
+                "fa": "چه کسانی Cirque du Soleil را در سال ۱۹۸۴ بنا گذاشتند؟"
+              },
+              "fare": {
+                "en": "The book's opening case was started by whom?",
+                "fa": "نمونهٔ آغازین کتاب را چه کسانی راه انداختند؟"
+              },
+              "options": [
+                {
+                  "en": "A large circus company",
+                  "fa": "یک شرکت بزرگ و شناخته‌شدهٔ سیرک"
+                },
+                {
+                  "en": "A group of street performers",
+                  "fa": "گروهی از هنرمندان خیابانی"
+                },
+                {
+                  "en": "A theatre owner from Paris",
+                  "fa": "صاحب یک سالن تئاتر در شهر پاریس"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l1p4",
+              "text": {
+                "en": "Cirque dropped animals and star performers, which cut its costs. It added artistic dance and music, which set it apart.",
+                "fa": "Cirque حیوانات و ستاره‌های نمایش را کنار گذاشت و هزینه‌هایش پایین آمد. رقص و موسیقی هنری را اضافه کرد و از بقیه متمایز شد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l1p5",
+              "text": {
+                "en": "That pairing is value innovation: the simultaneous pursuit of differentiation and low cost. It rejects the usual belief that a company must choose one or the other.",
+                "fa": "این ترکیب همان نوآوری در ارزش (value innovation) است: دنبال کردن هم‌زمان تمایز و هزینهٔ پایین. این ایده باور رایج را رد می‌کند که شرکت باید یکی از این دو را انتخاب کند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l1k2",
+              "type": "tf",
+              "source": "b31c1l1p5",
+              "prompt": {
+                "en": "Value innovation means picking either differentiation or low cost, not both.",
+                "fa": "نوآوری در ارزش یعنی یا تمایز را انتخاب کنی یا هزینهٔ پایین را، نه هر دو را."
+              },
+              "fare": {
+                "en": "In the book, value innovation forces a choice between standing out and costing less.",
+                "fa": "در کتاب، نوآوری در ارزش تو را مجبور می‌کند میان متمایز بودن و ارزان‌تر بودن یکی را برگزینی."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l1p6",
+              "text": {
+                "en": "Value to buyers is an offering's utility minus its price. Value to the company is its price minus its cost.",
+                "fa": "ارزش برای خریدار، فایدهٔ یک محصول منهای قیمت آن است. ارزش برای شرکت، قیمت منهای هزینه است."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l1p7",
+              "text": {
+                "en": "The book's main diagnostic tool is the strategy canvas. Its horizontal axis lists the factors an industry competes on and invests in; its vertical axis shows the level buyers receive on each.",
+                "fa": "ابزار اصلی تشخیص در کتاب، بوم استراتژی (strategy canvas) است. محور افقی آن عواملی را می‌آورد که صنعت بر سرشان رقابت و سرمایه‌گذاری می‌کند؛ محور عمودی نشان می‌دهد خریدار در هر عامل چه سطحی دریافت می‌کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l1p8",
+              "text": {
+                "en": "Joining one company's scores across those factors draws its value curve. The curve shows how it performs next to the rest of its industry.",
+                "fa": "وصل کردن امتیازهای یک شرکت در این عوامل، منحنی ارزش (value curve) آن را می‌کشد. این منحنی نشان می‌دهد عملکرد شرکت در کنار بقیهٔ صنعت چگونه است."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l1k3",
+              "type": "tap",
+              "source": "b31c1l1p7",
+              "prompt": {
+                "en": "On the strategy canvas, what does the horizontal axis list?",
+                "fa": "در بوم استراتژی، محور افقی چه چیزی را فهرست می‌کند؟"
+              },
+              "fare": {
+                "en": "Along the bottom of the canvas, what is set out from left to right?",
+                "fa": "در پایین بوم، از چپ به راست چه چیزی چیده می‌شود؟"
+              },
+              "options": [
+                {
+                  "en": "The prices of each rival over the years",
+                  "fa": "قیمت هر رقیب در طول زمان"
+                },
+                {
+                  "en": "The number of buyers per country",
+                  "fa": "تعداد خریداران در هر کشور"
+                },
+                {
+                  "en": "The factors the industry competes on",
+                  "fa": "عواملی که صنعت بر سرشان رقابت می‌کند"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l1p9",
+              "text": {
+                "en": "The book says a good strategy shows three qualities on the canvas: focus, divergence and a compelling tagline.",
+                "fa": "کتاب می‌گوید یک استراتژی خوب روی بوم سه ویژگی دارد: تمرکز، واگرایی و یک شعار گیرا (compelling tagline)."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l1p10",
+              "text": {
+                "en": "Focus means not trying to be everything to every buyer. Divergence means breaking away from the industry's standard value curve.",
+                "fa": "تمرکز یعنی تلاش نکنی برای هر خریداری همه‌چیز باشی. واگرایی یعنی جدا شدن از منحنی ارزش استاندارد صنعت."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l1k4",
+              "type": "tf",
+              "source": "b31c1l1p10",
+              "prompt": {
+                "en": "In the book, divergence means following the industry's standard value curve closely.",
+                "fa": "در کتاب، واگرایی یعنی منحنی ارزش استاندارد صنعت را از نزدیک دنبال کنی."
+              },
+              "fare": {
+                "en": "Divergence, as the book uses the word, is staying close to the usual curve of the industry.",
+                "fa": "واگرایی، به معنایی که کتاب به کار می‌برد، یعنی نزدیک ماندن به منحنی معمول صنعت."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l1p11",
+              "text": {
+                "en": "A compelling tagline is a clear, truthful message that reflects the value curve. If you cannot write one, the curve is not clear yet.",
+                "fa": "شعار گیرا پیامی روشن و راست است که منحنی ارزش را بازتاب می‌دهد. اگر نتوانی چنین شعاری بنویسی، منحنی هنوز روشن نیست."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l1p12",
+              "text": {
+                "en": "Applied to you: before writing more code, draw a canvas with the factors buyers in your niche compare. If your AI product's curve has the same shape as the others, it has no divergence yet.",
+                "fa": "برای تو: پیش از نوشتن کد بیشتر، بومی بکش با عواملی که خریداران حوزهٔ تو مقایسه می‌کنند. اگر منحنی محصول AI تو همان شکل بقیه را دارد، هنوز واگرایی ندارد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l1k5",
+              "type": "tap",
+              "source": "b31c1l1p9",
+              "prompt": {
+                "en": "Which three qualities does the book give a good strategy?",
+                "fa": "کتاب کدام سه ویژگی را برای یک استراتژی خوب می‌آورد؟"
+              },
+              "fare": {
+                "en": "On the canvas, what three marks show a strong strategy?",
+                "fa": "روی بوم، کدام سه نشانه یک استراتژی قوی را نشان می‌دهد؟"
+              },
+              "options": [
+                {
+                  "en": "Focus, divergence and a compelling tagline",
+                  "fa": "تمرکز، واگرایی و یک شعار گیرا"
+                },
+                {
+                  "en": "Speed, scale and a low price for buyers",
+                  "fa": "سرعت، مقیاس و قیمت پایین برای خریدار"
+                },
+                {
+                  "en": "Patents, brand and a big sales team",
+                  "fa": "ثبت اختراع، برند و تیم فروش بزرگ"
+                }
+              ],
+              "answer": 0
+            }
+          ]
+        },
+        {
+          "id": "b31c1l2",
+          "title": {
+            "en": "Eliminate, reduce, raise, create",
+            "fa": "حذف، کاهش، افزایش، خلق"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b31c1l2p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils the four actions framework and the eliminate-reduce-raise-create grid. It matters because they turn a vague idea for your AI product into a list of concrete choices.",
+                "fa": "این درس چارچوب چهار اقدام و جدول حذف، کاهش، افزایش، خلق را خلاصه می‌کند. مهم است چون این دو، ایدهٔ مبهم محصول AI تو را به فهرستی از انتخاب‌های مشخص تبدیل می‌کنند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l2p2",
+              "text": {
+                "en": "The four actions framework breaks the trade-off between differentiation and low cost. It asks four questions, one for each action: eliminate, reduce, raise and create.",
+                "fa": "چارچوب چهار اقدام (four actions framework) بده‌بستان میان تمایز و هزینهٔ پایین را می‌شکند. چهار پرسش می‌پرسد، یکی برای هر اقدام: حذف، کاهش، افزایش و خلق."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l2p3",
+              "text": {
+                "en": "Eliminate: which factors the industry has long competed on should go? Reduce: which factors should drop well below the industry's standard?",
+                "fa": "حذف: کدام عواملی که صنعت مدت‌ها بر سرشان رقابت کرده باید کنار بروند؟ کاهش: کدام عوامل باید خیلی پایین‌تر از استاندارد صنعت بیایند؟"
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l2k1",
+              "type": "tap",
+              "source": "b31c1l2p3",
+              "prompt": {
+                "en": "Under the reduce question, how far should a factor drop?",
+                "fa": "در پرسش کاهش، یک عامل تا کجا باید پایین بیاید؟"
+              },
+              "fare": {
+                "en": "The reduce action asks you to bring a factor down to what level?",
+                "fa": "اقدام کاهش از تو می‌خواهد یک عامل را تا چه سطحی پایین بیاوری؟"
+              },
+              "options": [
+                {
+                  "en": "Exactly to the industry average",
+                  "fa": "دقیقاً تا همان میانگین صنعت"
+                },
+                {
+                  "en": "Well below the industry's standard",
+                  "fa": "خیلی پایین‌تر از استاندارد صنعت"
+                },
+                {
+                  "en": "Down to zero, whatever the buyers say",
+                  "fa": "تا صفر، هر چه خریداران بخواهند بگویند"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l2p4",
+              "text": {
+                "en": "Raise: which factors should go well above the industry's standard? Create: which factors should appear that the industry has never offered?",
+                "fa": "افزایش: کدام عوامل باید خیلی بالاتر از استاندارد صنعت بروند؟ خلق: کدام عوامل باید پدید بیایند که صنعت هرگز عرضه نکرده است؟"
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l2p5",
+              "text": {
+                "en": "Eliminating and reducing are where the cost savings come from. Raising and creating are what lift buyer value.",
+                "fa": "صرفه‌جویی در هزینه از حذف و کاهش می‌آید. افزایش و خلق، ارزش برای خریدار را بالا می‌برند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l2k2",
+              "type": "tf",
+              "source": "b31c1l2p5",
+              "prompt": {
+                "en": "In the book, raising and creating are the actions that cut a company's costs.",
+                "fa": "در کتاب، افزایش و خلق اقدام‌هایی هستند که هزینه‌های شرکت را کم می‌کنند."
+              },
+              "fare": {
+                "en": "The book links cost savings to the raise and create actions.",
+                "fa": "کتاب صرفه‌جویی در هزینه را به اقدام‌های افزایش و خلق ربط می‌دهد."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l2p6",
+              "text": {
+                "en": "The ERRC grid puts the four actions in one simple matrix. It pushes a company to work on eliminating and reducing at the same time as raising and creating.",
+                "fa": "جدول ERRC چهار اقدام را در یک ماتریس ساده کنار هم می‌گذارد. شرکت را وادار می‌کند هم‌زمان با افزایش و خلق، روی حذف و کاهش هم کار کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l2p7",
+              "text": {
+                "en": "The book's wine case is [yellow tail], from the Australian winery Casella Wines. Instead of copying rival wineries, Casella looked at beer and ready-to-drink cocktails and at people who did not drink wine.",
+                "fa": "نمونهٔ شراب در کتاب، [yellow tail] از شراب‌سازی استرالیایی Casella Wines است. Casella به‌جای تقلید از شراب‌سازی‌های رقیب، به آبجو و کوکتل‌های آماده و به کسانی نگاه کرد که شراب نمی‌نوشیدند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l2p8",
+              "text": {
+                "en": "[yellow tail] eliminated or reduced the old factors of complexity and aging. It created three new ones: easy drinking, ease of selection, and fun and adventure.",
+                "fa": "[yellow tail] عوامل قدیمی پیچیدگی و کهنه‌سازی را حذف یا کم کرد. سه عامل تازه خلق کرد: نوشیدن آسان، انتخاب آسان، و سرگرمی و ماجراجویی."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l2k3",
+              "type": "tap",
+              "source": "b31c1l2p8",
+              "prompt": {
+                "en": "Which factor did [yellow tail] create?",
+                "fa": "[yellow tail] کدام عامل را خلق کرد؟"
+              },
+              "fare": {
+                "en": "Which new factor did Casella add that wine had not offered?",
+                "fa": "Casella کدام عامل تازه را افزود که شراب پیش‌تر عرضه نکرده بود؟"
+              },
+              "options": [
+                {
+                  "en": "Longer barrel aging",
+                  "fa": "کهنه‌سازی در بشکه"
+                },
+                {
+                  "en": "Prestige of the vineyard",
+                  "fa": "اعتبار تاکستان"
+                },
+                {
+                  "en": "Ease of selection",
+                  "fa": "انتخاب آسان"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l2p9",
+              "text": {
+                "en": "At the start it made only two wines, a Chardonnay and a Shiraz: one white and one red.",
+                "fa": "در آغاز فقط دو شراب ساخت، یک Chardonnay و یک Shiraz: یکی سفید و یکی قرمز."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l2p10",
+              "text": {
+                "en": "It did not simply take sales from rivals; it grew the market by bringing in people who did not drink wine. Within two years it was the top imported wine in the United States.",
+                "fa": "فقط فروش را از رقیبان نگرفت؛ با آوردن کسانی که شراب نمی‌نوشیدند بازار را بزرگ کرد. ظرف دو سال پرفروش‌ترین شراب وارداتی در آمریکا شد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l2k4",
+              "type": "tf",
+              "source": "b31c1l2p10",
+              "prompt": {
+                "en": "[yellow tail] grew mainly by taking buyers from rival wineries.",
+                "fa": "[yellow tail] بیشتر با گرفتن خریداران شراب‌سازی‌های رقیب رشد کرد."
+              },
+              "fare": {
+                "en": "The book says Casella's brand won chiefly by stealing customers from other wineries.",
+                "fa": "کتاب می‌گوید برند Casella بیشتر با ربودن مشتریان شراب‌سازی‌های دیگر موفق شد."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l2p11",
+              "text": {
+                "en": "For your AI product, fill the four boxes of the grid against the tools buyers use today. Keep the eliminate and reduce boxes as full as raise and create, or costs climb.",
+                "fa": "برای محصول AI خودت، چهار خانهٔ جدول را در برابر ابزارهایی که خریداران امروز به کار می‌برند پر کن. خانه‌های حذف و کاهش را به اندازهٔ افزایش و خلق پر نگه دار، وگرنه هزینه‌ها بالا می‌روند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l2p12",
+              "text": {
+                "en": "A grid with only raise and create filled in means more features at more cost. The book's point is to drop what buyers do not value so you can add what they do.",
+                "fa": "جدولی که فقط خانه‌های افزایش و خلقش پر شده، یعنی امکانات بیشتر با هزینهٔ بیشتر. حرف کتاب این است که آنچه خریدار برایش ارزشی قائل نیست را کنار بگذاری تا بتوانی آنچه را ارزش می‌دهد اضافه کنی."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l2k5",
+              "type": "tap",
+              "source": "b31c1l2p11",
+              "prompt": {
+                "en": "Which boxes of the grid should be as full as raise and create?",
+                "fa": "کدام خانه‌های جدول باید به اندازهٔ افزایش و خلق پر باشند؟"
+              },
+              "fare": {
+                "en": "To keep costs from climbing, which two boxes also need entries?",
+                "fa": "برای اینکه هزینه‌ها بالا نروند، کدام دو خانه هم باید پر شوند؟"
+              },
+              "options": [
+                {
+                  "en": "Price and speed",
+                  "fa": "قیمت و سرعت"
+                },
+                {
+                  "en": "Eliminate and reduce",
+                  "fa": "حذف و کاهش"
+                },
+                {
+                  "en": "Brand and scale",
+                  "fa": "برند و مقیاس"
+                }
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "b31c1l3",
+          "title": {
+            "en": "Where new demand hides",
+            "fa": "تقاضای تازه کجا پنهان است"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b31c1l3p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils the six paths, the three tiers of noncustomers and the buyer utility map. It matters because they show where new demand for your AI product could come from.",
+                "fa": "این درس شش مسیر، سه لایهٔ غیرمشتریان و نقشهٔ فایدهٔ خریدار را خلاصه می‌کند. مهم است چون نشان می‌دهند تقاضای تازه برای محصول AI تو از کجا می‌تواند بیاید."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l3p2",
+              "text": {
+                "en": "The six paths framework looks across the usual boundaries of competition. The paths are industry, strategic group, buyer group, scope of product or service offering, functional-emotional orientation, and time.",
+                "fa": "چارچوب شش مسیر (six paths framework) از مرزهای معمول رقابت فراتر را می‌بیند. مسیرها این‌ها هستند: صنعت، گروه استراتژیک، گروه خریدار، دامنهٔ محصول یا خدمت، گرایش کارکردی و احساسی، و زمان."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l3p3",
+              "text": {
+                "en": "Most companies compete inside the same boundaries as their rivals. The six paths ask you to look across each of those boundaries instead.",
+                "fa": "بیشتر شرکت‌ها درون همان مرزهایی رقابت می‌کنند که رقیبانشان. شش مسیر از تو می‌خواهد به‌جای آن، از هر یک از این مرزها فراتر را نگاه کنی."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l3k1",
+              "type": "tap",
+              "source": "b31c1l3p2",
+              "prompt": {
+                "en": "Which of these is one of the six paths?",
+                "fa": "کدام یک از این‌ها یکی از شش مسیر است؟"
+              },
+              "fare": {
+                "en": "Pick the item that the six paths framework names as a path.",
+                "fa": "موردی را انتخاب کن که چارچوب شش مسیر آن را یک مسیر می‌نامد."
+              },
+              "options": [
+                {
+                  "en": "Supplier bargaining power",
+                  "fa": "قدرت چانه‌زنی تأمین‌کننده"
+                },
+                {
+                  "en": "Functional-emotional orientation",
+                  "fa": "گرایش کارکردی و احساسی"
+                },
+                {
+                  "en": "Yearly growth rate of revenue per buyer",
+                  "fa": "نرخ رشد سالانهٔ درآمد از هر خریدار"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l3p4",
+              "text": {
+                "en": "Noncustomers come in three tiers, by their distance from the market. The first tier are soon-to-be noncustomers, who buy only out of necessity and are ready to leave.",
+                "fa": "غیرمشتریان سه لایه دارند، بر اساس فاصله‌شان از بازار. لایهٔ اول غیرمشتریانِ در آستانهٔ رفتن (soon-to-be) هستند که فقط از سر ناچاری می‌خرند و آمادهٔ رفتن‌اند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l3p5",
+              "text": {
+                "en": "The second tier are refusing noncustomers, who have seen the offering and decided against it. The third tier are unexplored noncustomers, who have never thought of it as an option.",
+                "fa": "لایهٔ دوم غیرمشتریان «امتناع‌کننده» هستند که محصول را دیده‌اند و تصمیم گرفته‌اند نخرند. لایهٔ سوم غیرمشتریان «کشف‌نشده» هستند که هرگز آن را یک گزینه ندانسته‌اند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l3k2",
+              "type": "tf",
+              "source": "b31c1l3p5",
+              "prompt": {
+                "en": "Refusing noncustomers have never thought of the market's offering as an option.",
+                "fa": "غیرمشتریان امتناع‌کننده هرگز محصول بازار را یک گزینه ندانسته‌اند."
+              },
+              "fare": {
+                "en": "In the book, the refusing tier is the group that has never even considered the offering.",
+                "fa": "در کتاب، لایهٔ امتناع‌کننده گروهی است که حتی به محصول فکر هم نکرده است."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l3p6",
+              "text": {
+                "en": "The aim is to reach past existing demand, from customers to noncustomers. Casella did this with people who did not drink wine.",
+                "fa": "هدف این است که از تقاضای موجود فراتر بروی، از مشتریان به غیرمشتریان. Casella همین کار را با کسانی کرد که شراب نمی‌نوشیدند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l3p7",
+              "text": {
+                "en": "The buyer utility map tests whether an offering gives exceptional utility. One axis is the buyer experience cycle of six stages: purchase, delivery, use, supplements, maintenance and disposal.",
+                "fa": "نقشهٔ فایدهٔ خریدار (buyer utility map) می‌سنجد که آیا یک محصول فایده‌ای استثنایی می‌دهد. یک محور آن چرخهٔ تجربهٔ خریدار با شش مرحله است: خرید، تحویل، استفاده، مکمل‌ها، نگهداری و دور انداختن."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l3k3",
+              "type": "order",
+              "source": "b31c1l3p7",
+              "prompt": {
+                "en": "Put these stages of the buyer experience cycle in order.",
+                "fa": "این مرحله‌های چرخهٔ تجربهٔ خریدار را به ترتیب بچین."
+              },
+              "fare": {
+                "en": "Arrange the stages from the first a buyer goes through to the last.",
+                "fa": "مرحله‌ها را از نخستینی که خریدار از آن می‌گذرد تا آخرین مرتب کن."
+              },
+              "options": [
+                {
+                  "en": "Use",
+                  "fa": "استفاده"
+                },
+                {
+                  "en": "Disposal",
+                  "fa": "دور انداختن"
+                },
+                {
+                  "en": "Purchase",
+                  "fa": "خرید"
+                },
+                {
+                  "en": "Maintenance",
+                  "fa": "نگهداری"
+                }
+              ],
+              "answer": [
+                2,
+                0,
+                3,
+                1
+              ]
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l3p8",
+              "text": {
+                "en": "The other axis is six utility levers: customer productivity, simplicity, convenience, risk, fun and image, and environmental friendliness. Six stages by six levers give 36 spaces.",
+                "fa": "محور دیگر شش اهرم فایده است: بهره‌وری مشتری، سادگی، راحتی، ریسک، سرگرمی و وجهه، و سازگاری با محیط زیست. شش مرحله ضرب در شش اهرم، ۳۶ خانه می‌دهد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l3p9",
+              "text": {
+                "en": "Each space is a place to look for a block to utility, such as a lack of simplicity at the purchase stage. An offering stands out when it removes a block that rivals leave in place.",
+                "fa": "هر خانه جایی است برای یافتن مانعی بر سر فایده، مثلاً نبود سادگی در مرحلهٔ خرید. محصولی برجسته می‌شود که مانعی را بردارد که رقیبان سر جایش گذاشته‌اند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l3k4",
+              "type": "tap",
+              "source": "b31c1l3p8",
+              "prompt": {
+                "en": "Which is one of the six utility levers?",
+                "fa": "کدام یک از این‌ها یکی از شش اهرم فایده است؟"
+              },
+              "fare": {
+                "en": "Name a lever that runs down the side of the buyer utility map.",
+                "fa": "اهرمی را نام ببر که در کنارهٔ نقشهٔ فایدهٔ خریدار آمده است."
+              },
+              "options": [
+                {
+                  "en": "Share of market",
+                  "fa": "سهم بازار"
+                },
+                {
+                  "en": "Fun and image",
+                  "fa": "سرگرمی و وجهه"
+                },
+                {
+                  "en": "Length of warranty",
+                  "fa": "مدت گارانتی"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l3p10",
+              "text": {
+                "en": "Applied to you: list the stages a buyer goes through with your AI product, from purchase to disposal. Mark the biggest block at each stage before adding a feature.",
+                "fa": "برای تو: مرحله‌هایی را که خریدار با محصول AI تو از سر می‌گذراند، از خرید تا دور انداختن، بنویس. پیش از افزودن هر امکان تازه، بزرگ‌ترین مانع هر مرحله را علامت بزن."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l3p11",
+              "text": {
+                "en": "Then name one person in each tier of noncustomers for your product. Their reasons for staying away show where the three tiers could join your market.",
+                "fa": "بعد برای محصولت در هر لایهٔ غیرمشتریان یک نفر را نام ببر. دلیل‌هایشان برای دوری نشان می‌دهد این سه لایه از کجا می‌توانند به بازار تو بپیوندند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l3p12",
+              "text": {
+                "en": "The six paths, the three tiers and the utility map share one aim: find demand that the industry has not yet served.",
+                "fa": "شش مسیر، سه لایه و نقشهٔ فایده یک هدف مشترک دارند: یافتن تقاضایی که صنعت هنوز به آن پاسخ نداده است."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l3k5",
+              "type": "tf",
+              "source": "b31c1l3p8",
+              "prompt": {
+                "en": "Six stages by six levers give the buyer utility map 36 spaces.",
+                "fa": "شش مرحله ضرب در شش اهرم، به نقشهٔ فایدهٔ خریدار ۳۶ خانه می‌دهد."
+              },
+              "fare": {
+                "en": "The buyer utility map has 36 spaces, one per stage and lever pair.",
+                "fa": "نقشهٔ فایدهٔ خریدار ۳۶ خانه دارد، یکی برای هر جفت مرحله و اهرم."
+              },
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "b31c1l4",
+          "title": {
+            "en": "From idea to execution",
+            "fa": "از ایده تا اجرا"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b31c1l4p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils the strategic sequence, strategic pricing, tipping point leadership and fair process. It matters because a good idea for your AI product still has to earn money and win people over.",
+                "fa": "این درس توالی استراتژیک، قیمت‌گذاری استراتژیک، رهبری نقطهٔ عطف و فرایند منصفانه را خلاصه می‌کند. مهم است چون ایدهٔ خوب برای محصول AI تو هنوز باید پول دربیاورد و آدم‌ها را همراه کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l4p2",
+              "text": {
+                "en": "The book builds a blue ocean idea in a fixed sequence: buyer utility, then price, then cost, then adoption. Each step asks one question about the idea.",
+                "fa": "کتاب ایدهٔ اقیانوس آبی را با یک توالی ثابت می‌سازد: فایدهٔ خریدار، سپس قیمت، سپس هزینه، سپس پذیرش. هر گام یک پرسش دربارهٔ ایده می‌پرسد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l4k1",
+              "type": "order",
+              "source": "b31c1l4p2",
+              "prompt": {
+                "en": "Put the steps of the book's strategic sequence in order.",
+                "fa": "گام‌های توالی استراتژیک کتاب را به ترتیب بچین."
+              },
+              "fare": {
+                "en": "Arrange the four steps from the first one to the last.",
+                "fa": "چهار گام را از نخستین تا آخرین مرتب کن."
+              },
+              "options": [
+                {
+                  "en": "Price",
+                  "fa": "قیمت"
+                },
+                {
+                  "en": "Adoption",
+                  "fa": "پذیرش"
+                },
+                {
+                  "en": "Buyer utility",
+                  "fa": "فایدهٔ خریدار"
+                },
+                {
+                  "en": "Cost",
+                  "fa": "هزینه"
+                }
+              ],
+              "answer": [
+                2,
+                0,
+                3,
+                1
+              ]
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l4p3",
+              "text": {
+                "en": "Utility asks if the offering unlocks exceptional utility, a compelling reason for the mass of people to buy. Price asks if it is priced to attract the mass of target buyers.",
+                "fa": "گام فایده می‌پرسد آیا محصول فایده‌ای استثنایی می‌دهد، دلیلی قانع‌کننده برای اینکه انبوه مردم بخرند. گام قیمت می‌پرسد آیا قیمت آن انبوه خریداران هدف را جذب می‌کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l4p4",
+              "text": {
+                "en": "Cost asks if you can make the offering at the target cost and still earn a healthy profit margin. Adoption asks what hurdles stand in the way of rolling the idea out.",
+                "fa": "گام هزینه می‌پرسد آیا می‌توانی محصول را با هزینهٔ هدف بسازی و باز حاشیهٔ سود سالمی داشته باشی. گام پذیرش می‌پرسد چه مانع‌هایی سر راه اجرای ایده هست."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l4k2",
+              "type": "tf",
+              "source": "b31c1l4p2",
+              "prompt": {
+                "en": "In the sequence, cost is set first and the price is worked out from it.",
+                "fa": "در این توالی، اول هزینه تعیین می‌شود و قیمت از روی آن به دست می‌آید."
+              },
+              "fare": {
+                "en": "The book starts from cost and then adds a margin to reach the price.",
+                "fa": "کتاب از هزینه شروع می‌کند و بعد سودی رویش می‌گذارد تا به قیمت برسد."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l4p5",
+              "text": {
+                "en": "To set the price, the book uses the price corridor of the mass. Step one finds the corridor; step two picks a level inside it.",
+                "fa": "کتاب برای تعیین قیمت از دالان قیمت انبوه (price corridor of the mass) استفاده می‌کند. گام اول دالان را پیدا می‌کند؛ گام دوم سطحی درون آن را برمی‌گزیند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l4p6",
+              "text": {
+                "en": "The corridor is built from three kinds of alternative: same form; different form, same function; and different form and function, same objective.",
+                "fa": "دالان از سه نوع جایگزین ساخته می‌شود: همان شکل؛ شکل متفاوت با همان کارکرد؛ و شکل و کارکرد متفاوت با همان هدف."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l4k3",
+              "type": "tap",
+              "source": "b31c1l4p6",
+              "prompt": {
+                "en": "Which is one of the three kinds of alternative in the price corridor?",
+                "fa": "کدام یک از سه نوع جایگزین در دالان قیمت است؟"
+              },
+              "fare": {
+                "en": "When building the corridor, which group of alternatives does the book count?",
+                "fa": "هنگام ساختن دالان، کتاب کدام گروه از جایگزین‌ها را به حساب می‌آورد؟"
+              },
+              "options": [
+                {
+                  "en": "Same price, other brand",
+                  "fa": "همان قیمت، برند دیگر"
+                },
+                {
+                  "en": "Same buyer, but in another country",
+                  "fa": "همان خریدار، اما در کشوری دیگر"
+                },
+                {
+                  "en": "Different form, same function",
+                  "fa": "شکل متفاوت، همان کارکرد"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l4p7",
+              "text": {
+                "en": "The more protection an idea has against imitation, through patents or assets, the higher in the corridor its price can be. With uncertain protection, the book suggests the middle to lower end.",
+                "fa": "هرچه ایده در برابر تقلید محافظت بیشتری داشته باشد، از راه ثبت اختراع یا دارایی‌ها، قیمتش می‌تواند در دالان بالاتر باشد. اگر محافظت نامطمئن باشد، کتاب میانه تا پایین دالان را پیشنهاد می‌کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l4p8",
+              "text": {
+                "en": "Execution meets four hurdles. The cognitive hurdle is waking people up to the need for change; the others are resources, motivation and politics.",
+                "fa": "اجرا با چهار مانع روبه‌رو می‌شود. مانع شناختی بیدار کردن آدم‌ها نسبت به نیاز به تغییر است؛ بقیه منابع، انگیزه و سیاست‌اند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l4k4",
+              "type": "tap",
+              "source": "b31c1l4p8",
+              "prompt": {
+                "en": "Which hurdle is about waking people up to the need for change?",
+                "fa": "کدام مانع دربارهٔ بیدار کردن آدم‌ها نسبت به نیاز به تغییر است؟"
+              },
+              "fare": {
+                "en": "People do not yet see why things must change. Which hurdle is that?",
+                "fa": "آدم‌ها هنوز نمی‌بینند چرا چیزی باید عوض شود. این کدام مانع است؟"
+              },
+              "options": [
+                {
+                  "en": "The cognitive one",
+                  "fa": "مانع شناختی"
+                },
+                {
+                  "en": "The resource hurdle",
+                  "fa": "مانع منابع"
+                },
+                {
+                  "en": "The motivational hurdle",
+                  "fa": "مانع انگیزشی"
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l4p9",
+              "text": {
+                "en": "Tipping point leadership changes the mass by transforming the extremes. These are the people, acts and activities with a disproportionate influence on performance.",
+                "fa": "رهبری نقطهٔ عطف (tipping point leadership) با دگرگون کردن موارد حدی (extremes)، انبوه را تغییر می‌دهد. این موارد آدم‌ها، کارها و فعالیت‌هایی‌اند که اثری نامتناسب بر عملکرد دارند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l4p10",
+              "text": {
+                "en": "The book's example is William Bratton, made New York police commissioner in 1994. Earlier, at the transit police, he had every officer, himself included, ride the subway to work.",
+                "fa": "نمونهٔ کتاب William Bratton است که در سال ۱۹۹۴ رئیس پلیس نیویورک شد. پیش‌تر، در پلیس مترو، همهٔ مأموران را، از جمله خودش، ملزم کرد با مترو سر کار بروند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l4p11",
+              "text": {
+                "en": "For the resource hurdle he put people where the crime was. Most subway crime happened at only a few stations, so he focused manpower there.",
+                "fa": "برای مانع منابع، نیرو را جایی گذاشت که جرم بود. بیشتر جرم‌های مترو فقط در چند ایستگاه رخ می‌داد، پس نیرو را آنجا متمرکز کرد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l4k5",
+              "type": "tf",
+              "source": "b31c1l4p11",
+              "prompt": {
+                "en": "Bratton spread his officers evenly across every subway station.",
+                "fa": "Bratton مأمورانش را به‌طور یکسان در همهٔ ایستگاه‌های مترو پخش کرد."
+              },
+              "fare": {
+                "en": "To deal with scarce resources, Bratton gave each station the same number of officers.",
+                "fa": "Bratton برای کمبود منابع به هر ایستگاه همان تعداد مأمور را داد."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b31c1l4p12",
+              "text": {
+                "en": "Fair process builds people's buy-in up front through three E's: engagement, explanation and expectation clarity. Ask for their input, explain why the decision was made, and state the new rules clearly.",
+                "fa": "فرایند منصفانه (fair process) همراهی آدم‌ها را از همان آغاز با سه اصل می‌سازد: مشارکت دادن، توضیح دادن و روشن بودن انتظارها. نظرشان را بخواه، دلیل تصمیم را بگو و قاعده‌های تازه را روشن اعلام کن."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b31c1l4k6",
+              "type": "tap",
+              "source": "b31c1l4p12",
+              "prompt": {
+                "en": "What are the three E's of fair process?",
+                "fa": "سه اصل فرایند منصفانه کدام‌اند؟"
+              },
+              "fare": {
+                "en": "Fair process rests on which three principles?",
+                "fa": "فرایند منصفانه بر کدام سه اصل استوار است؟"
+              },
+              "options": [
+                {
+                  "en": "Effort, efficiency and fast execution",
+                  "fa": "تلاش، کارایی و اجرای سریع"
+                },
+                {
+                  "en": "Engagement, explanation, expectation clarity",
+                  "fa": "مشارکت، توضیح، روشن بودن انتظارها"
+                },
+                {
+                  "en": "Equity, earnings and steady expansion",
+                  "fa": "سهم، درآمد و گسترش پیوسته"
+                }
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

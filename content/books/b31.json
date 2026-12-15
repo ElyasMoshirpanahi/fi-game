@@ -1,0 +1,20 @@
+{
+  "id": "b31",
+  "title": "Blue Ocean Strategy",
+  "author": {
+    "en": "W. Chan Kim and Renée Mauborgne",
+    "fa": "W. Chan Kim و Renée Mauborgne"
+  },
+  "year": 2005,
+  "stage": 5,
+  "must": false,
+  "why": {
+    "en": "Tools for making new market space",
+    "fa": "ابزارهایی برای ساختن فضای بازار تازه"
+  },
+  "badge": {
+    "en": "Eliminate, Reduce, Raise, Create",
+    "fa": "حذف، کاهش، افزایش، خلق"
+  },
+  "items": []
+}

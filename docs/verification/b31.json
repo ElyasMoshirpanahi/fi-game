@@ -1,0 +1,352 @@
+{
+  "book": "b31",
+  "edition": {
+    "text": "1st edition, 2005",
+    "source": "https://www.publishersweekly.com/9781591396192",
+    "note": "Publishers Weekly lists the hardcover from Harvard Business School Press (288 pp.) with a review dated 01/31/2005; a library record seen only in search results gives Harvard Business School Press, (c)2005, ISBN 1591396190. Wikipedia is inconsistent (2004 and 2005). Brian Leavy reviewed the book in Strategy & Leadership, June 2005 (https://www.emerald.com/insight/content/doi/10.1108/sl.2005.26133cae.001/full/html), and his review shows the [yellow tail] ERRC grid and strategy canvas, Cirque du Soleil, tipping point leadership with Bratton, and fair process, so the Lessons follow first-edition material. The expanded edition (Harvard Business Review Press, 2015, https://www.insead.edu/faculty-research/publications/books/blue-ocean-strategy-expanded-edition-how-create-uncontested) and the 20th anniversary edition named on https://www.blueoceanstrategy.com/books/blue-ocean-strategy/ exist; no Lesson uses red ocean traps, alignment or renewal. Some [yellow tail] wording is checked against the authors' 2015 expanded-edition excerpt. No copy of the book was read."
+  },
+  "rows": [
+    {
+      "id": "b31c1l1p2",
+      "kind": "other",
+      "claim": "Red oceans are the known market space where today's industries exist. Blue oceans are untapped market space, marked by demand creation and room for highly profitable growth.",
+      "verdict": "verified",
+      "source": "https://knowledge.insead.edu/strategy/blue-ocean-strategy-primer",
+      "basis": "author-or-publisher",
+      "note": "INSEAD Knowledge primer (the authors' school): red ocean \"the known market space where all the industries currently exist\"; blue oceans \"untapped market space characterized by demand creation and opportunities for highly profitable growth\"."
+    },
+    {
+      "id": "b31c1l1p3",
+      "kind": "figure",
+      "claim": "The book opens with Cirque du Soleil, founded in 1984 by a group of street performers. It reinvented the circus as a theatrical experience.",
+      "verdict": "verified",
+      "source": "https://hbr.org/2004/10/blue-ocean-strategy",
+      "basis": "author-or-publisher",
+      "note": "HBR 2004 article by the authors: Cirque du Soleil \"Founded in 1984 by a group of street performers\". Leavy's 2005 review of the book (https://www.emerald.com/insight/content/doi/10.1108/sl.2005.26133cae.001/full/html) says the book opens with Cirque, which reinvented the circus as a theatrical experience."
+    },
+    {
+      "id": "b31c1l1p4",
+      "kind": "other",
+      "claim": "Cirque dropped animals and star performers, which cut its costs. It added artistic dance and music, which set it apart.",
+      "verdict": "verified",
+      "source": "https://knowledge.insead.edu/strategy/blue-ocean-strategy-primer",
+      "basis": "author-or-publisher",
+      "note": "INSEAD primer: Cirque \"eliminated animals and star performers from the show\", lowering cost, and added \"an all new element of artistic dance and music\"."
+    },
+    {
+      "id": "b31c1l1p5",
+      "kind": "other",
+      "claim": "That pairing is value innovation: the simultaneous pursuit of differentiation and low cost. It rejects the usual belief that a company must choose one or the other.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/value-innovation/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: \"Value Innovation is the simultaneous pursuit of differentiation and low cost\"; it rejects the belief that strategy is a choice between differentiation and low cost."
+    },
+    {
+      "id": "b31c1l1p6",
+      "kind": "other",
+      "claim": "Value to buyers is an offering's utility minus its price. Value to the company is its price minus its cost.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/value-innovation/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: \"value to buyers comes from the offering's utility minus its price\"; \"value to the company is generated from the offering's price minus its cost\"."
+    },
+    {
+      "id": "b31c1l1p7",
+      "kind": "other",
+      "claim": "The book's main diagnostic tool is the strategy canvas. Its horizontal axis lists the factors an industry competes on and invests in; its vertical axis shows the level buyers receive on each.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/strategy-canvas/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: strategy canvas is \"a central diagnostic tool and an action framework\"; horizontal axis \"the range of factors that an industry competes on and invests in\"; vertical axis \"the offering level that buyers receive across all of these key competing factors\"."
+    },
+    {
+      "id": "b31c1l1p8",
+      "kind": "other",
+      "claim": "Joining one company's scores across those factors draws its value curve. The curve shows how it performs next to the rest of its industry.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/strategy-canvas/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: value curve is the \"graphic depiction of a company's relative performance across its industry's factors of competition\"."
+    },
+    {
+      "id": "b31c1l1p9",
+      "kind": "other",
+      "claim": "The book says a good strategy shows three qualities on the canvas: focus, divergence and a compelling tagline.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/?p=266065",
+      "basis": "author-or-publisher",
+      "note": "Authors' site (\"5 Compelling Strategy Canvas Examples\"): an effective strategy shown as a value curve has focus, divergence and a compelling tagline."
+    },
+    {
+      "id": "b31c1l1p10",
+      "kind": "other",
+      "claim": "Focus means not trying to be everything to every buyer. Divergence means breaking away from the industry's standard value curve.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/?p=266065",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: focus \"helps companies avoid trying to be everything to all consumers\"; divergence \"breaking away from the industry's standard value curve\"."
+    },
+    {
+      "id": "b31c1l1p11",
+      "kind": "other",
+      "claim": "A compelling tagline is a clear, truthful message that reflects the value curve. If you cannot write one, the curve is not clear yet.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/?p=266065",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: a compelling tagline is \"a clear, truthful message that accurately reflects your strategic profile\". The second sentence is the Lesson's own gloss."
+    },
+    {
+      "id": "b31c1l2p2",
+      "kind": "other",
+      "claim": "The four actions framework breaks the trade-off between differentiation and low cost. It asks four questions, one for each action: eliminate, reduce, raise and create.",
+      "verdict": "verified",
+      "source": "https://en.wikipedia.org/wiki/Blue_Ocean_Strategy",
+      "basis": "secondary",
+      "note": "Wikipedia: \"The four actions framework aids in eliminating the trade-off between differentiation and low cost\", components eliminate, reduce, raise, create. Leavy's 2005 review names \"the four actions framework (eliminate-reduce-raise-create)\"."
+    },
+    {
+      "id": "b31c1l2p3",
+      "kind": "other",
+      "claim": "Eliminate: which factors the industry has long competed on should go? Reduce: which factors should drop well below the industry's standard?",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/errc-grid/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: \"Which factors that the industry has long competed on should be eliminated?\"; \"Which factors should be reduced well below the industry's standard?\""
+    },
+    {
+      "id": "b31c1l2p4",
+      "kind": "other",
+      "claim": "Raise: which factors should go well above the industry's standard? Create: which factors should appear that the industry has never offered?",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/errc-grid/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: \"Which factors should be raised well above the industry's standard?\"; \"Which factors should be created that the industry has never offered?\""
+    },
+    {
+      "id": "b31c1l2p5",
+      "kind": "other",
+      "claim": "Eliminating and reducing are where the cost savings come from. Raising and creating are what lift buyer value.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/value-innovation/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: \"Cost savings are made by eliminating and reducing the factors an industry competes on\"; \"Buyer value is lifted by raising and creating\"."
+    },
+    {
+      "id": "b31c1l2p6",
+      "kind": "other",
+      "claim": "The ERRC grid puts the four actions in one simple matrix. It pushes a company to work on eliminating and reducing at the same time as raising and creating.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/errc-grid/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: the ERRC grid is \"a simple matrix-like tool that drives companies to focus simultaneously on eliminating and reducing\" as well as raising and creating."
+    },
+    {
+      "id": "b31c1l2p7",
+      "kind": "other",
+      "claim": "The book's wine case is [yellow tail], from the Australian winery Casella Wines. Instead of copying rival wineries, Casella looked at beer and ready-to-drink cocktails and at people who did not drink wine.",
+      "verdict": "verified",
+      "source": "https://www.entrepreneur.com/growing-a-business/the-framework-that-transformed-the-us-wine-industry/246622",
+      "basis": "author-or-publisher",
+      "note": "Excerpt by the authors, adapted from the 2015 expanded edition: Casella Wines, an Australian winery, \"looked to beer and ready-to-drink cocktails\"; it grew the market \"by bringing in nonwine drinkers\". Leavy's 2005 review (https://www.emerald.com/insight/content/doi/10.1108/sl.2005.26133cae.001/full/html) shows the [yellow tail] ERRC grid and strategy canvas are in the first edition."
+    },
+    {
+      "id": "b31c1l2p8",
+      "kind": "other",
+      "claim": "[yellow tail] eliminated or reduced the old factors of complexity and aging. It created three new ones: easy drinking, ease of selection, and fun and adventure.",
+      "verdict": "verified",
+      "source": "https://www.entrepreneur.com/growing-a-business/the-framework-that-transformed-the-us-wine-industry/246622",
+      "basis": "author-or-publisher",
+      "note": "Authors' excerpt: \"eliminated or reduced the traditional factors of complexity and aging\"; created \"easy drinking, ease of selection and fun and adventure\"."
+    },
+    {
+      "id": "b31c1l2p9",
+      "kind": "figure",
+      "claim": "At the start it made only two wines, a Chardonnay and a Shiraz: one white and one red.",
+      "verdict": "verified",
+      "source": "https://www.entrepreneur.com/growing-a-business/the-framework-that-transformed-the-us-wine-industry/246622",
+      "basis": "author-or-publisher",
+      "note": "Authors' excerpt: \"Yellow Tail produced only two wines at the start: Chardonnay and Shiraz\"; \"just two wines, a red and a white\"."
+    },
+    {
+      "id": "b31c1l2p10",
+      "kind": "figure",
+      "claim": "It did not simply take sales from rivals; it grew the market by bringing in people who did not drink wine. Within two years it was the top imported wine in the United States.",
+      "verdict": "verified",
+      "source": "https://www.entrepreneur.com/growing-a-business/the-framework-that-transformed-the-us-wine-industry/246622",
+      "basis": "author-or-publisher",
+      "note": "Authors' excerpt: \"It didn't simply steal sales from competitors; it grew its market by bringing in nonwine drinkers\"; number-one imported wine into the United States within two years. Leavy's 2005 review gives the same two-year figure."
+    },
+    {
+      "id": "b31c1l3p2",
+      "kind": "other",
+      "claim": "The six paths framework looks across the usual boundaries of competition. The paths are industry, strategic group, buyer group, scope of product or service offering, functional-emotional orientation, and time.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/six-paths-framework/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site lists the six paths: Industry, Strategic Group, Buyer Group, Scope of Product or Service Offering, Functional-emotional Orientation, Time."
+    },
+    {
+      "id": "b31c1l3p3",
+      "kind": "other",
+      "claim": "Most companies compete inside the same boundaries as their rivals. The six paths ask you to look across each of those boundaries instead.",
+      "verdict": "verified",
+      "source": "https://en.wikipedia.org/wiki/Blue_Ocean_Strategy",
+      "basis": "secondary",
+      "note": "Wikipedia: the Six Paths Framework examines \"the six conventional boundaries of competition\". The wording of the Card is a paraphrase."
+    },
+    {
+      "id": "b31c1l3p4",
+      "kind": "other",
+      "claim": "Noncustomers come in three tiers, by their distance from the market. The first tier are soon-to-be noncustomers, who buy only out of necessity and are ready to leave.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/three-tiers-of-noncustomers/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: tiers by distance from the market; tier 1 \"soon-to-be\" noncustomers buy \"out of necessity\" and are on the edge of the market waiting to jump ship."
+    },
+    {
+      "id": "b31c1l3p5",
+      "kind": "other",
+      "claim": "The second tier are refusing noncustomers, who have seen the offering and decided against it. The third tier are unexplored noncustomers, who have never thought of it as an option.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/three-tiers-of-noncustomers/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: tier 2 \"refusing\" noncustomers have \"decided against participating\"; tier 3 \"unexplored\" noncustomers have \"never considered\" the offering as an option."
+    },
+    {
+      "id": "b31c1l3p6",
+      "kind": "other",
+      "claim": "The aim is to reach past existing demand, from customers to noncustomers. Casella did this with people who did not drink wine.",
+      "verdict": "verified",
+      "source": "https://www.emerald.com/insight/content/doi/10.1108/sl.2005.26133cae.001/full/html",
+      "basis": "secondary",
+      "note": "Leavy's 2005 review: Casella shifted focus from competitors to alternatives and from customers to noncustomers. The authors' excerpt (https://www.entrepreneur.com/growing-a-business/the-framework-that-transformed-the-us-wine-industry/246622) says it brought in nonwine drinkers."
+    },
+    {
+      "id": "b31c1l3p7",
+      "kind": "other",
+      "claim": "The buyer utility map tests whether an offering gives exceptional utility. One axis is the buyer experience cycle of six stages: purchase, delivery, use, supplements, maintenance and disposal.",
+      "verdict": "verified",
+      "source": "https://www.shortform.com/blog/?p=7833",
+      "basis": "secondary",
+      "note": "Authors' site (https://www.blueoceanstrategy.com/?p=244870) confirms the map and \"a cycle of six stages, running more or less sequentially from purchase to disposal\" but its stage labels are in an image. Shortform names the six: Purchase, Deliver, Use, Supplements, Maintenance, Disposal."
+    },
+    {
+      "id": "b31c1l3p8",
+      "kind": "figure",
+      "claim": "The other axis is six utility levers: customer productivity, simplicity, convenience, risk, fun and image, and environmental friendliness. Six stages by six levers give 36 spaces.",
+      "verdict": "verified",
+      "source": "https://blueoceanthinking.substack.com/p/blue-ocean-strategy-basics-buyer",
+      "basis": "secondary",
+      "note": "Blue Ocean Thinking (Michael Olenick) lists the six levers \"customer productivity, simplicity, convenience, risk, fun & image, and environmental friendliness\". Shortform (https://www.shortform.com/blog/?p=7833) says \"There are 36 spaces on the map\", which is also 6 x 6."
+    },
+    {
+      "id": "b31c1l3p9",
+      "kind": "other",
+      "claim": "Each space asks one question, such as: what is the biggest block to simplicity at the purchase stage? An offering stands out when it removes a block that rivals leave in place.",
+      "verdict": "softened",
+      "source": "https://www.shortform.com/blog/?p=7833",
+      "basis": "secondary",
+      "note": "Added in review. No source shows the book saying each space asks one question; Shortform describes utility blocks in spaces of the map and removing them as a blue ocean (\"there may be a blue ocean in removing these blocks\"). Card now says each space is a place to look for a block to utility, with simplicity at purchase as an illustration."
+    },
+    {
+      "id": "b31c1l4p2",
+      "kind": "other",
+      "claim": "The book builds a blue ocean idea in a fixed sequence: buyer utility, then price, then cost, then adoption. Each step asks one question about the idea.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/?p=244868",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: build the strategy in the sequence of \"buyer utility, price, cost, and adoption\"."
+    },
+    {
+      "id": "b31c1l4p3",
+      "kind": "other",
+      "claim": "Utility asks if the offering unlocks exceptional utility, a compelling reason for the mass of people to buy. Price asks if it is priced to attract the mass of target buyers.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/?p=244868",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: \"Does your offering unlock exceptional utility?\", a compelling reason for the mass of people to buy; price: \"priced to attract the mass of target buyers\"."
+    },
+    {
+      "id": "b31c1l4p4",
+      "kind": "other",
+      "claim": "Cost asks if you can make the offering at the target cost and still earn a healthy profit margin. Adoption asks what hurdles stand in the way of rolling the idea out.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/?p=244868",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: \"Can you produce your offering at the target cost and still earn a healthy profit margin?\"; \"What are the adoption hurdles in rolling out your idea?\""
+    },
+    {
+      "id": "b31c1l4p5",
+      "kind": "other",
+      "claim": "To set the price, the book uses the price corridor of the mass. Step one finds the corridor; step two picks a level inside it.",
+      "verdict": "verified",
+      "source": "https://blueoceanstrategy.com/?p=244871",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: step one \"Identify the price corridor of the mass\"; step two \"Specify a price level within the price corridor\"."
+    },
+    {
+      "id": "b31c1l4p6",
+      "kind": "other",
+      "claim": "The corridor is built from three kinds of alternative: same form; different form, same function; and different form and function, same objective.",
+      "verdict": "verified",
+      "source": "https://blueoceanstrategy.com/?p=244871",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: Same Form; Different Form, Same Function; Different Form and Function, Same Objective."
+    },
+    {
+      "id": "b31c1l4p7",
+      "kind": "other",
+      "claim": "The more protection an idea has against imitation, through patents or assets, the higher in the corridor its price can be. With uncertain protection, the book suggests the middle to lower end.",
+      "verdict": "verified",
+      "source": "https://blueoceanstrategy.com/?p=244871",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: \"The higher the level of protection against imitation, the higher the strategic price can be\"; if unsure of patent and asset protection, price \"somewhere in the middle to lower end of the corridor\"."
+    },
+    {
+      "id": "b31c1l4p8",
+      "kind": "other",
+      "claim": "Execution meets four hurdles. The cognitive hurdle is waking people up to the need for change; the others are resources, motivation and politics.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/four-hurdles-to-strategy-execution",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: four hurdles cognitive, resource, motivational, political; cognitive is \"Waking employees up to the need for a strategic shift\"."
+    },
+    {
+      "id": "b31c1l4p9",
+      "kind": "other",
+      "claim": "Tipping point leadership changes the mass by transforming the extremes. These are the people, acts and activities with a disproportionate influence on performance.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/tipping-point-leadership/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: tipping point leadership aims to \"change the mass\" by \"transforming the extremes\", \"the people, acts, and activities that exercise a disproportionate influence on performance\"."
+    },
+    {
+      "id": "b31c1l4p10",
+      "kind": "figure",
+      "claim": "The book's example is William Bratton, made New York police commissioner in 1994. Earlier, at the transit police, he had every officer, himself included, ride the subway to work.",
+      "verdict": "verified",
+      "source": "https://www.penguin.co.in/change-through-tipping-point-leadership/",
+      "basis": "author-or-publisher",
+      "note": "HBR 2003 (https://hbr.org/2003/04/tipping-point-leadership): \"In February 1994, William Bratton was appointed police commissioner of New York City.\" Penguin excerpt of the authors' Tipping Point Leadership article: he \"required all NYTP officers, himself included, to commute by subway\". Leavy's 2005 review confirms the book uses the Bratton case. Detail taken from the authors' article, not seen in the book itself."
+    },
+    {
+      "id": "b31c1l4p11",
+      "kind": "other",
+      "claim": "For the resource hurdle he put people where the crime was. Most subway crime happened at only a few stations, so he focused manpower there.",
+      "verdict": "verified",
+      "source": "https://www.penguin.co.in/change-through-tipping-point-leadership/",
+      "basis": "author-or-publisher",
+      "note": "Penguin excerpt of the authors' article: \"the majority of subway crimes occurred at only a few stations\" and Bratton \"focused manpower there\". Same caveat as b31c1l4p10."
+    },
+    {
+      "id": "b31c1l4p12",
+      "kind": "other",
+      "claim": "Fair process builds people's buy-in up front through three E's: engagement, explanation and expectation clarity. Ask for their input, explain why the decision was made, and state the new rules clearly.",
+      "verdict": "verified",
+      "source": "https://www.blueoceanstrategy.com/tools/fair-process/",
+      "basis": "author-or-publisher",
+      "note": "Authors' site: fair process \"builds execution into strategy by creating people's buy-in up front\"; engagement (soliciting input), explanation (why final decisions are made), expectation clarity (\"clearly state the new rules of the game\")."
+    }
+  ]
+}
