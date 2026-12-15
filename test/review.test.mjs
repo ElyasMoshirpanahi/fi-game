@@ -101,7 +101,7 @@ describe('Review session', () => {
 
   it('a Card with no Check is rated instead', () => {
     // s1c5 has no Check of its own in Station 1
-    const noCheck = content.station('s1').items.find((i) => i.kind === 'card' && !content.station('s1').items.some((k) => k.kind === 'check' && k.source === i.id));
+    const noCheck = content.station('s1').items.find((i) => i.kind === 'card' && !content.station('s1').items.some((k) => k.kind === 'check' && k.type !== 'guess' && k.source === i.id));
     let s = R(start(), { type: 'TOGGLE_BOOKMARK', value: { stationId: 's1', cardId: noCheck.id } }, { type: 'TICK', value: DAY + 1 }, { type: 'OPEN_REVIEW' });
     expect(s.deck[noCheck.id].check).toBeNull();
     s = R(s, { type: 'REVIEW_RATE', value: 'knew' });

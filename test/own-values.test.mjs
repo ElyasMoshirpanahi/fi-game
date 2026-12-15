@@ -188,3 +188,77 @@ describe('The F-You Money Lesson', () => {
     expect(seen).toBeGreaterThan(10);
   });
 });
+
+// Issue #63: books 3, 4, 5, 8, 9 and 11 read through. A Card gets an own line where its source works with the
+// reader's own capital or spending; books 4, 5 and 11 have none (their figures are a tenth of earnings, lab
+// experiments and company valuations, none of them a value the player holds).
+describe('Books 3, 4, 5, 8, 9 and 11', () => {
+  const dir = new URL('../content/books/v3/', import.meta.url);
+  const books = {};
+  beforeAll(() => {
+    for (const id of ['b03', 'b04', 'b05', 'b08', 'b09', 'b11']) {
+      books[id] = JSON.parse(fs.readFileSync(new URL(id + '.json', dir), 'utf8'));
+      FI.content.registerBook(books[id], id);
+    }
+  });
+  const items = (id) => books[id].circles.flatMap((c) => c.lessons.flatMap((l) => l.items.map((i) => ({ ...i, lesson: l.id }))));
+  // Walk the Lesson to the Card, then show it with the values held, in one language.
+  const cardHtml = (lesson, cardId, mine, mode = 'EN') => {
+    let s = R({ ...E.initial(), mode }, { type: 'OPEN_STATION', value: lesson });
+    let guard = 40;
+    while (s.current !== cardId && guard-- > 0) {
+      const k = FI.content.item(lesson, s.current);
+      s = R(s, s.phase === 'check' ? { type: 'ANSWER', value: k.answer } : { type: 'CONTINUE' });
+    }
+    expect(s.current, cardId).toBe(cardId);
+    return html({ ...s, mine });
+  };
+  const line = (out) => { const m = out.match(/<p class="ownline"[^>]*><span>[^<]*<\/span>([^<]*)<\/p>/); return m && m[1]; };
+  const mine = { capital: 12000, expenses: 30000 }; // no fact worked out from one equals the other
+
+  it('works out the new facts: a month at 4 percent, a third off, 1 percent, a month and six months of spending', () => {
+    expect(E.ownFacts({ mine: { capital: 12000, expenses: 30000 } })).toMatchObject({ income4: 40, thirdOff: 4000, onePct: 120, monthSpend: 2500, sixMonths: 15000 });
+    expect(E.ownFacts({ mine: { capital: 10000, expenses: 25000 } })).toMatchObject({ income4: 33, thirdOff: 3333, onePct: 100, monthSpend: 2083, sixMonths: 12500 }); // rounded to whole euros
+    expect(E.ownFacts({ mine: { capital: 12000 } }).sixMonths).toBe(undefined);
+    expect(E.ownFacts({ mine: { expenses: 30000 } }).thirdOff).toBe(undefined);
+  });
+
+  const LINES = {
+    b03c1l1p10: 'Your balance sheet starts with your €12,000, less any debts.',
+    b03c2l1p1: 'At €30,000 a year, you need €750,000 to be free. Every euro you cut from your yearly spending lowers that by 25 euros.',
+    b03c2l2p4: 'If that rate were 4 percent, your €12,000 would pay about €40 a month.',
+    b03c2l2p5: 'Your expense line sits at about €2,500 a month.',
+    b03c2l2p10: 'You spend €30,000 a year, so 25 times is €750,000.',
+    b03c2l3p11: 'Six months of your spending is about €15,000.',
+    b08c1l2p11: 'Your 25-times target is €750,000.',
+    b08c2l3p3: 'At €30,000 a year, 25 times is €750,000.',
+    b08c2l3p12: 'If your €12,000 fell by a third, you would be down about €4,000.',
+    b09c1l3p7: 'On your €12,000, a 1 percent yearly fee is about €120 in the first year.',
+  };
+
+  it('each new Card shows its own line once the values are held, and none before', () => {
+    for (const [id, text] of Object.entries(LINES)) {
+      const card = Object.values(books).flatMap((bk) => items(bk.id)).find((i) => i.id === id);
+      expect(card && card.mine, id).toBeTruthy();
+      expect(line(cardHtml(card.lesson, id, {})), id).toBe(null);
+      expect(line(cardHtml(card.lesson, id, mine)), id).toBe(text);
+      const fa = line(cardHtml(card.lesson, id, mine, 'FA'));
+      expect(fa, id).toBeTruthy();
+      expect(fa, id).not.toMatch(/[{}]|[0-9]/); // every figure filled, in Persian digits
+    }
+  });
+
+  it('only the listed Cards carry an own line, and books 4, 5 and 11 carry none', () => {
+    const got = Object.keys(books).flatMap((b) => items(b).filter((i) => i.mine).map((i) => i.id)).sort();
+    expect(got).toEqual(Object.keys(LINES).sort());
+  });
+
+  it('asks for capital at the balance sheet, spending at the monthly tabulation, and both where Bernstein asks if you will have enough', () => {
+    const after = (book, cardId) => { const l = items(book); return l[l.findIndex((i) => i.id === cardId) + 1]; };
+    expect(after('b03', 'b03c1l1p10')).toMatchObject({ kind: 'widget', widget: 'own', asks: ['capital'] });
+    expect(after('b03', 'b03c1l3p11')).toMatchObject({ kind: 'widget', widget: 'own', asks: ['expenses'] });
+    expect(after('b08', 'b08c2l3p2')).toMatchObject({ kind: 'widget', widget: 'own', asks: ['capital', 'expenses'] });
+    const asks = Object.keys(books).flatMap((b) => items(b).filter((i) => i.widget === 'own').map((i) => i.id)).sort();
+    expect(asks).toEqual(['b03c1l1w1', 'b03c1l3w1', 'b08c2l3w1']);
+  });
+});
