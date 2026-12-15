@@ -34,7 +34,7 @@
           "id": "b32c1l1",
           "title": {
             "en": "Why joints break down",
-            "fa": "چرا مفصل‌ها از کار می‌افتند"
+            "fa": "چرا مفصل‌ها فرسوده می‌شوند"
           },
           "minutes": 12,
           "items": [
@@ -44,7 +44,7 @@
               "frame": true,
               "text": {
                 "en": "This Lesson distils why the book says joints break down, which matters for a desk career meant to last decades. Pain or an injury is a matter for a doctor or physiotherapist, not for this game.",
-                "fa": "این درس خلاصهٔ این است که کتاب می‌گوید چرا مفصل‌ها از کار می‌افتند؛ موضوعی مهم برای کار پشت میزی که قرار است چند دهه دوام بیاورد. درد یا آسیب کار پزشک یا فیزیوتراپ است، نه این بازی."
+                "fa": "این درس خلاصهٔ این است که کتاب می‌گوید چرا مفصل‌ها فرسوده می‌شوند؛ موضوعی مهم برای کار پشت میزی که قرار است چند دهه دوام بیاورد. درد یا آسیب کار پزشک یا فیزیوتراپ است، نه این بازی."
               }
             },
             {
@@ -52,7 +52,7 @@
               "id": "b32c1l1p2",
               "text": {
                 "en": "The author, Hogan, is a certified personal trainer and orthopedic exercise specialist. He wrote the book after mainstream fitness advice stopped working for his own chronic aches and pains.",
-                "fa": "Scott H. Hogan مربی شخصی و متخصص ورزش اصلاحی ارتوپدی با مدرک رسمی است. او کتاب را زمانی نوشت که توصیه‌های رایج تناسب اندام دیگر برای دردهای مزمن خودش کاری نمی‌کرد."
+                "fa": "Scott H. Hogan مربی شخصی و متخصص ورزش ارتوپدی با مدرک رسمی است. او کتاب را زمانی نوشت که توصیه‌های رایج تناسب اندام دیگر برای دردهای مزمن خودش کاری نمی‌کرد."
               }
             },
             {
@@ -60,7 +60,7 @@
               "id": "b32c1l1p3",
               "text": {
                 "en": "He self-published the book in 2021, citing nearly 300 peer-reviewed articles. Part 1 explains why joints break down; Part 2 is a corrective training program.",
-                "fa": "او کتاب را در سال ۲۰۲۱ خودش منتشر کرد و به نزدیک ۳۰۰ مقالهٔ داوری‌شده ارجاع داد. بخش اول توضیح می‌دهد چرا مفصل‌ها از کار می‌افتند و بخش دوم یک برنامهٔ تمرینی اصلاحی است."
+                "fa": "او کتاب را در سال ۲۰۲۱ خودش منتشر کرد و به نزدیک ۳۰۰ مقالهٔ داوری‌شده ارجاع داد. بخش اول توضیح می‌دهد چرا مفصل‌ها فرسوده می‌شوند و بخش دوم یک برنامهٔ تمرینی اصلاحی است."
               }
             },
             {
@@ -83,7 +83,7 @@
                 },
                 {
                   "en": "Why joints break down",
-                  "fa": "چرا مفصل‌ها از کار می‌افتند"
+                  "fa": "چرا مفصل‌ها فرسوده می‌شوند"
                 },
                 {
                   "en": "How to train for a race",
@@ -104,8 +104,8 @@
               "kind": "card",
               "id": "b32c1l1p5",
               "text": {
-                "en": "Part of the science agrees. A 2014 review of 25 trials found that strength training cut sports injuries to less than a third, while stretching showed no clear benefit.",
-                "fa": "بخشی از علم با این موافق است. یک مرور در سال ۲۰۱۴ روی ۲۵ کارآزمایی نشان داد تمرین قدرتی آسیب‌های ورزشی را به کمتر از یک‌سوم رساند، اما کشش فایدهٔ روشنی نشان نداد."
+                "en": "For sports injuries, part of the science points the same way. A 2014 review of 25 trials found that strength training cut sports injuries to less than a third, while stretching showed no clear benefit.",
+                "fa": "دربارهٔ آسیب‌های ورزشی، بخشی از علم در همین جهت است. یک مرور در سال ۲۰۱۴ روی ۲۵ کارآزمایی نشان داد تمرین قدرتی آسیب‌های ورزشی را به کمتر از یک‌سوم رساند، اما کشش فایدهٔ روشنی نشان نداد."
               }
             },
             {
@@ -127,8 +127,8 @@
               "kind": "card",
               "id": "b32c1l1p6",
               "text": {
-                "en": "The book cites a 15-year study of US adults aged 65 and over. Those who did strength training had 46 percent lower odds of dying in that time, which shows a link, not proof of cause.",
-                "fa": "کتاب به پژوهشی ۱۵ ساله روی آمریکایی‌های ۶۵ سال به بالا اشاره می‌کند. کسانی که تمرین قدرتی می‌کردند در آن دوره ۴۶ درصد احتمال کمتری برای مرگ داشتند؛ این یک همبستگی است، نه اثبات علت."
+                "en": "The book cites a 15-year study of US adults aged 65 and over: those who did strength training had lower odds of dying, even after other health habits were counted. That shows a link, not proof of cause.",
+                "fa": "کتاب به پژوهشی ۱۵ ساله روی آمریکایی‌های ۶۵ سال به بالا اشاره می‌کند: کسانی که تمرین قدرتی می‌کردند، حتی پس از در نظر گرفتن دیگر عادت‌های سلامت، احتمال کمتری برای مرگ داشتند. این یک همبستگی است، نه اثبات علت."
               }
             },
             {
@@ -180,8 +180,8 @@
               "kind": "card",
               "id": "b32c1l1p9",
               "text": {
-                "en": "Muscle imbalance, the book says, comes when the small stabilising muscles around a joint are neglected. It argues this changes how joints move and leads to compensation, pain and injury.",
-                "fa": "به گفتهٔ کتاب، عدم تعادل عضلانی وقتی پیش می‌آید که عضلات کوچک تثبیت‌کنندهٔ اطراف مفصل نادیده گرفته شوند. استدلال کتاب این است که این کار حرکت مفصل را تغییر می‌دهد و به جبران، درد و آسیب می‌رسد."
+                "en": "The book argues that neglected small stabilising muscles around a joint cause muscle imbalance, changing how it moves and leading to compensation, pain and injury. This is the book's model, not a proven finding.",
+                "fa": "به گفتهٔ کتاب، نادیده گرفتن عضلات کوچک تثبیت‌کنندهٔ اطراف مفصل به عدم تعادل عضلانی می‌رسد که حرکت مفصل را تغییر می‌دهد و به جبران، درد و آسیب می‌انجامد. این مدل کتاب است، نه یافته‌ای که پژوهش‌ها تأیید کرده باشند."
               }
             },
             {
@@ -276,7 +276,7 @@
               "id": "b32c1l2p2",
               "text": {
                 "en": "The book says pain is not without value: it guides you back to health. It gives pain two roles, communication and protection.",
-                "fa": "کتاب می‌گوید درد بی‌ارزش نیست و تو را به سلامت برمی‌گرداند. کتاب برای درد دو نقش قائل است: خبر دادن و محافظت."
+                "fa": "کتاب می‌گوید درد بی‌ارزش نیست و راه بازگشت به سلامت را نشانت می‌دهد. کتاب برای درد دو نقش قائل است: خبر دادن و محافظت."
               }
             },
             {
@@ -314,8 +314,8 @@
               "kind": "card",
               "id": "b32c1l2p5",
               "text": {
-                "en": "Research backs the idea. A 2011 review in the journal Pain describes central sensitization as a prolonged but reversible increase in how strongly pain pathways respond.",
-                "fa": "پژوهش این ایده را تأیید می‌کند. مروری در سال ۲۰۱۱ در مجلهٔ Pain حساس‌شدن مرکزی (central sensitization) را افزایشی طولانی اما برگشت‌پذیر در شدت پاسخ مسیرهای درد توصیف می‌کند."
+                "en": "Research describes the same process. A 2011 review in the journal Pain describes central sensitization as a prolonged but reversible increase in how strongly pain pathways respond.",
+                "fa": "پژوهش هم همین فرایند را شرح می‌دهد. مروری در سال ۲۰۱۱ در مجلهٔ Pain حساس‌شدن مرکزی (central sensitization) را افزایشی طولانی اما برگشت‌پذیر در شدت پاسخ مسیرهای درد توصیف می‌کند."
               }
             },
             {
@@ -328,7 +328,7 @@
                 "fa": "مرور سال ۲۰۱۱ حساس‌شدن مرکزی را چگونه توصیف می‌کند؟"
               },
               "fare": {
-                "en": "In the journal Pain, the louder pain signal is called what?",
+                "en": "In the journal Pain, how is the louder pain signal described?",
                 "fa": "در مجلهٔ Pain، بلندتر شدن پیام درد چگونه توصیف شده است؟"
               },
               "options": [
@@ -367,8 +367,8 @@
               "kind": "card",
               "id": "b32c1l2p8",
               "text": {
-                "en": "The NHS still lists PRICE (protection, rest, ice, compression, elevation) and ibuprofen for sprains in the first days. Advice differs, which is why a doctor or physiotherapist decides.",
-                "fa": "NHS هنوز برای پیچ‌خوردگی در روزهای نخست PRICE (محافظت، استراحت، یخ، فشرده‌سازی، بالا نگه داشتن) و ibuprofen را توصیه می‌کند. توصیه‌ها با هم فرق دارند و برای همین تصمیم با پزشک یا فیزیوتراپ است."
+                "en": "The NHS still lists PRICE (protection, rest, ice, compression, elevation) for a new sprain, and painkillers if needed. Advice differs, which is why a doctor or physiotherapist decides.",
+                "fa": "NHS هنوز برای پیچ‌خوردگی تازه PRICE (محافظت، استراحت، یخ، فشرده‌سازی، بالا نگه داشتن) و در صورت نیاز مسکن را توصیه می‌کند. توصیه‌ها با هم فرق دارند و برای همین تصمیم با پزشک یا فیزیوتراپ است."
               }
             },
             {
@@ -398,8 +398,8 @@
               "kind": "card",
               "id": "b32c1l2p10",
               "text": {
-                "en": "Tendinopathy is the term clinicians now prefer to tendinitis. A 2002 BMJ paper said classic inflammatory cells are usually absent in painful overuse tendons.",
-                "fa": "درمانگران امروز واژهٔ tendinopathy را به tendinitis ترجیح می‌دهند. مقاله‌ای در سال ۲۰۰۲ در BMJ گفت در تاندون‌های دردناکِ ناشی از استفادهٔ بیش از حد، سلول‌های التهابی معمولاً دیده نمی‌شوند."
+                "en": "Many experts prefer the term tendinopathy to tendinitis. A 2002 BMJ paper said classic inflammatory cells are usually absent in painful overuse tendons.",
+                "fa": "بسیاری از متخصصان واژهٔ tendinopathy را به tendinitis ترجیح می‌دهند. مقاله‌ای در سال ۲۰۰۲ در BMJ گفت در تاندون‌های دردناکِ ناشی از استفادهٔ بیش از حد، سلول‌های التهابی معمولاً دیده نمی‌شوند."
               }
             },
             {
@@ -436,7 +436,7 @@
               "id": "b32c1l2p11",
               "text": {
                 "en": "The book reports that corticosteroid injections for tendon pain bring short-term relief but poor long-term tendon health. A 2010 Lancet review found the early pain relief reversed later in many trials.",
-                "fa": "کتاب می‌گوید تزریق کورتیکواستروئید برای درد تاندون آرامش کوتاه‌مدت می‌آورد اما سلامت بلندمدت تاندون را ضعیف می‌کند. مروری در سال ۲۰۱۰ در Lancet نشان داد در بسیاری از کارآزمایی‌ها این آرامش اولیه بعداً برعکس شد."
+                "fa": "کتاب می‌گوید تزریق کورتیکواستروئید برای درد تاندون آرامش کوتاه‌مدت می‌آورد اما در بلندمدت با سلامت ضعیف تاندون همراه است. مروری در سال ۲۰۱۰ در Lancet نشان داد در بسیاری از کارآزمایی‌ها این آرامش اولیه بعداً برعکس شد."
               }
             },
             {
@@ -653,8 +653,8 @@
               "kind": "card",
               "id": "b32c1l3p12",
               "text": {
-                "en": "Read the book with care. One reader who checked its sources on anti-inflammatories found opinion articles rather than experiments, and the author founded SaltWrap, which sells supplements.",
-                "fa": "کتاب را با دقت بخوان. خواننده‌ای که منابع آن دربارهٔ داروهای ضدالتهاب را بررسی کرد به جای آزمایش، مقاله‌های نظری پیدا کرد؛ و نویسنده بنیان‌گذار SaltWrap است که مکمل می‌فروشد."
+                "en": "Read the book with care. One reader who checked its sources on anti-inflammatories found opinion articles rather than experiments, and the author also runs a company that sells supplements.",
+                "fa": "کتاب را با دقت بخوان. خواننده‌ای که منابع آن دربارهٔ داروهای ضدالتهاب را بررسی کرد به جای آزمایش، مقاله‌های نظری پیدا کرد؛ و نویسنده شرکتی هم دارد که مکمل می‌فروشد."
               }
             },
             {

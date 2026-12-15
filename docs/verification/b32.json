@@ -42,7 +42,7 @@
     {
       "id": "b32c1l1p5",
       "kind": "figure",
-      "claim": "Part of the science agrees. A 2014 review of 25 trials found that strength training cut sports injuries to less than a third, while stretching showed no clear benefit.",
+      "claim": "For sports injuries, part of the science points the same way. A 2014 review of 25 trials found that strength training cut sports injuries to less than a third, while stretching showed no clear benefit.",
       "verdict": "verified",
       "source": "https://pubmed.ncbi.nlm.nih.gov/24100287/",
       "basis": "secondary",
@@ -53,11 +53,11 @@
     {
       "id": "b32c1l1p6",
       "kind": "figure",
-      "claim": "The book cites a 15-year study of US adults aged 65 and over. Those who did strength training had 46 percent lower odds of dying in that time, which shows a link, not proof of cause.",
+      "claim": "The book cites a 15-year study of US adults aged 65 and over: those who did strength training had lower odds of dying, even after other health habits were counted. That shows a link, not proof of cause.",
       "verdict": "verified",
       "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=1",
       "basis": "secondary",
-      "note": "Book (1st-edition highlights): people aged 65 or older tracked over 15 years; \"those who lifted weights had a 46% lower death rate\". The Card uses the study's own wording (odds), not the book's (\"death rate\").",
+      "note": "Book (1st-edition highlights): people aged 65 or older tracked over 15 years; \"those who lifted weights had a 46% lower death rate\". The Card uses the study's own wording (odds), not the book's (\"death rate\"). Review fix: the abstract gives \"46% lower odds\" next to an adjusted odds ratio of 0.64 (about 36% lower odds), so the Card gives no figure.",
       "medical_source": "https://pubmed.ncbi.nlm.nih.gov/26921660/",
       "medical_note": "MEDICAL. Kraschnewski et al., Prev Med 2016;87:121-7, \"A 15year cohort study of US older adults\", age 65 and older, N=30,162: guideline-concordant strength training had \"46% lower odds of all-cause mortality\". Observational: the Card says it shows a link, not cause. (abstract read through the NCBI E-utilities efetch API for this PMID, since the PubMed page itself served a browser check)"
     },
@@ -86,7 +86,7 @@
     {
       "id": "b32c1l1p9",
       "kind": "other",
-      "claim": "Muscle imbalance, the book says, comes when the small stabilising muscles around a joint are neglected. It argues this changes how joints move and leads to compensation, pain and injury.",
+      "claim": "The book argues that neglected small stabilising muscles around a joint cause muscle imbalance, changing how it moves and leading to compensation, pain and injury. This is the book's model, not a proven finding.",
       "verdict": "verified",
       "source": "https://www.goodreads.com/notes/59121046-built-from-broken/180266094-omar-segura?page=1",
       "basis": "secondary",
@@ -163,7 +163,7 @@
     {
       "id": "b32c1l2p5",
       "kind": "quote",
-      "claim": "Research backs the idea. A 2011 review in the journal Pain describes central sensitization as a prolonged but reversible increase in how strongly pain pathways respond.",
+      "claim": "Research describes the same process. A 2011 review in the journal Pain describes central sensitization as a prolonged but reversible increase in how strongly pain pathways respond.",
       "verdict": "verified",
       "source": "https://pubmed.ncbi.nlm.nih.gov/20961685/",
       "basis": "secondary",
@@ -196,11 +196,11 @@
     {
       "id": "b32c1l2p8",
       "kind": "other",
-      "claim": "The NHS still lists PRICE (protection, rest, ice, compression, elevation) and ibuprofen for sprains in the first days. Advice differs, which is why a doctor or physiotherapist decides.",
+      "claim": "The NHS still lists PRICE (protection, rest, ice, compression, elevation) for a new sprain, and painkillers if needed. Advice differs, which is why a doctor or physiotherapist decides.",
       "verdict": "verified",
       "source": "https://www.nhs.uk/conditions/sprains-and-strains/",
       "basis": "secondary",
-      "note": "MEDICAL. NHS: \"follow the 5 steps known as PRICE therapy\" (protection, rest, ice, compression, elevation) for the first 2 to 3 days; ibuprofen gel, mousse or spray, or tablets if needed. The Card says \"the first days\" and gives no duration.",
+      "note": "MEDICAL. NHS: \"follow the 5 steps known as PRICE therapy\" (protection, rest, ice, compression, elevation) for the first 2 to 3 days; ibuprofen gel, mousse or spray, or tablets if needed. The Card says \"the first days\" and gives no duration. Review fix: the Card names no drug and no time window; it says painkillers if needed, as the NHS page does.",
       "medical_source": "https://www.nhs.uk/conditions/sprains-and-strains/",
       "medical_note": "NHS."
     },
@@ -218,7 +218,7 @@
     {
       "id": "b32c1l2p10",
       "kind": "quote",
-      "claim": "Tendinopathy is the term clinicians now prefer to tendinitis. A 2002 BMJ paper said classic inflammatory cells are usually absent in painful overuse tendons.",
+      "claim": "Many experts prefer the term tendinopathy to tendinitis. A 2002 BMJ paper said classic inflammatory cells are usually absent in painful overuse tendons.",
       "verdict": "verified",
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1122566/",
       "basis": "secondary",
@@ -350,11 +350,11 @@
     {
       "id": "b32c1l3p12",
       "kind": "other",
-      "claim": "Read the book with care. One reader who checked its sources on anti-inflammatories found opinion articles rather than experiments, and the author founded SaltWrap, which sells supplements.",
+      "claim": "Read the book with care. One reader who checked its sources on anti-inflammatories found opinion articles rather than experiments, and the author also runs a company that sells supplements.",
       "verdict": "verified",
       "source": "https://www.goodreads.com/book/show/59121046-built-from-broken",
       "basis": "secondary",
-      "note": "A reader review on the Goodreads page (switched to three stars): \"a review of his sources on just one topic (use of anti-inflammatories after an injury) showed that he was just citing opinion articles without real experiments or data.\" IndieReader (https://indiereader.com/book_review/built-from-broken/): Hogan is \"founder of Saltwrap.com\"; https://saltwrap.com/ sells supplements (collagen and joint products listed on its home page).",
+      "note": "A reader review on the Goodreads page (switched to three stars): \"a review of his sources on just one topic (use of anti-inflammatories after an injury) showed that he was just citing opinion articles without real experiments or data.\" IndieReader (https://indiereader.com/book_review/built-from-broken/): Hogan is \"founder of Saltwrap.com\"; https://saltwrap.com/ sells supplements (collagen and joint products listed on its home page). Review fix: the company is not named, so the Card is no advertisement; saltwrap.com sells collagen and joint supplements (checked).",
       "medical_source": null,
       "medical_note": "Not a health claim; a note on how to read the book. No product is named or advised."
     }

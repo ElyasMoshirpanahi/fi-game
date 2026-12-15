@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadModules } from './load.mjs';
 import { reducer, fakeStorage, ADDED_BOOKS } from './helpers.mjs';
-import { validateBook } from '../scripts/validate-book-v3.mjs';
+import { validateBook, STAGES } from '../scripts/validate-book-v3.mjs';
 
 // Issue #62: a new topic "Body and mind" (stage 7) with Built From Broken (b32). Picked in onboarding it comes first;
 // otherwise b32 is the last book on the Path. Inside its Lessons the bottom line says the content is not medical advice.
@@ -48,7 +48,7 @@ describe('The topic "Body and mind"', () => {
   it('the onboarding screen lists six topics, "Body and mind" among them', () => {
     const s = E.initial();
     const out = html(s);
-    expect((out.match(/ONBOARD_LIKE/g) || []).length).toBe(6);
+    expect((out.match(/ONBOARD_LIKE/g) || []).length).toBe(Object.keys(E.TOPICS).length);
     expect(out).toContain('Body and mind');
     expect(html({ ...s, mode: 'FA' })).toContain('بدن و ذهن');
   });
@@ -56,6 +56,10 @@ describe('The topic "Body and mind"', () => {
   it('the Library filter offers stage 7', () => {
     const out = html({ ...say(null, []), screen: 'tools', stationId: 's6' });
     expect(out).toContain('&quot;UI_STAGE&quot;,&quot;value&quot;:&quot;7&quot;');
+  });
+
+  it('the validator and the Library know the same stages as the onboarding topics', () => {
+    expect(STAGES).toEqual(Object.keys(E.TOPICS).map(Number));
   });
 
   it('the validator takes stage 7', () => {
@@ -118,9 +122,11 @@ describe('Built From Broken on the Path', () => {
 describe('Health lint: no Card of b32 gives a dose, a load or a plan', () => {
   // The stricter source rule of issue #62: no dose, load or treatment plan. Pattern-level; the facts reviewer reads the rest.
   const DOSE = /\b\d+\s*(mg|g|grams?|kg|lbs?|pounds?|iu|ml|sets?|reps?|repetitions?|seconds?|minutes?|hours?|times (a|per) (day|week))\b|\b(per|a|each) (day|week)\b.*\b(do|take|perform)\b|\b(you should|do this|take \d|try this)\b/i;
-  it('no English Card text matches a dose, load or instruction pattern', () => {
+  const FA_DOSE = /[0-9۰-۹]+\s*(میلی‌گرم|گرم|کیلو|ست|تکرار|ثانیه|دقیقه|ساعت|بار در (روز|هفته))/;
+  it('no Card or Check, in English or Persian, matches a dose, load or instruction pattern', () => {
     const items = book('b32').circles.flatMap((c) => c.lessons.flatMap((l) => l.items));
-    const hits = items.filter((i) => i.kind === 'card' && DOSE.test(i.text.en)).map((i) => `${i.id}: ${i.text.en}`);
+    const texts = (i) => [i.text, i.prompt, i.fare, ...(i.options || [])].filter(Boolean);
+    const hits = items.flatMap((i) => texts(i).filter((t) => DOSE.test(t.en) || FA_DOSE.test(t.fa)).map((t) => `${i.id}: ${t.en} | ${t.fa}`));
     expect(hits, hits.join('\n')).toEqual([]);
   });
 });

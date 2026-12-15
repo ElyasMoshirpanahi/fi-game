@@ -71,7 +71,7 @@ for (const [tag, w, h] of [['small', 360, 640], ['tall', 390, 844]]) {
     await b.js(`find('SET_MODE', '${mode}').click(); await wait(300); return 1;`);
     // Issue #62: the onboarding screen, now with six topics, fits the phone: every topic and the button are on screen, nothing sideways.
     const onb = await b.js(`const p = q('.onboardwall'); if (!p) return ['no onboarding screen']; const bad = []; const likes = qa('.onboardwall [data-action]').filter((x) => JSON.parse(x.getAttribute('data-action')).type === 'ONBOARD_LIKE');
-      if (likes.length !== 6) bad.push(likes.length + ' topics, not 6');
+      const want = Object.keys(FI.engine.TOPICS).length; if (likes.length !== want) bad.push(likes.length + ' topics, not ' + want);
       for (const el of [...likes, qa('.onboardwall .btn.primary')[0]]) { if (!el) { bad.push('no Show my Path button'); continue; } el.scrollIntoView({ block: 'nearest' }); await wait(20); const r = el.getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1) bad.push('off screen: ' + el.textContent.trim()); if (r.height < 40) bad.push('too small: ' + el.textContent.trim()); }
       if (document.documentElement.scrollWidth > innerWidth || p.scrollWidth > p.clientWidth + 1) bad.push('wider than the screen');
       return bad;`);

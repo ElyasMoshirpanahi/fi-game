@@ -30,7 +30,7 @@ const H = `
   const act = (type, value) => qa('[data-action]').find((x) => { const a = JSON.parse(x.getAttribute('data-action')); return a.type === type && (value === undefined || JSON.stringify(a.value) === JSON.stringify(value)) && x.getBoundingClientRect().width > 0 && !x.disabled; });
   const acts = (type) => qa('[data-action]').filter((x) => JSON.parse(x.getAttribute('data-action')).type === type && x.getBoundingClientRect().width > 0 && !x.disabled);
   const disc = () => norm(q('.disc').innerText);
-  const onbFits = () => { const likes = acts('ONBOARD_LIKE'); const p = q('.onboardwall'); const off = [...likes, q('.onboardwall .btn.primary')].filter((el) => { el.scrollIntoView({ block: 'nearest' }); const r = el.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1; }).length; return { topics: likes.length, labels: likes.map((x) => norm(x.innerText)), off, fits: fits() && p.scrollWidth <= p.clientWidth + 1 }; };
+  const onbFits = () => { const likes = acts('ONBOARD_LIKE'); const p = q('.onboardwall'); const off = [...likes, q('.onboardwall .btn.primary')].filter((el) => { el.scrollIntoView({ block: 'nearest' }); const r = el.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1; }).length; return { topics: likes.length, want: Object.keys(FI.engine.TOPICS).length, labels: likes.map((x) => norm(x.innerText)), off, fits: fits() && p.scrollWidth <= p.clientWidth + 1 }; };
   const fits = () => document.documentElement.scrollWidth <= document.documentElement.clientWidth;
   const norm = (x) => String(x).replace(/\\s+/g, ' ').trim();
   // The Check on screen, found by its prompt in either language.
@@ -106,7 +106,7 @@ const made = await rec.finish(file);
 // The run also fails when what it shows is not so.
 const HEALTH = { en: 'Educational, not medical advice', fa: 'آموزشی است، نه توصیه پزشکی' };
 const MONEY = { en: 'Educational, not investment advice', fa: 'آموزشی است، نه توصیه خرید' };
-for (const k of ['onbEN', 'onbFA']) { const f = facts[k] || {}; if (f.topics !== 6 || f.off !== 0 || !f.fits) log.push(k + ': onboarding does not show six topics on the phone'); }
+for (const k of ['onbEN', 'onbFA']) { const f = facts[k] || {}; if (f.topics !== 6 || f.topics !== f.want || f.off !== 0 || !f.fits) log.push(k + ': onboarding does not show six topics on the phone'); }
 if (!(facts.onbEN && facts.onbEN.labels.includes('Body and mind'))) log.push('no "Body and mind" in English');
 if (!(facts.onbFA && facts.onbFA.labels.includes('بدن و ذهن') && facts.onbFA.dir === 'rtl')) log.push('no "Body and mind" in Persian');
 const p = facts.path || {};
