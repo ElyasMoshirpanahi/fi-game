@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { loadModules } from './load.mjs';
 import { reducer, fakeStorage } from './helpers.mjs';
 
-// Spec 14, release 1 (issue #31): the Combo pays, a Lesson ends on a scoreboard, a chest and an onward screen,
+// Spec 14, release 1 (issue #31): the Combo pays, a Lesson ends on a scoreboard, a Pick and an onward screen,
 // and Continue offers a due Review first. Driven by the actions a tap sends; days move with TICK.
 let FI, R, root;
 const q = (action) => JSON.stringify(action).replace(/"/g, '&quot;');
@@ -97,57 +97,54 @@ describe('The summary of a passed Lesson', () => {
   });
 });
 
-describe('The chest', () => {
-  it('is gold after a clean Lesson: pays inside its range and always gives a shard', () => {
+describe('The Pick', () => {
+  it('after a clean Lesson pays 25 Coins when the player picks Coins, and no shard with them', () => {
     const base = pass(FI.engine.initial(), 's1');
-    const [lo, hi] = FI.engine.CHEST.gold;
-    expect(base.end.chest).toMatchObject({ gold: true, lo, hi, open: false });
-    const low = R(base, cont, { type: 'OPEN_CHEST', value: 0 });
-    const high = R(base, cont, { type: 'OPEN_CHEST', value: 0.9999 });
-    expect(low.coins - base.coins).toBe(lo);
-    expect(high.coins - base.coins).toBe(hi);
-    expect(low.end.chest).toMatchObject({ open: true, won: lo });
-    expect(low.shards).toBe(1);
-    expect(low.events).toEqual(expect.arrayContaining(['chest', 'shard', 'coin']));
+    expect(base.end.pick).toEqual({ clean: true, taken: null });
+    const s = R(base, cont, { type: 'TAKE_PICK', value: 'coins' });
+    expect(s.coins - base.coins).toBe(25);
+    expect(s.end.pick).toEqual({ clean: true, taken: { kind: 'coins', n: 25 } });
+    expect(s.shards).toBe(0);
+    expect(s.events).toEqual(expect.arrayContaining(['chest', 'coin']));
   });
 
-  it('is plain after a Lesson with a miss: a smaller range and no shard', () => {
+  it('after a Lesson with a miss pays 15 Coins', () => {
     const base = pass(FI.engine.initial(), 's1', { miss: 1 });
-    const [lo, hi] = FI.engine.CHEST.plain;
-    expect(base.end.chest).toMatchObject({ gold: false, lo, hi });
-    const s = R(base, cont, { type: 'OPEN_CHEST', value: 0.5 });
-    expect(s.coins - base.coins).toBeGreaterThanOrEqual(lo);
-    expect(s.coins - base.coins).toBeLessThanOrEqual(hi);
+    expect(base.end.pick).toEqual({ clean: false, taken: null });
+    const s = R(base, cont, { type: 'TAKE_PICK', value: 'coins' });
+    expect(s.coins - base.coins).toBe(15);
     expect(s.shards).toBe(0);
   });
 
-  it('opens once', () => {
-    const once = R(pass(FI.engine.initial(), 's1'), cont, { type: 'OPEN_CHEST', value: 0.5 });
-    const twice = R(once, { type: 'OPEN_CHEST', value: 0.5 });
-    expect(twice.coins).toBe(once.coins);
-    expect(twice.shards).toBe(1);
+  it('cannot be taken from the scoreboard, and is taken once', () => {
+    const base = pass(FI.engine.initial(), 's1');
+    expect(R(base, { type: 'TAKE_PICK', value: 'coins' }).coins).toBe(base.coins);
+    const once = R(base, cont, { type: 'TAKE_PICK', value: 'coins' });
+    expect(R(once, { type: 'TAKE_PICK', value: 'coins' }).coins).toBe(once.coins);
   });
 
-  it('is not lost when the player leaves before opening it', () => {
+  it('is not lost when the player leaves before taking it', () => {
     const base = pass(FI.engine.initial(), 's1');
     const s = R(base, { type: 'BACK_TO_PATH' });
-    expect(s.coins - base.coins).toBe(FI.engine.CHEST.gold[0]);
-    expect(s.shards).toBe(1);
+    expect(s.coins - base.coins).toBe(25);
     expect(s.owed).toBeNull();
   });
 
-  it('is not lost on a reload before opening it', () => {
+  it('is not lost on a reload before taking it, and is not paid twice', () => {
     const base = pass(FI.engine.initial(), 's1');
     const storage = fakeStorage();
     FI.store.save(storage, base);
-    const s = R(FI.engine.initial(), { type: 'HYDRATE', value: FI.store.load(storage) });
-    expect(s.coins - base.coins).toBe(FI.engine.CHEST.gold[0]);
+    let s = R(FI.engine.initial(), { type: 'HYDRATE', value: FI.store.load(storage) });
+    expect(s.coins).toBe(base.coins);
+    expect(s.end.step).toBe('pick');
+    s = R(s, { type: 'TAKE_PICK', value: 'coins' });
+    expect(s.coins - base.coins).toBe(25);
     expect(s.owed).toBeNull();
     expect(R(s, { type: 'HYDRATE', value: FI.store.durable(s) }).coins).toBe(s.coins);
   });
 
-  it('a replayed Lesson gives no chest, no Coins and no shard', () => {
-    let s = R(pass(FI.engine.initial(), 's1'), cont, { type: 'OPEN_CHEST', value: 0 }, cont, cont, cont);
+  it('a replayed Lesson gives no Pick, no Coins and no shard', () => {
+    let s = R(pass(FI.engine.initial(), 's1'), cont, { type: 'TAKE_PICK', value: 'coins' }, cont, cont, cont);
     expect(s.screen).toBe('path');
     const before = { coins: s.coins, shards: s.shards, xp: s.xp };
     s = pass(s, 's1');
@@ -159,11 +156,11 @@ describe('The chest', () => {
 });
 
 describe('The screens at the end of a Lesson', () => {
-  it('go scoreboard, chest, streak (first Lesson of the day), onward, Path with one tap each', () => {
+  it('go scoreboard, Pick, streak (first Lesson of the day), onward, Path with one tap each', () => {
     let s = pass(FI.engine.initial(), 's1');
     expect(s.end.step).toBe('score');
-    s = R(s, cont); expect(s.end.step).toBe('chest');
-    s = R(s, { type: 'OPEN_CHEST', value: 0.3 }); expect(s.end.step).toBe('chest');
+    s = R(s, cont); expect(s.end.step).toBe('pick');
+    s = R(s, { type: 'TAKE_PICK', value: 'coins' }); expect(s.end.step).toBe('pick');
     s = R(s, cont); expect(s.end.step).toBe('streak');
     s = R(s, cont); expect(s.end.step).toBe('onward');
     s = R(s, cont); expect(s.screen).toBe('path');
@@ -181,22 +178,23 @@ describe('The screens at the end of a Lesson', () => {
     expect(out).toContain(q(cont));
   });
 
-  it('the chest screen shows the range before it is opened and the amount after', () => {
+  it('the Pick screen shows one card for each reward, and what was taken after', () => {
     let s = R(pass(FI.engine.initial(), 's1'), cont);
-    const [lo, hi] = FI.engine.CHEST.gold;
     let out = html(s);
-    expect(out).toContain('class="chest gold"');
-    expect(out).toContain(`${lo}`); expect(out).toContain(`${hi}`);
-    expect(out).toContain('"type":"OPEN_CHEST"'.replace(/"/g, '&quot;'));
-    s = R(s, { type: 'OPEN_CHEST', value: 0 });
+    expect(out).toContain('Pick one');
+    for (const value of ['coins', 'discount', 'shard']) expect(out).toContain(q({ type: 'TAKE_PICK', value }));
+    expect(out).toContain('25 Coins');
+    expect(out).toContain('35% off');
+    expect(out).not.toContain(q(cont)); // the way on is to pick
+    s = R(s, { type: 'TAKE_PICK', value: 'coins' });
     out = html(s);
-    expect(out).toContain(`+<span class="cn">${lo}</span>`);
-    expect(out).toContain('class="shardwon"');
+    expect(out).toContain('+<span class="cn">25</span>');
+    expect(out).not.toContain('TAKE_PICK');
     expect(out).toContain(q(cont));
   });
 
   it('the onward screen names the missed Card, says when it returns and starts the next Lesson', () => {
-    let s = R(pass(FI.engine.initial(), 's1', { miss: 1 }), cont, { type: 'OPEN_CHEST', value: 0 }, cont, cont);
+    let s = R(pass(FI.engine.initial(), 's1', { miss: 1 }), cont, { type: 'TAKE_PICK', value: 'coins' }, cont, cont);
     const out = html(s);
     expect(out).toContain('class="onward"');
     expect(out).toContain('class="missedlist"');
@@ -209,7 +207,7 @@ describe('The screens at the end of a Lesson', () => {
     const s = pass(R(FI.engine.initial(), { type: 'SET_MODE', value: 'FA' }), 's1', { at: 0 });
     const out = html(s);
     expect(out).toContain('۱۰۰');
-    expect(html(R(s, cont))).toContain('class="chest gold"');
+    expect(html(R(s, cont))).toContain('۲۵ سکه');
   });
 });
 
@@ -244,7 +242,7 @@ describe('Saved progress', () => {
   });
 
   it('a backup carries Coins earned and shards', () => {
-    const s = R(pass(FI.engine.initial(), 's1'), cont, { type: 'OPEN_CHEST', value: 0.5 });
+    const s = R(pass(FI.engine.initial(), 's1'), cont, { type: 'TAKE_PICK', value: 'shard' });
     const back = FI.store.parseBackup(FI.store.backup(s, '2026-11-13'));
     expect(back.ok).toBe(true);
     const r = R(FI.engine.initial(), { type: 'RESTORE', value: back.data });
