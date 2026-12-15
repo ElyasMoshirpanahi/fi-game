@@ -950,6 +950,9 @@ FI.content = (() => {
           prompt: T('You put €100 a month into a fund that earns 5 percent a year. Set how much there is every 5 years, up to 30.', 'ماهی ۱۰۰ یورو در صندوقی می‌گذاری که سالی ۵ درصد بازده دارد. برای هر ۵ سال، تا ۳۰ سال، نشان بده چقدر جمع شده.'),
           xs: [0, 5, 10, 15, 20, 25, 30], max: 100000, tolerance: 0.25, unit: T('€{n}', '{n} یورو'),
           explain: T('After 30 years it is about €83k, and €36k of it is what you paid in. The last ten years add more than the first twenty.', 'بعد از ۳۰ سال حدود ۸۳ هزار یورو است و ۳۶ هزارش پولی است که خودت گذاشته‌ای. ده سال آخر بیشتر از بیست سال اول اضافه می‌کند.') },
+        { kind: 'check', id: 's1k11', type: 'tf', source: 's1c8',
+          prompt: T('Of the €83k after 30 years, more than half is money you paid in yourself.', 'از ۸۳ هزار یورو بعد از ۳۰ سال، بیش از نیمی پولی است که خودت گذاشته‌ای.'),
+          fare: T('Saving €100 a month for 30 years at 5 percent, most of the €83k is your own money paid in.', 'با ماهی ۱۰۰ یورو برای ۳۰ سال و بازده ۵ درصد، بیشترِ ۸۳ هزار یورو پولی است که خودت گذاشته‌ای.'), answer: false },
         { kind: 'card', id: 's1c9', addition: true, source: 'compounding maths (issue #44)', cite: 'future value of a monthly saving, m((1 + r/12)^(12y) - 1)/(r/12): the engine Model compound',
           text: T('Time does more than amount. €100 a month for 40 years ends near €153k; €200 a month for 20 years ends near €82k.',
                   'زمان بیشتر از مبلغ اثر دارد. ۱۰۰ یورو در ماه برای ۴۰ سال به حدود ۱۵۳ هزار یورو می‌رسد؛ ۲۰۰ یورو در ماه برای ۲۰ سال به حدود ۸۲ هزار یورو.') },
@@ -962,6 +965,9 @@ FI.content = (() => {
           fare: T('From €100 a month for 20 years, which change ends with the bigger total?', 'از ۱۰۰ یورو در ماه برای ۲۰ سال، کدام تغییر به جمع بزرگ‌تری می‌رسد؟'),
           options: [T('Twice the amount: €200 a month', 'دو برابر مبلغ: ۲۰۰ یورو در ماه'), T('Twice the time: 40 years', 'دو برابر زمان: ۴۰ سال'), T('Both give the same total', 'هر دو به یک جمع می‌رسند')], answer: 1,
           explain: T('Twice the amount ends near €82k. Twice the time ends near €153k: the extra years give the growth time to grow.', 'دو برابر مبلغ به حدود ۸۲ هزار یورو می‌رسد. دو برابر زمان به حدود ۱۵۳ هزار یورو: سال‌های بیشتر به رشد فرصت رشد می‌دهند.') },
+        { kind: 'check', id: 's1k12', type: 'tf', source: 's1c9',
+          prompt: T('€100 a month for 40 years ends with more than €200 a month for 20 years.', '۱۰۰ یورو در ماه برای ۴۰ سال به جمعی بیشتر از ۲۰۰ یورو در ماه برای ۲۰ سال می‌رسد.'),
+          fare: T('At 5 percent a year, twice the years does more than twice the monthly amount.', 'با بازده ۵ درصد در سال، دو برابر کردن سال‌ها بیشتر از دو برابر کردن مبلغ ماهانه اثر دارد.'), answer: true },
         { kind: 'card', id: 's1c10', addition: true, source: 'compounding maths (issue #44)', cite: 'future value of a monthly saving, m((1 + r/12)^(12y) - 1)/(r/12): the engine Model compound',
           text: T('Cash kept at home does not grow. Money invested at 5 percent a year grows on top of what you put in.',
                   'پول نقدی که در خانه می‌ماند رشد نمی‌کند. پولی که با بازده ۵ درصد در سال سرمایه‌گذاری شود، روی آنچه گذاشته‌ای رشد می‌کند.') },
@@ -969,6 +975,9 @@ FI.content = (() => {
           goal: { key: 'growth', min: 10000 }, unit: T('€{n}', '{n} یورو'),
           prompt: T('You earn €2,000 a month and need €1,000 of it to live. Split the rest so your money grows by at least €10,000 on its own in 10 years.', 'ماهی ۲٬۰۰۰ یورو درآمد داری و ۱٬۰۰۰ یورویش را برای زندگی لازم داری. بقیه را طوری تقسیم کن که پولت در ۱۰ سال خودش دست‌کم ۱۰٬۰۰۰ یورو رشد کند.'),
           explain: T('Cash stays what you put in. Each €100 a month you invest grows by about €3,500 in 10 years at 5 percent, so it takes €300 a month or more.', 'پول نقد همان می‌ماند که گذاشته‌ای. هر ۱۰۰ یورو در ماه که سرمایه‌گذاری کنی، با ۵ درصد در ۱۰ سال حدود ۳٬۵۰۰ یورو رشد می‌کند؛ پس دست‌کم ۳۰۰ یورو در ماه لازم است.') },
+        { kind: 'check', id: 's1k13', type: 'tf', source: 's1c10',
+          prompt: T('Cash kept at home grows a little every year.', 'پول نقدی که در خانه می‌ماند هر سال کمی رشد می‌کند.'),
+          fare: T('Money left as cash at home earns growth on top of what you put in.', 'پولی که نقد در خانه می‌ماند روی آنچه گذاشته‌ای رشد می‌کند.'), answer: false },
       ],
     },
     {
@@ -3250,7 +3259,8 @@ FI.render = (() => {
     const ys = [0, 0.25, 0.5, 0.75, 1].map((f) => f * ymax);
     const fa = mode === 'FA';
     const lx = fa ? CH.w - CH.l + 4 : CH.l - 4;
-    return ys.map((v) => `<line class="gl" x1="${CH.l}" x2="${CH.w - CH.r}" y1="${p.y(v)}" y2="${p.y(v)}"/><text class="al" x="${lx}" y="${p.y(v) + 3}" text-anchor="${fa ? 'start' : 'end'}">${num(Math.round(v), mode)}</text>`).join('')
+    const [gx1, gx2] = fa ? [CH.r, CH.w - CH.l] : [CH.l, CH.w - CH.r]; // the plot area, mirrored in Persian
+    return ys.map((v) => `<line class="gl" x1="${gx1}" x2="${gx2}" y1="${p.y(v)}" y2="${p.y(v)}"/><text class="al" x="${lx}" y="${p.y(v) + 3}" text-anchor="${fa ? 'start' : 'end'}">${num(Math.round(v), mode)}</text>`).join('')
       + xs.map((x) => `<text class="al" x="${p.x(x)}" y="${CH.h - 8}" text-anchor="middle">${num(x, mode)}</text>`).join('');
   }
   const pts = (p, xs, ys) => xs.map((x, i) => (ys[i] === null || ys[i] === undefined ? null : `${p.x(x)},${p.y(ys[i])}`)).filter(Boolean).join(' ');
@@ -3337,7 +3347,7 @@ FI.render = (() => {
     if (run) {
       const met = run.out[k.goal.key] >= k.goal.min;
       const cell = (key, label, cls = '') => `<div class="guesscell ${cls}"><span>${t(label, s.mode)}</span><b data-build-out="${key}">${money(run.out[key])}</b></div>`;
-      const feed = esc(JSON.stringify({ income: k.income, cash: run.split.cash, invest: run.split.invest, years: k.years, rate: k.rate || 0, unit: k.unit ? (s.mode === 'FA' ? k.unit.fa : k.unit.en) : '{n}', fa: s.mode === 'FA', year: t('buildYear', s.mode) }));
+      const feed = esc(JSON.stringify({ model: k.model, income: k.income, cash: run.split.cash, invest: run.split.invest, years: k.years, rate: k.rate || 0, unit: k.unit ? (s.mode === 'FA' ? k.unit.fa : k.unit.en) : '{n}', fa: s.mode === 'FA', year: t('buildYear', s.mode) }));
       result = `<div class="bresult" data-build-result="${feed}" data-runs="${run.runs}"><p class="kicker" data-build-year>${t('buildYear', s.mode).replace('{n}', num(k.years, s.mode))}</p>
         <div class="guessout three">${cell('cash', 'goal_cash')}${cell('invested', 'goal_invested')}${cell('growth', 'goal_growth', 'real')}</div>
         <p class="bgoal ${met ? 'ok' : 'bad'}">${met ? ICONS.check : ICONS.close} ${esc(goalText(k, s.mode))}</p></div>`;
@@ -3788,7 +3798,8 @@ FI.render = (() => {
         for (let j = lastDrag.i + dir; j !== best; j += dir) if (j > 0) setDraw(j, lastDrag.v + ((v - lastDrag.v) * (j - lastDrag.i)) / (best - lastDrag.i));
       }
       lastDrag = { i: best, v };
-      setDraw(best, v); paintDraw();
+      const held = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-draw-pt') : null;
+      setDraw(best, v); paintDraw(held === null ? undefined : +held);
     };
     root.addEventListener('pointerdown', (e) => {
       const svg = e.target.closest ? e.target.closest('svg[data-draw]') : null;
@@ -4089,7 +4100,7 @@ FI.fx = (() => {
         const t0 = performance.now(); const ms = 2400;
         const step = (now) => {
           if (!box.isConnected) return;
-          const p = Math.min(1, (now - t0) / ms); const out = FI.engine.runModel('paycheck', { ...d, years: d.years * p });
+          const p = Math.min(1, (now - t0) / ms); const out = FI.engine.runModel(d.model, { ...d, years: d.years * p });
           cells.forEach((c) => { c.textContent = money(out[c.getAttribute('data-build-out')]); });
           if (yr) yr.textContent = d.year.replace('{n}', FI.content.fmt(Math.floor(d.years * p), lang));
           if (p < 1) requestAnimationFrame(step);

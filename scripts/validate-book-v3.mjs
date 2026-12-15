@@ -77,6 +77,7 @@ export const MODEL_KEYS = {
   compound: { in: ['monthly', 'years', 'rate'], out: ['end', 'paid', 'growth'] },
   paycheck: { in: ['income', 'cash', 'invest', 'years', 'rate'], out: ['spend', 'cash', 'invested', 'paid', 'growth', 'total'] },
 };
+const BUILD_GOALS = ['growth', 'invested', 'cash', 'total'];
 const isRange = (r) => r && num(r.min) && num(r.max) && num(r.step) && num(r.start) && r.min < r.max && r.step > 0 && r.step <= r.max - r.min && r.start >= r.min && r.start <= r.max;
 function modelShape(k, id) {
   const errs = []; const m = MODEL_KEYS[k.model];
@@ -102,7 +103,8 @@ function modelShape(k, id) {
     if (![k.income, k.floor, k.years].every(num) || !(k.income > 0) || !(k.floor >= 0 && k.floor < k.income) || !(k.years > 0)) errs.push(`${id}: build needs income > floor >= 0 and years > 0`);
     else if (!(Number.isInteger(step) && step > 0 && k.income % step === 0 && k.floor % step === 0)) errs.push(`${id}: build step must divide income and floor`);
     if (k.rate !== undefined && !num(k.rate)) errs.push(`${id}: build rate must be a number`);
-    if (!k.goal || !m.out.includes(k.goal.key) || !num(k.goal.min) || !(k.goal.min > 0)) errs.push(`${id}: build goal needs a key of ${m.out.join(', ')} and a min above 0`);
+    // The content answers a Build with the floor spent and the rest where the goal counts, so the goal must be one that more money in raises.
+    if (!k.goal || !BUILD_GOALS.includes(k.goal.key) || !num(k.goal.min) || !(k.goal.min > 0)) errs.push(`${id}: build goal needs a key of ${BUILD_GOALS.join(', ')} and a min above 0`);
     const st = k.start;
     if (!st || !Number.isInteger(st.cash) || !Number.isInteger(st.invest) || st.cash < 0 || st.invest < 0 || st.cash % step || st.invest % step || k.income - st.cash - st.invest < k.floor) errs.push(`${id}: build start must be { cash, invest } on the step, leaving the floor to spend`);
   } else {
@@ -119,6 +121,8 @@ function modelShape(k, id) {
 }
 // A Station or Lesson holds at most one Build (issue #44).
 export const buildsOk = (checks) => checks.filter((k) => k.type === 'build').length <= 1;
+// Review and the Recap never ask a Tweak, a Build or a Draw: the Cards they stand on need a plain Check too. Returns the Card ids that have none.
+export const bareModelCards = (checks) => [...new Set(checks.filter((k) => ['tweak', 'build', 'draw'].includes(k.type)).map((k) => k.source))].filter((c) => !checks.some((k) => k.source === c && ['tap', 'tf', 'order', 'sort'].includes(k.type)));
 // The player's own values a book item may ask for (issue #49). Keep in step with MINE in the engine.
 const OWN_KEYS = ['capital', 'expenses'];
 // How the correct option of one tap Check compares in length with the wrong ones, in one language.
@@ -201,6 +205,7 @@ export function validateBook(b, errs) {
       if (!checks.some((k) => k.type === 'tf')) errs.push(`${lid}: needs at least one true/false check`);
       checkWording(checks, lid, errs);
       if (!buildsOk(checks)) errs.push(`${lid}: at most one build check`);
+      for (const c of bareModelCards(checks)) errs.push(`${lid}: card ${c} has a tweak, build or draw check but no plain check for Review`);
       if (Number.isInteger(l.minutes) && Math.abs(l.minutes - cards.length) > 4) errs.push(`${lid}: minutes should be about one per point`);
       items.forEach((it, idx) => {
         if (!it.id || !it.id.startsWith(lid)) errs.push(`${it.id}: id must start with ${lid}`);
@@ -234,7 +239,11 @@ export function validateBook(b, errs) {
               if (!Array.isArray(it.answer) || new Set(it.answer).size !== n || it.answer.some((x) => !Number.isInteger(x) || x < 0 || x >= n)) errs.push(`${it.id}: order answer must be a permutation of 0..${n - 1}`);
               it.options.forEach((o, i) => { if (!isPair(o)) errs.push(`${it.id}: option ${i} must be {en, fa}`); else if (src && !appearsIn(o.en, src.text.en)) errs.push(`${it.id}: option "${o.en}" is not worded in source card ${it.source}`); });
             }
-          } else if (['guess', 'sort', 'tweak', 'build', 'draw'].includes(it.type)) errs.push(...checkShape(it));
+          } else if (['guess', 'sort', 'tweak', 'build', 'draw'].includes(it.type)) {
+            errs.push(...checkShape(it));
+            // A Tweak is a Tap-one with a Model: its right option is worded in its source Card, as a Tap-one's is.
+            if (it.type === 'tweak' && src && Array.isArray(it.options) && isPair(it.options[it.answer]) && !appearsIn(it.options[it.answer].en, src.text.en)) errs.push(`${it.id}: correct option "${it.options[it.answer].en}" is not worded in source card ${it.source}`);
+          }
           else errs.push(`${it.id}: type must be tap, tf, order, guess, sort, tweak, build or draw`);
           if (it.sure !== undefined) errs.push(...checkShape(it).filter((e) => e.includes('sure')));
         } else if (it.kind === 'widget' && it.widget === 'own') { // issue #49: asks the player for their own values

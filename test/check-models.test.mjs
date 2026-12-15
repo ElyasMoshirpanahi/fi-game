@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadModules } from './load.mjs';
 import { reducer, fakeStorage } from './helpers.mjs';
-import { checkShape, buildsOk, MODEL_KEYS } from '../scripts/validate-book-v3.mjs';
+import { checkShape, buildsOk, bareModelCards, MODEL_KEYS } from '../scripts/validate-book-v3.mjs';
 
 // Issue #44: three kinds of Check that run a Model. A Draw (s1k8), a Tweak (s1k9) and a Build (s1k10), at the end of Station s1.
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -118,11 +118,12 @@ describe('The samples in the first Section', () => {
       expect(items.findIndex((i) => i.id === k.source), id).toBeLessThan(items.findIndex((i) => i.id === id));
     }
     expect(buildsOk(s1().filter((i) => i.kind === 'check'))).toBe(true);
+    expect(bareModelCards(s1().filter((i) => i.kind === 'check'))).toEqual([]); // each Card also has a plain Check, for Review
   });
 
   it('the new items come after every older item of s1, so a saved place in s1 still points at the same item', () => {
     const ids = s1().map((i) => i.id);
-    expect(ids.slice(-6)).toEqual(['s1c8', 's1k8', 's1c9', 's1k9', 's1c10', 's1k10']);
+    expect(ids.slice(-9)).toEqual(['s1c8', 's1k8', 's1k11', 's1c9', 's1k9', 's1k12', 's1c10', 's1k10', 's1k13']);
   });
 
   it('the Tweak is right by its own Model: twice the time beats twice the amount', () => {
@@ -175,6 +176,7 @@ describe('Content shape of the Model kinds', () => {
   it('rejects a Build whose start leaves less than the floor to spend, or whose goal is not an output', () => {
     expect(checkShape({ ...build(), start: { cash: 600, invest: 500 } }).join()).toContain('leaving the floor');
     expect(checkShape({ ...build(), goal: { key: 'luck', min: 1 } }).join()).toContain('goal needs a key');
+    expect(checkShape({ ...build(), goal: { key: 'spend', min: 1 } }).join()).toContain('goal needs a key'); // more money in never raises spend
     expect(checkShape({ ...build(), floor: 2500 }).join()).toContain('income > floor');
   });
 
@@ -210,10 +212,10 @@ describe('Tweak the inputs (s1k9)', () => {
     expect(s.deck.s1c9).toMatchObject({ due: DAY + 1, box: 0, missed: true });
   });
 
-  it('is never asked in Review or a Recap: its Card is asked there with a plain kind, here a Knew or Didn\'t', () => {
+  it('is never asked in Review or a Recap: its Card is asked there with a plain kind', () => {
     let s = upTo(start(), 's1', 's1k9');
     s = R(s, { type: 'ANSWER', value: 2, at: 1000 });
-    expect(s.deck.s1c9.check).toBeNull();
+    expect(s.deck.s1c9.check).toMatchObject({ id: 's1k12', type: 'tf' });
     s = R(s, { type: 'BACK_TO_PATH' }, { type: 'TICK', value: DAY + 1, roll: 0 }, { type: 'OPEN_REVIEW' });
     expect(s.review.ids).toContain('s1c9');
     expect(recapTypes()).not.toContain('tweak');
@@ -264,7 +266,7 @@ describe('Build it, then run it (s1k10)', () => {
     expect(s.hearts.n).toBe(4);
     expect(s.combo).toBe(0);
     expect(s.tally.seen.s1k10).toBe(false);
-    expect(s.deck.s1c10).toMatchObject({ due: DAY + 1, box: 0, missed: true, check: null });
+    expect(s.deck.s1c10).toMatchObject({ due: DAY + 1, box: 0, missed: true, check: { id: 's1k13', type: 'tf' } });
   });
 
   it('runs again without cost; only the first run is graded', () => {
@@ -304,10 +306,11 @@ describe('Build it, then run it (s1k10)', () => {
 
   it('is not asked again on the Return of its Card, nor in the Fare, Review or a Recap', () => {
     let s = upTo(start(), 's1', 's1k10');
-    s = R(s, { type: 'ANSWER', value: k().start, at: 1000 }, { type: 'CONTINUE' });
-    expect(s.current).toBe('s1c10'); // the Card Returns
-    s = R(s, { type: 'CONTINUE' });
-    expect(s.current).not.toBe('s1k10');
+    s = R(s, { type: 'ANSWER', value: k().start, at: 1000 });
+    const seen = [];
+    for (let guard = 0; guard < 20 && s.phase !== 'fare'; guard++) { seen.push(s.current); s = s.phase === 'check' ? R(s, { type: 'ANSWER', value: C.item('s1', s.current).answer }) : R(s, { type: 'CONTINUE' }); }
+    // the Card Returns after the first pass, with its plain Check and without the Build
+    expect(seen.filter((id, i) => id !== seen[i - 1])).toEqual(['s1k10', 's1k13', 's1c10', 's1k13']);
     expect(farePool().has('s1k10')).toBe(false);
     expect(recapTypes()).not.toContain('build');
   });
@@ -363,7 +366,7 @@ describe('Draw the line (s1k8)', () => {
     expect(s.events).not.toContain('wrong');
     expect(s.tally.seen.s1k8).toBeUndefined();
     expect(s.returns).not.toContain('s1c8');
-    expect(s.deck.s1c8).toMatchObject({ due: DAY + 1, box: 0, check: null });
+    expect(s.deck.s1c8).toMatchObject({ due: DAY + 1, box: 0, check: { id: 's1k11', type: 'tf' } });
     expect(finishLesson(s).end.clean).toBe(true);
   });
 
@@ -417,6 +420,10 @@ describe('Draw the line (s1k8)', () => {
     expect(xOf(en, 1)).toBeLessThan(xOf(en, 6));
     expect(xOf(fa, 1)).toBeGreaterThan(xOf(fa, 6));
     expect(fa).toContain('direction="ltr"');
+    // the grid lines span the mirrored plot: from the right margin to the y labels on the right
+    expect(en).toContain('class="gl" x1="44" x2="310"');
+    expect(fa).toContain('class="gl" x1="10" x2="276"');
+    expect(fa).not.toContain('class="gl" x1="44"');
     expect(fa).toContain('سال ۵: هنوز گذاشته نشده');
   });
 });

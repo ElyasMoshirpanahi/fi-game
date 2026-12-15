@@ -53,11 +53,11 @@ A small piece of money maths the engine runs by name, with no clock and no chanc
 _Avoid_: simulator, calculator, formula
 
 **Tweak**:
-A Check with a live Model: sliders for its inputs, its numbers and a curve that follow them, then a Tap-one question the Model answers. It is graded as a Tap-one, may be a Fare question, and Returns like one. Review and the Recap never ask it: there its Card is asked with a plain kind (issue #44).
+A Check with a live Model: sliders for its inputs, its numbers and a curve that follow them, then a Tap-one question the Model answers. It is graded as a Tap-one, may be a Fare question, and Returns like one. Review and the Recap never ask it: there its Card is asked with a plain kind, so its Card also carries a Tap-one or True/false Check (issue #44). The same holds for a Build and a Draw.
 _Avoid_: playground, sandbox
 
 **Build**:
-A Check where the player splits an income with steppers, never spending less than its floor, then presses Run and sees the years pass. It is right when the first run meets its goal; a first run short of it is one wrong answer. It can be run again as often as the player likes, at no cost and with no reward. At most one per Station; never asked in a Fare, a Return, Review or a Recap (issue #44).
+A Check where the player splits an income with steppers, never spending less than its floor, then presses Run and sees the years pass. It is right when the first run meets its goal; a first run short of it is one wrong answer. It can be run again as often as the player likes, at no cost and with no reward. A missed first run sends its Card back as a Return, without the Build. At most one per Station; never asked in a Fare, a Return, Review or a Recap (issue #44).
 _Avoid_: budget game, simulation
 
 **Draw**:

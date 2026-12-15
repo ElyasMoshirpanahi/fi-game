@@ -46,6 +46,7 @@ const TAP = `(() => {
 //   go(url)      navigate, keeping the sound recorded so far
 //   start()      begin the picture
 //   finish(file) stop, and write an mp4 with picture and sound; returns { secs, sound, ffmpeg }
+//   hold(fn)     run fn with no screenshot in flight (for touch input)
 export async function recorder(b, outDir) {
   const dir = path.join(outDir, 'frames'); fs.mkdirSync(dir, { recursive: true });
   await b.send('Page.addScriptToEvaluateOnNewDocument', { source: TAP });
@@ -62,8 +63,11 @@ export async function recorder(b, outDir) {
   const go = async (url) => { await harvest(); await b.go(url); };
   const start = () => {
     rec.on = true; rec.t0 = Date.now();
-    rec.loop = (async () => { while (rec.on) { const s = await b.send('Page.captureScreenshot', { format: 'jpeg', quality: 72 }); if (s.result) fs.writeFileSync(path.join(dir, `f${String(++rec.n).padStart(5, '0')}.jpg`), Buffer.from(s.result.data, 'base64')); await b.sleep(30); } })();
+    rec.loop = (async () => { while (rec.on) { if (rec.held) { await b.sleep(5); continue; } rec.shot = b.send('Page.captureScreenshot', { format: 'jpeg', quality: 72 }); const s = await rec.shot; if (s.result) fs.writeFileSync(path.join(dir, `f${String(++rec.n).padStart(5, '0')}.jpg`), Buffer.from(s.result.data, 'base64')); await b.sleep(30); } })();
   };
+  // hold(fn): run fn with no screenshot in flight. A screenshot taken while Input.dispatchTouchEvent is sent can make the
+  // browser read the touch point at another scale (seen with a device scale factor of 2), so touch input goes through hold.
+  const hold = async (fn) => { rec.held = true; try { await rec.shot; return await fn(); } finally { rec.held = false; } };
   const finish = async (file) => {
     rec.on = false; await rec.loop; await harvest();
     const secs = (Date.now() - rec.t0) / 1000; const fps = (rec.n / secs).toFixed(2);
@@ -79,6 +83,6 @@ export async function recorder(b, outDir) {
     fs.rmSync(dir, { recursive: true, force: true }); for (const s of segs) fs.rmSync(s.f, { force: true });
     return { secs: Math.round(secs), sound: segs.length, ffmpeg: ff.status, ffmpegError: (ff.stderr || '').slice(0, 300) };
   };
-  return { go, start, finish };
+  return { go, start, finish, hold };
 }
 export { spawn };
