@@ -33,7 +33,7 @@ const ADDED = {
 const SURE_NOW = ['s1k3', 's2k8', 's3k3', 's4k2', 's6k3'];
 // Two plain Checks became Sorts in place: same id, same place, same Card. Fewer new Checks keep the Basics' Coin pay near
 // what it was, so the Machine tuning rule (test/machine.test.mjs) still holds.
-const CONVERTED = { s3k5: ['s3', 9, 's3c5'], s4k3: ['s4', 5, 's4c3'] };
+const CONVERTED = { s3k5: ['s3', 9, 's3c5'], s4k3: ['s4', 6, 's4c3'] }; // s4k3 is at index 6 since issue #65 put the widget s4w2 before it
 
 describe('The first Section has Checks of every new kind', () => {
   it('is the Basics Section, s1 to s6', () => {
