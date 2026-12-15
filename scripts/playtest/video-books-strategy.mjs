@@ -86,7 +86,7 @@ await fact('onPath', `return { b30: !!${leaf('/Good to Great/')}, b31: !!${leaf(
 const play = async (lessonId, label, key) => {
   await run(`caption(${JSON.stringify(label)}); await openLesson('${lessonId}'); await wait(1500); caption(''); window.__n = await playLesson('${lessonId}', 650)`);
   await fact(key, `return { lesson: '${lessonId}', checks: window.__n, scoreboard: !!q('.scoreboard'), fits: fits(), dir: document.documentElement.dir, saved: !!JSON.parse(localStorage.getItem('fi-roadmap-v1')).farePassed['${lessonId}'] };`);
-  await run(`caption('The Lesson is done.'); await wait(1600); caption(''); await finish(); await wait(900)`);
+  await run(`caption('The Lesson is done.'); await wait(1600); caption(''); await finish(); await wait(900); if (q('.onward')) await tap(act('CONTINUE'), 900)`); // the Lesson end's Back leads to the Path
 };
 await play('b30c1l1', 'Good to Great, first Lesson, in English.', 'b30en');
 await play('b31c1l1', 'Blue Ocean Strategy, first Lesson, in English.', 'b31en');
