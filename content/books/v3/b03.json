@@ -676,7 +676,7 @@
               "asks": ["expenses"],
               "title": {
                 "en": "Your yearly spending",
-                "fa": "خرج سالانه تو"
+                "fa": "خرج سالانهٔ تو"
               }
             },
             {
@@ -739,8 +739,8 @@
               "kind": "card",
               "id": "b03c2l1p1",
               "mine": {
-                "en": "At {expenses} a year, you need {target}. Each euro a year you stop spending lowers it by 25 euros.",
-                "fa": "با خرج سالانهٔ {expenses}، به {target} نیاز داری. هر یورویی که در سال کمتر خرج کنی، این عدد را ۲۵ یورو پایین می‌آورد."
+                "en": "At {expenses} a year, you need {target} to be free. Every euro you cut from your yearly spending lowers that by 25 euros.",
+                "fa": "با خرج سالانهٔ {expenses}، برای آزادی به {target} نیاز داری. هر یورو که از خرج سالانه‌ات کم کنی، این عدد را ۲۵ یورو پایین می‌آورد."
               },
               "frame": true,
               "text": {
@@ -1021,8 +1021,8 @@
               "kind": "card",
               "id": "b03c2l2p4",
               "mine": {
-                "en": "At 4 percent a year, your {capital} would pay about {perMonth} a month.",
-                "fa": "با ۴ درصد در سال، {capital} تو ماهی حدود {perMonth} درآمد می‌دهد."
+                "en": "If that rate were 4 percent, your {capital} would pay about {income4} a month.",
+                "fa": "اگر این نرخ ۴ درصد باشد، {capital} تو ماهی حدود {income4} درآمد می‌دهد."
               },
               "text": {
                 "en": "The formula: capital times the current long-term interest rate, divided by 12, gives your monthly investment income. You plot it each month.",
@@ -1034,7 +1034,7 @@
               "id": "b03c2l2p5",
               "mine": {
                 "en": "Your expense line sits at about {monthSpend} a month.",
-                "fa": "خط خرج تو حدود ماهی {monthSpend} است."
+                "fa": "خط هزینهٔ تو حدود ماهی {monthSpend} است."
               },
               "text": {
                 "en": "The crossover point is the month the investment income line crosses above the expense line. From then on, work is optional.",
@@ -1387,8 +1387,8 @@
               "kind": "card",
               "id": "b03c2l3p11",
               "mine": {
-                "en": "Six months of your spending is about {cushion}.",
-                "fa": "شش ماه از خرج تو حدود {cushion} است."
+                "en": "Six months of your spending is about {sixMonths}.",
+                "fa": "شش ماه از خرج تو حدود {sixMonths} است."
               },
               "text": {
                 "en": "Applied: the book's cushion fits your move too. It is about six months of Dutch expenses kept liquid, separate from the capital you invest.",

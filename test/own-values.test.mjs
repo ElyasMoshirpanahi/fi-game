@@ -214,34 +214,35 @@ describe('Books 3, 4, 5, 8, 9 and 11', () => {
     return html({ ...s, mine });
   };
   const line = (out) => { const m = out.match(/<p class="ownline"[^>]*><span>[^<]*<\/span>([^<]*)<\/p>/); return m && m[1]; };
-  const mine = { capital: 15000, expenses: 30000 };
+  const mine = { capital: 12000, expenses: 30000 }; // no fact worked out from one equals the other
 
-  it('works out the new facts: 4 percent a month, a third, 1 percent, a month and six months of spending', () => {
-    expect(E.ownFacts({ mine: { capital: 15000, expenses: 30000 } })).toMatchObject({ perMonth: 50, third: 5000, onePct: 150, monthSpend: 2500, cushion: 15000 });
-    expect(E.ownFacts({ mine: { capital: 15000 } }).cushion).toBe(undefined);
-    expect(E.ownFacts({ mine: { expenses: 30000 } }).third).toBe(undefined);
+  it('works out the new facts: a month at 4 percent, a third off, 1 percent, a month and six months of spending', () => {
+    expect(E.ownFacts({ mine: { capital: 12000, expenses: 30000 } })).toMatchObject({ income4: 40, thirdOff: 4000, onePct: 120, monthSpend: 2500, sixMonths: 15000 });
+    expect(E.ownFacts({ mine: { capital: 10000, expenses: 25000 } })).toMatchObject({ income4: 33, thirdOff: 3333, onePct: 100, monthSpend: 2083, sixMonths: 12500 }); // rounded to whole euros
+    expect(E.ownFacts({ mine: { capital: 12000 } }).sixMonths).toBe(undefined);
+    expect(E.ownFacts({ mine: { expenses: 30000 } }).thirdOff).toBe(undefined);
   });
 
   const LINES = {
-    b03c1l1p10: 'Your balance sheet starts with your €15,000, less any debts.',
-    b03c2l1p1: 'At €30,000 a year, you need €750,000. Each euro a year you stop spending lowers it by 25 euros.',
-    b03c2l2p4: 'At 4 percent a year, your €15,000 would pay about €50 a month.',
+    b03c1l1p10: 'Your balance sheet starts with your €12,000, less any debts.',
+    b03c2l1p1: 'At €30,000 a year, you need €750,000 to be free. Every euro you cut from your yearly spending lowers that by 25 euros.',
+    b03c2l2p4: 'If that rate were 4 percent, your €12,000 would pay about €40 a month.',
     b03c2l2p5: 'Your expense line sits at about €2,500 a month.',
     b03c2l2p10: 'You spend €30,000 a year, so 25 times is €750,000.',
     b03c2l3p11: 'Six months of your spending is about €15,000.',
-    b08c1l2p11: 'Your 25 times target is €750,000.',
+    b08c1l2p11: 'Your 25-times target is €750,000.',
     b08c2l3p3: 'At €30,000 a year, 25 times is €750,000.',
-    b08c2l3p12: 'A third off your €15,000 is a drop of about €5,000.',
-    b09c1l3p7: 'On your €15,000, 1 percent a year is about €150.',
+    b08c2l3p12: 'If your €12,000 fell by a third, you would be down about €4,000.',
+    b09c1l3p7: 'On your €12,000, a 1 percent yearly fee is about €120 in the first year.',
   };
 
   it('each new Card shows its own line once the values are held, and none before', () => {
     for (const [id, text] of Object.entries(LINES)) {
-      const it = Object.values(books).flatMap((bk) => items(bk.id)).find((i) => i.id === id);
-      expect(it && it.mine, id).toBeTruthy();
-      expect(line(cardHtml(it.lesson, id, {})), id).toBe(null);
-      expect(line(cardHtml(it.lesson, id, mine)), id).toBe(text);
-      const fa = line(cardHtml(it.lesson, id, mine, 'FA'));
+      const card = Object.values(books).flatMap((bk) => items(bk.id)).find((i) => i.id === id);
+      expect(card && card.mine, id).toBeTruthy();
+      expect(line(cardHtml(card.lesson, id, {})), id).toBe(null);
+      expect(line(cardHtml(card.lesson, id, mine)), id).toBe(text);
+      const fa = line(cardHtml(card.lesson, id, mine, 'FA'));
       expect(fa, id).toBeTruthy();
       expect(fa, id).not.toMatch(/[{}]|[0-9]/); // every figure filled, in Persian digits
     }

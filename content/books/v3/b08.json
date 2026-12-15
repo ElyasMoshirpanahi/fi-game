@@ -399,7 +399,7 @@
               "kind": "card",
               "id": "b08c1l2p11",
               "mine": {
-                "en": "Your 25 times target is {target}.",
+                "en": "Your 25-times target is {target}.",
                 "fa": "هدف ۲۵ برابری تو {target} است."
               },
               "text": {
@@ -1472,8 +1472,8 @@
               "kind": "card",
               "id": "b08c2l3p12",
               "mine": {
-                "en": "A third off your {capital} is a drop of about {third}.",
-                "fa": "یک‌سوم از {capital} تو یعنی افتی حدود {third}."
+                "en": "If your {capital} fell by a third, you would be down about {thirdOff}.",
+                "fa": "اگر {capital} تو یک‌سوم افت کند، حدود {thirdOff} کمتر می‌شود."
               },
               "text": {
                 "en": "Then test it: imagine your portfolio down by a third in one year. If you would sell, your mix is too aggressive for you.",
