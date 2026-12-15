@@ -1,0 +1,20 @@
+{
+  "id": "b32",
+  "title": "Built From Broken",
+  "author": {
+    "en": "Scott H. Hogan",
+    "fa": "Scott H. Hogan"
+  },
+  "year": 2021,
+  "stage": 7,
+  "must": false,
+  "why": {
+    "en": "Why joints hurt and how tissue rebuilds",
+    "fa": "چرا مفصل‌ها درد می‌گیرند و بافت چگونه بازسازی می‌شود"
+  },
+  "badge": {
+    "en": "The Big Three: back, knees, shoulders",
+    "fa": "سه مفصل بزرگ: کمر، زانو، شانه"
+  },
+  "items": []
+}
