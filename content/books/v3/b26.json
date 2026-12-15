@@ -742,9 +742,25 @@
             {
               "kind": "card",
               "id": "b26c1l3p12",
+              "mine": {
+                "en": "Now invert for your own money: what would guarantee losing your {capital}?",
+                "fa": "حالا برای پول خودت وارونه کن: چه چیزی از دست رفتن {capital} تو را تضمین می‌کند؟"
+              },
               "text": {
                 "en": "Before each quarterly net-worth log, invert: what would guarantee losing the €40k, such as trading tired, FOMO or a bet you cannot explain? Write those as rules to avoid.",
                 "fa": "پیش از هر ثبت فصلی دارایی خالص، وارونه کن: چه چیزی از دست رفتن ۴۰ هزار یورو را تضمین می‌کند، مثل معاملهٔ خسته، FOMO یا شرطی که نمی‌توانی توضیحش بدهی؟ آن‌ها را به‌عنوان قواعد پرهیز بنویس."
+              }
+            },
+            {
+              "kind": "widget",
+              "id": "b26c1l3w1",
+              "widget": "own",
+              "asks": [
+                "capital"
+              ],
+              "title": {
+                "en": "Your capital",
+                "fa": "سرمایهٔ تو"
               }
             },
             {
