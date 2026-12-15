@@ -202,9 +202,23 @@
             {
               "kind": "card",
               "id": "b03c1l1p10",
+              "mine": {
+                "en": "Your balance sheet starts with your {capital}, less any debts.",
+                "fa": "ترازنامهٔ تو از {capital} تو شروع می‌شود، منهای هر بدهی‌ای که داری."
+              },
               "text": {
                 "en": "Applied: your €40k is your starting balance sheet. Write down assets in euros and any debts, and log it again each quarter in your net-worth log.",
                 "fa": "کاربردی: ۴۰ هزار یوروی تو ترازنامهٔ آغازت است. دارایی‌ها به یورو و هر بدهی را بنویس و هر فصل دوباره در دفتر ثبت دارایی خالص وارد کن."
+              }
+            },
+            {
+              "kind": "widget",
+              "id": "b03c1l1w1",
+              "widget": "own",
+              "asks": ["capital"],
+              "title": {
+                "en": "Your capital",
+                "fa": "سرمایهٔ تو"
               }
             },
             {
@@ -656,6 +670,16 @@
               }
             },
             {
+              "kind": "widget",
+              "id": "b03c1l3w1",
+              "widget": "own",
+              "asks": ["expenses"],
+              "title": {
+                "en": "Your yearly spending",
+                "fa": "خرج سالانهٔ تو"
+              }
+            },
+            {
               "kind": "card",
               "id": "b03c1l3p12",
               "text": {
@@ -714,6 +738,10 @@
             {
               "kind": "card",
               "id": "b03c2l1p1",
+              "mine": {
+                "en": "At {expenses} a year, you need {target} to be free. Every euro you cut from your yearly spending lowers that by 25 euros.",
+                "fa": "با خرج سالانهٔ {expenses}، برای آزادی به {target} نیاز داری. هر یورو که از خرج سالانه‌ات کم کنی، این عدد را ۲۵ یورو پایین می‌آورد."
+              },
               "frame": true,
               "text": {
                 "en": "This Lesson distils Steps 6 and 7, minimising spending and maximising income. It matters because every euro you stop spending lowers both your monthly costs and the capital you need for freedom.",
@@ -992,6 +1020,10 @@
             {
               "kind": "card",
               "id": "b03c2l2p4",
+              "mine": {
+                "en": "If that rate were 4 percent, your {capital} would pay about {income4} a month.",
+                "fa": "اگر این نرخ ۴ درصد باشد، {capital} تو ماهی حدود {income4} درآمد می‌دهد."
+              },
               "text": {
                 "en": "The formula: capital times the current long-term interest rate, divided by 12, gives your monthly investment income. You plot it each month.",
                 "fa": "فرمول: سرمایه ضرب در نرخ بهرهٔ بلندمدت فعلی، تقسیم بر ۱۲، درآمد ماهانهٔ سرمایه‌گذاری را می‌دهد. هر ماه آن را رسم می‌کنی."
@@ -1000,6 +1032,10 @@
             {
               "kind": "card",
               "id": "b03c2l2p5",
+              "mine": {
+                "en": "Your expense line sits at about {monthSpend} a month.",
+                "fa": "خط هزینهٔ تو حدود ماهی {monthSpend} است."
+              },
               "text": {
                 "en": "The crossover point is the month the investment income line crosses above the expense line. From then on, work is optional.",
                 "fa": "نقطهٔ تقاطع ماهی است که خط درآمد سرمایه‌گذاری از خط هزینه بالاتر می‌رود. از آن به بعد، کار اختیاری است."
@@ -1099,6 +1135,10 @@
             {
               "kind": "card",
               "id": "b03c2l2p10",
+              "mine": {
+                "en": "You spend {expenses} a year, so 25 times is {target}.",
+                "fa": "سالی {expenses} خرج می‌کنی، پس ۲۵ برابرش {target} می‌شود."
+              },
               "text": {
                 "en": "Applied: your 25 times expenses target is the same idea at a 4 percent withdrawal rate. Annual expenses times 25, times 4 percent, equals annual expenses.",
                 "fa": "کاربردی: هدف ۲۵ برابر هزینه‌های تو همین ایده با نرخ برداشت ۴ درصد است. هزینهٔ سالانه ضرب در ۲۵، ضرب در ۴ درصد، برابر هزینهٔ سالانه است."
@@ -1346,6 +1386,10 @@
             {
               "kind": "card",
               "id": "b03c2l3p11",
+              "mine": {
+                "en": "Six months of your spending is about {sixMonths}.",
+                "fa": "شش ماه از خرج تو حدود {sixMonths} است."
+              },
               "text": {
                 "en": "Applied: the book's cushion fits your move too. It is about six months of Dutch expenses kept liquid, separate from the capital you invest.",
                 "fa": "کاربردی: ضربه‌گیرِ کتاب به جابه‌جایی تو هم می‌خورد. حدود شش ماه هزینهٔ زندگی در هلند است که نقد و جدا از سرمایه‌ای که سرمایه‌گذاری می‌کنی نگه داشته می‌شود."
