@@ -187,7 +187,7 @@ describe('The Recap on screen', () => {
     let s = E.initial();
     for (const id of sec.runs.slice(0, -1)) s = lesson(s, id);
     s = pass(s, sec.runs[sec.runs.length - 1]);
-    let guard = 6; while (s.end.step !== 'onward' && guard-- > 0) s = R(s, s.end.step === 'chest' ? { type: 'OPEN_CHEST', value: 0 } : cont, ...(s.end.step === 'chest' ? [cont] : []));
+    let guard = 6; while (s.end.step !== 'onward' && guard-- > 0) s = R(s, s.end.step === 'pick' ? { type: 'TAKE_PICK', value: 'coins' } : cont, ...(s.end.step === 'pick' ? [cont] : []));
     const out = html(s);
     const at = out.indexOf(q({ type: 'OPEN_RECAP', value: sec.id }));
     expect(at).toBeGreaterThan(-1);

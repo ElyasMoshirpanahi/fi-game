@@ -1,5 +1,5 @@
 // Spec 14, releases 1 and 2: two end-to-end videos at phone width, played through the real page by taps.
-//   1-first-day.mp4    a first Lesson: quests, scoreboard, gold chest, streak screen, onward, quest chest, Profile
+//   1-first-day.mp4    a first Lesson: quests, scoreboard, the Pick, streak screen, onward, quest chest, Profile
 //   2-later-days.mp4   later days, reached by editing the saved progress: a freeze used, a Lesson with misses,
 //                      Review offered first, the seventh day, a streak lost, buying a freeze
 // node scripts/playtest/video-e2e.mjs <outDir> <debugPort>
@@ -90,7 +90,7 @@ startRec('1-first-day');
 await run(`caption('A new player. Today\\u2019s three quests sit under Continue.'); await wait(1600); q('.quests.inmain').scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(2400)`);
 await run(`caption('First Lesson, every answer right.'); await tap(find('OPEN_STATION', 's1'), 700); await playLesson('s1', 0, 330)`);
 await run(`caption('Scoreboard: accuracy, time, best Combo, earned.'); await wait(2800); await tap(act('CONTINUE'), 500)`);
-await run(`caption('No misses: a gold chest. The range is shown first.'); await wait(1800); await tap(act('OPEN_CHEST'), 200); caption('Coins count up. A gold chest always gives a shard.'); await wait(3900); await tap(act('CONTINUE'), 500)`);
+await run(`caption('No misses: the Pick offers 25 Coins, 35% off a Part, or a shard.'); await wait(1800); await tap(act('TAKE_PICK', 'coins'), 200); caption('Coins count up.'); await wait(3900); await tap(act('CONTINUE'), 500)`);
 await run(`caption('First Lesson of the day: the streak starts.'); await wait(2600); await tap(act('CONTINUE'), 500)`);
 await run(`caption('Onward: place in the Section, next Lesson one tap away.'); await wait(2800); await tap(act('CONTINUE'), 900)`);
 await run(`caption('Back on the Path: the flame is lit, the quests are done.'); q('.quests.inmain').scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(2600); await tap(act('OPEN_QUEST_CHEST'), 200); caption('The quest chest: 30 to 60 Coins.'); await wait(3800)`);
@@ -102,14 +102,14 @@ startRec('2-later-days');
 await travel('Two days later. One day was missed, one freeze was held.', `d.streak = { n: 5, best: 5, last: T - 2 }; d.freezes = 1; d.marks = {}; for (let i = 2; i <= 6; i++) d.marks[T - i] = 'on'; d.quests = null`);
 await run(`q('.streaknote').scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(2600); await tap(act('DISMISS_STREAK_NOTE'), 600)`);
 await run(`caption('A Lesson with two wrong answers.'); await tap(find('OPEN_STATION', 's3'), 700); await playLesson('s3', 2, 300)`);
-await run(`caption('Lower accuracy on the scoreboard.'); await wait(2400); await tap(act('CONTINUE'), 500); caption('A plain chest: fewer Coins, no shard.'); await wait(1500); await tap(act('OPEN_CHEST'), 200); await wait(3000); await tap(act('CONTINUE'), 500)`);
+await run(`caption('Lower accuracy on the scoreboard.'); await wait(2400); await tap(act('CONTINUE'), 500); caption('After a miss the Pick is smaller, with no shard.'); await wait(1500); await tap(act('TAKE_PICK', 'coins'), 200); await wait(3000); await tap(act('CONTINUE'), 500)`);
 await run(`caption('The streak goes on: the freeze covered the missed day.'); await wait(2800); await tap(act('CONTINUE'), 500)`);
 await run(`caption('The missed Cards are named, with the day they return.'); await wait(3600); await tap(act('CONTINUE'), 700)`);
 await travel('The next day. The missed Cards are due: Continue offers the Review first.', `for (const id of Object.keys(d.deck)) d.deck[id].due = 0; d.streak.last = T - 1; d.marks[T - 1] = 'on'; delete d.marks[T]; d.quests = null`);
 await run(`await wait(1200); await tap(q('.reviewfirst button'), 700); caption('Review: each Card, then its question.'); await playReview(520)`);
 await run(`caption('A finished Review counts for the streak too.'); await wait(3000); await tap(find('BACK_TO_PATH'), 700)`);
 await travel('Day seven of the streak.', `d.streak = { n: 6, best: 6, last: T - 1 }; d.marks = {}; for (let i = 1; i <= 6; i++) d.marks[T - i] = 'on'; d.nudge7 = null; d.quests = null`);
-await run(`caption('A replayed Lesson counts for the streak. It pays no Coins and no chest.'); await tap(find('OPEN_STATION', 's1'), 700); await playLesson('s1', 0, 150)`);
+await run(`caption('A replayed Lesson counts for the streak. It pays no Coins and offers no Pick.'); await tap(find('OPEN_STATION', 's1'), 700); await playLesson('s1', 0, 150)`);
 await run(`caption('Seven days: a milestone.'); await wait(3200); await tap(act('CONTINUE'), 600); await wait(1200); await tap(act('CONTINUE'), 800)`);
 await run(`caption('Once, at seven days: back up your progress.'); q('.nudge7').scrollIntoView({ block: 'center', behavior: 'smooth' }); await wait(3400); await tap(act('DISMISS_NUDGE'), 600)`);
 await travel('Two days away with no freeze: the streak ends. The best stays.', `d.streak = { n: 7, best: 7, last: T - 2 }; d.freezes = 0; d.quests = null`);

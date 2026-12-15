@@ -30,7 +30,7 @@ function finish(s, missFirst) {
 const start = () => R(E.initial(), day(100));
 
 describe('A Lesson entered part-way is never judged clean', () => {
-  it('a miss before a reload still costs the clean bonus and the gold chest', () => {
+  it('a miss before a reload still costs the clean bonus and the clean Pick', () => {
     let s = R(start(), { type: 'OPEN_STATION', value: 's1', at: 1000 });
     while (s.phase !== 'check') s = R(s, { type: 'CONTINUE' });
     s = R(s, { type: 'ANSWER', value: wrongFor(FI.content.item('s1', s.current)) });
@@ -39,7 +39,7 @@ describe('A Lesson entered part-way is never judged clean', () => {
     expect(again.tally.partial).toBe(true);
     again = finish(again);
     expect(again.end.clean).toBe(false);
-    expect(again.end.chest.gold).toBe(false);
+    expect(again.end.pick.clean).toBe(false);
     expect(again.awarded['clean:s1']).toBeUndefined();
   });
 
@@ -47,13 +47,13 @@ describe('A Lesson entered part-way is never judged clean', () => {
     const cards = FI.content.station('s1').items.filter((i) => i.kind === 'card');
     const s = finish(R(start(), { type: 'OPEN_AT', value: { stationId: 's1', cardId: cards[cards.length - 1].id }, at: 0 }));
     expect(s.end.clean).toBe(false);
-    expect(s.end.chest.gold).toBe(false);
+    expect(s.end.pick.clean).toBe(false);
   });
 
   it('a Lesson played from its first Card with no miss is still clean', () => {
     const s = finish(R(start(), { type: 'OPEN_STATION', value: 's1', at: 0 }));
     expect(s.end.clean).toBe(true);
-    expect(s.end.chest.gold).toBe(true);
+    expect(s.end.pick.clean).toBe(true);
   });
 });
 
