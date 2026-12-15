@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadModules } from './load.mjs';
+import { ADDED_BOOKS } from './helpers.mjs';
 import { reducer } from './helpers.mjs';
 
 // Decisions 30 to 37, ADR-0010: books are Sections of Circles of Lessons, loaded on demand.
@@ -50,6 +51,8 @@ describe('Manifest: Sections of Circles of Lessons', () => {
 
   it('the ten reading-order books are high tier; other must-reads mid; optionals low', () => {
     for (const sec of books) {
+      // An owner-approved added book (issue #60) has the tier the owner set for it, so it is not held to the source rule.
+      if (ADDED_BOOKS.includes(sec.bookId)) { expect(['high', 'mid', 'low'], sec.bookId).toContain(sec.tier); continue; }
       const expected = content.readingOrder.includes(sec.bookId) ? 'high' : sec.must ? 'mid' : 'low';
       expect(sec.tier, sec.bookId).toBe(expected);
     }

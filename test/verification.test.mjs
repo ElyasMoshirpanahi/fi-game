@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateBook } from '../scripts/validate-book-v3.mjs';
 import { loadModules } from './load.mjs';
+import { SOURCE_BOOKS, ADDED_BOOKS } from './helpers.mjs';
 
 // Spec 6 (issue #13): every Card with a specific figure or a quotation was checked against a source
 // that can be cited, and every book names the edition its Lessons follow.
@@ -40,9 +41,15 @@ describe('Edition', () => {
 });
 
 describe('Verification record', () => {
-  it('covers all 28 books and the 458 Cards listed before the pass', () => {
-    expect(bookIds).toHaveLength(28);
-    expect(Object.values(listed).reduce((n, ids) => n + ids.length, 0)).toBe(458);
+  it('covers all 28 source books and the 458 Cards listed before the pass', () => {
+    const source = bookIds.filter((id) => !ADDED_BOOKS.includes(id));
+    expect(source).toHaveLength(SOURCE_BOOKS);
+    expect(source.reduce((n, id) => n + listed[id].length, 0)).toBe(458);
+  });
+
+  it('covers every owner-approved added book (issue #60), and no other', () => {
+    for (const id of ADDED_BOOKS) expect(bookIds, id).toContain(id);
+    expect(bookIds).toHaveLength(SOURCE_BOOKS + ADDED_BOOKS.length);
   });
 
   for (const id of bookIds) {

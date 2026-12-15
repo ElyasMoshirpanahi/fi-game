@@ -1,0 +1,1426 @@
+{
+  "id": "b29",
+  "title": "The 1-Page Marketing Plan",
+  "author": {
+    "en": "Allan Dib",
+    "fa": "Allan Dib"
+  },
+  "year": 2016,
+  "edition": {
+    "en": "1st edition, 2016",
+    "fa": "ویراست اول، ۲۰۱۶"
+  },
+  "stage": 5,
+  "must": false,
+  "why": {
+    "en": "Marketing a small business on one page",
+    "fa": "بازاریابی یک کسب‌وکار کوچک در یک صفحه"
+  },
+  "badge": {
+    "en": "Nine Squares, One Page",
+    "fa": "نُه خانه، یک صفحه"
+  },
+  "tier": "mid",
+  "complexity": 2,
+  "circles": [
+    {
+      "id": "b29c1",
+      "title": {
+        "en": "The plan on one page and the before phase",
+        "fa": "برنامه در یک صفحه و مرحلهٔ «پیش»"
+      },
+      "lessons": [
+        {
+          "id": "b29c1l1",
+          "title": {
+            "en": "Nine squares, three phases",
+            "fa": "نُه خانه، سه مرحله"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b29c1l1p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils the introduction and the one-page plan the book is built on. It matters because a small AI product people pay for needs a marketing plan as clear as its code.",
+                "fa": "این درس مقدمه و برنامهٔ یک‌صفحه‌ای را که کتاب بر آن بنا شده خلاصه می‌کند. مهم است چون یک محصول کوچک AI که مردم برایش پول بدهند، به برنامهٔ بازاریابی‌ای نیاز دارد که به اندازهٔ کدش روشن باشد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l1p2",
+              "text": {
+                "en": "Dib writes for small businesses and sees marketing as their biggest point of leverage. Many of them never grow past a modest living for the owner.",
+                "fa": "Dib برای کسب‌وکارهای کوچک می‌نویسد و بازاریابی را بزرگ‌ترین اهرم آن‌ها می‌داند. بسیاری از این کسب‌وکارها هیچ‌وقت از یک درآمد معمولی برای صاحبشان فراتر نمی‌روند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l1p3",
+              "text": {
+                "en": "Strategy is the big picture and tactics are the single actions. Tactics without strategy is what the book calls bright shiny object syndrome: jumping from one new tool to the next.",
+                "fa": "استراتژی تصویر کلی است و تاکتیک‌ها کارهای تک‌تک. تاکتیک بدون استراتژی همان است که کتاب «سندرم شیء براق» (bright shiny object syndrome) می‌نامد: پریدن از یک ابزار تازه به ابزار بعدی."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l1k1",
+              "type": "tap",
+              "source": "b29c1l1p3",
+              "prompt": {
+                "en": "What does the book call tactics without strategy?",
+                "fa": "کتاب تاکتیک بدون استراتژی را چه می‌نامد؟"
+              },
+              "fare": {
+                "en": "Jumping from one new marketing tool to the next with no plan has what name in the book?",
+                "fa": "پریدن بی‌برنامه از یک ابزار بازاریابی تازه به ابزار بعدی در کتاب چه نامی دارد؟"
+              },
+              "options": [
+                {
+                  "en": "Paralysis by analysis",
+                  "fa": "فلج از فرط تحلیل"
+                },
+                {
+                  "en": "Bright shiny object syndrome",
+                  "fa": "سندرم شیء براق"
+                },
+                {
+                  "en": "Direct response marketing",
+                  "fa": "بازاریابی پاسخ مستقیم"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l1p4",
+              "text": {
+                "en": "The opposite trap is strategy without tactics, which the book calls paralysis by analysis. You plan for ever and never act.",
+                "fa": "دام مخالف، استراتژی بدون تاکتیک است که کتاب آن را «فلج از فرط تحلیل» (paralysis by analysis) می‌نامد. همیشه برنامه می‌ریزی و هیچ‌وقت عمل نمی‌کنی."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l1p5",
+              "text": {
+                "en": "Big companies can spend on brand building and wait years for it to pay. The book says a small business should use direct response marketing instead, where every ad asks for a reply you can measure.",
+                "fa": "شرکت‌های بزرگ می‌توانند خرج برندسازی کنند و سال‌ها منتظر نتیجه بمانند. کتاب می‌گوید کسب‌وکار کوچک باید به‌جای آن بازاریابی پاسخ مستقیم به کار ببرد، یعنی هر تبلیغ پاسخی بخواهد که بتوانی اندازه‌اش بگیری."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l1k2",
+              "type": "tf",
+              "source": "b29c1l1p5",
+              "prompt": {
+                "en": "The book says a small business should copy the brand advertising of big companies.",
+                "fa": "کتاب می‌گوید کسب‌وکار کوچک باید تبلیغات برندسازی شرکت‌های بزرگ را تقلید کند."
+              },
+              "fare": {
+                "en": "According to Dib, a small firm does best by imitating the image ads that large brands run.",
+                "fa": "به گفتهٔ Dib، بهترین کار برای یک شرکت کوچک تقلید از تبلیغات تصویری برندهای بزرگ است."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l1p6",
+              "text": {
+                "en": "The whole plan fits on one page of nine squares, split into three phases: before, during and after.",
+                "fa": "کل برنامه در یک صفحه با نُه خانه جا می‌شود که به سه مرحله تقسیم شده است: «پیش»، «حین» و «پس»."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l1p7",
+              "text": {
+                "en": "In the before phase you deal with prospects, people who do not know you yet. The goal is to make them aware of you and turn them into leads.",
+                "fa": "در مرحلهٔ «پیش» با مشتریان بالقوه سروکار داری، کسانی که هنوز تو را نمی‌شناسند. هدف این است که از تو باخبر شوند و به سرنخ (lead) تبدیل شوند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l1p8",
+              "text": {
+                "en": "In the during phase you deal with leads, people who have shown interest. The goal is to get them to like and trust you enough to buy.",
+                "fa": "در مرحلهٔ «حین» با سرنخ‌ها سروکار داری، کسانی که علاقه نشان داده‌اند. هدف این است که آن‌قدر از تو خوششان بیاید و به تو اعتماد کنند که بخرند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l1k3",
+              "type": "order",
+              "source": "b29c1l1p6",
+              "prompt": {
+                "en": "Put the three phases of the plan in order.",
+                "fa": "سه مرحلهٔ برنامه را به ترتیب بچین."
+              },
+              "fare": {
+                "en": "Arrange the phases from the first one to the last.",
+                "fa": "مرحله‌ها را از نخستین تا آخرین مرتب کن."
+              },
+              "options": [
+                {
+                  "en": "During",
+                  "fa": "حین"
+                },
+                {
+                  "en": "After",
+                  "fa": "پس"
+                },
+                {
+                  "en": "Before",
+                  "fa": "پیش"
+                }
+              ],
+              "answer": [
+                2,
+                0,
+                1
+              ]
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l1p9",
+              "text": {
+                "en": "In the after phase you deal with customers. The goal is to turn them into raving fans who buy again and send others to you.",
+                "fa": "در مرحلهٔ «پس» با مشتریان سروکار داری. هدف این است که آن‌ها را به طرفداران پروپاقرصی تبدیل کنی که دوباره می‌خرند و دیگران را پیش تو می‌فرستند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l1p10",
+              "text": {
+                "en": "Each phase has three squares. Before holds target market, message and media; during holds lead capture, lead nurturing and sales conversion.",
+                "fa": "هر مرحله سه خانه دارد. «پیش» شامل بازار هدف، پیام و رسانه است؛ «حین» شامل جذب سرنخ، پرورش سرنخ و تبدیل به فروش."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l1p11",
+              "text": {
+                "en": "After holds a world-class experience, customer lifetime value, and orchestrating and stimulating referrals. The book gives one chapter to each square.",
+                "fa": "«پس» شامل تجربهٔ درجه‌یک، ارزش طول عمر مشتری، و سازمان‌دادن و برانگیختن معرفی‌هاست. کتاب برای هر خانه یک فصل دارد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l1k4",
+              "type": "tap",
+              "source": "b29c1l1p11",
+              "prompt": {
+                "en": "Which square belongs to the after phase?",
+                "fa": "کدام خانه به مرحلهٔ «پس» تعلق دارد؟"
+              },
+              "fare": {
+                "en": "Of these squares, which one comes once someone is already a customer?",
+                "fa": "از این خانه‌ها، کدام مربوط به زمانی است که طرف دیگر مشتری شده؟"
+              },
+              "options": [
+                {
+                  "en": "Nurturing leads",
+                  "fa": "پرورش سرنخ"
+                },
+                {
+                  "en": "The target market",
+                  "fa": "بازار هدف"
+                },
+                {
+                  "en": "Lifetime value",
+                  "fa": "ارزش طول عمر"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l1p12",
+              "text": {
+                "en": "Applied to you: for a small AI product, the nine squares are one page you can fill in before writing more code. An empty square shows where the plan is missing.",
+                "fa": "برای تو: برای یک محصول کوچک AI، نُه خانه یک صفحه است که می‌توانی پیش از نوشتن کد بیشتر، آن را پر کنی. یک خانهٔ خالی نشان می‌دهد برنامه کجا کم است."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l1k5",
+              "type": "tf",
+              "source": "b29c1l1p4",
+              "prompt": {
+                "en": "Strategy without tactics is what the book calls paralysis by analysis.",
+                "fa": "استراتژی بدون تاکتیک همان است که کتاب «فلج از فرط تحلیل» می‌نامد."
+              },
+              "fare": {
+                "en": "In the book, planning without ever acting goes by the name paralysis by analysis.",
+                "fa": "در کتاب، برنامه‌ریزی بدون عمل نامش «فلج از فرط تحلیل» است."
+              },
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "b29c1l2",
+          "title": {
+            "en": "Target market and message",
+            "fa": "بازار هدف و پیام"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b29c1l2p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils chapters 1 and 2: choosing a target market and crafting a message for it. It matters because an AI tool built for everyone is heard by no one.",
+                "fa": "این درس فصل‌های ۱ و ۲ را خلاصه می‌کند: انتخاب بازار هدف و ساختن پیام برای آن. مهم است چون ابزار AI که برای همه ساخته شود، صدایش به هیچ‌کس نمی‌رسد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l2p2",
+              "text": {
+                "en": "The first square is the target market, and the book says to pick a narrow niche. Trying to sell to everyone turns you into a generalist who has little to stand on but price.",
+                "fa": "نخستین خانه بازار هدف است و کتاب می‌گوید یک بازار باریک (niche) انتخاب کن. فروختن به همه تو را به یک همه‌کاره تبدیل می‌کند که جز قیمت تکیه‌گاهی ندارد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l2p3",
+              "text": {
+                "en": "Focus narrow and go deep. The book says to dominate one niche first, then move to the next one.",
+                "fa": "باریک تمرکز کن و عمیق برو. کتاب می‌گوید اول بر یک بازار باریک مسلط شو، بعد سراغ بعدی برو."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l2k1",
+              "type": "tap",
+              "source": "b29c1l2p3",
+              "prompt": {
+                "en": "How does the book say to approach niches?",
+                "fa": "کتاب می‌گوید با بازارهای باریک چطور برخورد کنی؟"
+              },
+              "fare": {
+                "en": "What order of attack on markets does the book recommend?",
+                "fa": "کتاب چه ترتیبی را برای ورود به بازارها پیشنهاد می‌کند؟"
+              },
+              "options": [
+                {
+                  "en": "Enter every market at once",
+                  "fa": "همزمان وارد همهٔ بازارها شو"
+                },
+                {
+                  "en": "Dominate one niche first",
+                  "fa": "اول بر یک بازار باریک مسلط شو"
+                },
+                {
+                  "en": "Copy the biggest competitor",
+                  "fa": "از بزرگ‌ترین رقیب تقلید کن"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l2p4",
+              "text": {
+                "en": "To choose a niche, the book offers the PVP index. You score each possible segment from 1 to 10 on personal fulfillment, value to the marketplace and profitability.",
+                "fa": "برای انتخاب بازار باریک، کتاب شاخص PVP را پیشنهاد می‌کند. به هر بخش ممکن از بازار در سه چیز از ۱ تا ۱۰ نمره می‌دهی: رضایت شخصی، ارزش برای بازار و سودآوری."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l2p5",
+              "text": {
+                "en": "Personal fulfillment asks how much you would enjoy serving that segment. Value to the marketplace asks how much they would pay, and profitability asks how much profit it leaves you.",
+                "fa": "رضایت شخصی می‌پرسد چقدر از خدمت به آن بخش لذت می‌بری. ارزش برای بازار می‌پرسد چقدر پول می‌دهند، و سودآوری می‌پرسد چه سودی برایت می‌ماند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l2k2",
+              "type": "tap",
+              "source": "b29c1l2p5",
+              "prompt": {
+                "en": "Which three things does the PVP index score?",
+                "fa": "شاخص PVP به کدام سه چیز نمره می‌دهد؟"
+              },
+              "fare": {
+                "en": "When you rate a segment with the PVP index, what do you rate?",
+                "fa": "وقتی با شاخص PVP به یک بخش بازار نمره می‌دهی، به چه چیزهایی نمره می‌دهی؟"
+              },
+              "options": [
+                {
+                  "en": "Price, sales volume and promotion",
+                  "fa": "قیمت، حجم فروش و تبلیغ"
+                },
+                {
+                  "en": "Popularity, web visits and press reach",
+                  "fa": "محبوبیت، بازدید سایت و پوشش رسانه"
+                },
+                {
+                  "en": "Fulfillment, value and profitability",
+                  "fa": "رضایت، ارزش و سودآوری"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l2p6",
+              "text": {
+                "en": "Then describe your ideal customer as an avatar: their fears, desires, habits and the words they use. The more specific the picture, the easier it is to speak to them.",
+                "fa": "بعد مشتری ایدئالت را به شکل یک آواتار توصیف کن: ترس‌ها، خواسته‌ها، عادت‌ها و کلماتی که به کار می‌برند. هرچه تصویر دقیق‌تر باشد، حرف زدن با آن‌ها آسان‌تر است."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l2k3",
+              "type": "tf",
+              "source": "b29c1l2p6",
+              "prompt": {
+                "en": "The book wants the ideal customer described as broadly as possible.",
+                "fa": "کتاب می‌خواهد مشتری ایدئال تا حد ممکن کلی توصیف شود."
+              },
+              "fare": {
+                "en": "A vague, wide sketch of the customer is what the avatar exercise asks for.",
+                "fa": "تمرین آواتار یک طرح مبهم و گسترده از مشتری می‌خواهد."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l2p7",
+              "text": {
+                "en": "Chapter 2 is the message. The book says each ad should have one objective, and anything that does not serve it, even your logo, can go.",
+                "fa": "فصل ۲ دربارهٔ پیام است. کتاب می‌گوید هر تبلیغ باید یک هدف داشته باشد، و هر چیزی که به آن کمک نکند، حتی لوگوی تو، می‌تواند حذف شود."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l2p8",
+              "text": {
+                "en": "Your unique selling proposition, or USP, answers why someone should buy from you rather than a competitor. Claiming quality or great service does not answer it, since everyone claims that.",
+                "fa": "پیشنهاد فروش منحصربه‌فرد یا USP جواب این است که چرا کسی باید از تو بخرد و نه از رقیب. ادعای کیفیت یا خدمات عالی جوابش نیست، چون همه همین را ادعا می‌کنند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l2k4",
+              "type": "tap",
+              "source": "b29c1l2p8",
+              "prompt": {
+                "en": "What question does a USP answer?",
+                "fa": "USP به چه سؤالی جواب می‌دهد؟"
+              },
+              "fare": {
+                "en": "Which question should your unique selling proposition settle for a buyer?",
+                "fa": "پیشنهاد فروش منحصربه‌فرد تو باید کدام سؤال خریدار را حل کند؟"
+              },
+              "options": [
+                {
+                  "en": "How low can your price go",
+                  "fa": "قیمتت تا کجا پایین می‌آید"
+                },
+                {
+                  "en": "Why buy from you, not a competitor",
+                  "fa": "چرا از تو بخرند، نه از رقیب"
+                },
+                {
+                  "en": "Which logo your brand should use",
+                  "fa": "برندت کدام لوگو را داشته باشد"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l2p9",
+              "text": {
+                "en": "Clear beats clever. The book says people buy on emotion first and justify the purchase with logic afterwards.",
+                "fa": "روشن بودن از زیرکی مهم‌تر است. کتاب می‌گوید مردم اول با احساس می‌خرند و بعد خریدشان را با منطق توجیه می‌کنند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l2p10",
+              "text": {
+                "en": "A message should also face the elephant in the room: the doubt a buyer has but does not say. Naming it openly builds trust.",
+                "fa": "پیام باید با «فیل وسط اتاق» هم روبه‌رو شود: تردیدی که خریدار دارد اما به زبان نمی‌آورد. گفتن آشکار آن اعتماد می‌سازد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l2k5",
+              "type": "tf",
+              "source": "b29c1l2p9",
+              "prompt": {
+                "en": "The book says people buy on logic first and feel emotion afterwards.",
+                "fa": "کتاب می‌گوید مردم اول با منطق می‌خرند و بعد احساس می‌کنند."
+              },
+              "fare": {
+                "en": "In Dib's view, reason drives a purchase and feelings only follow later.",
+                "fa": "از نگاه Dib، عقل خرید را پیش می‌برد و احساس فقط بعداً می‌آید."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l2p11",
+              "text": {
+                "en": "Another tool is an enemy in common: something you and your customer are both against, which puts you on the same side.",
+                "fa": "ابزار دیگر «دشمن مشترک» است: چیزی که تو و مشتری هر دو با آن مخالفید و شما را در یک جبهه قرار می‌دهد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l2p12",
+              "text": {
+                "en": "Applied to you: a niche for an AI product could be one kind of professional with one painful task. Your USP then says why your tool fits them better than a general one.",
+                "fa": "برای تو: بازار باریک یک محصول AI می‌تواند یک نوع متخصص با یک کار دردسرساز باشد. آن‌وقت USP تو می‌گوید چرا ابزارت از یک ابزار عمومی بهتر به کارشان می‌آید."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l2k6",
+              "type": "tap",
+              "source": "b29c1l2p10",
+              "prompt": {
+                "en": "What does facing the elephant in the room build?",
+                "fa": "روبه‌رو شدن با «فیل وسط اتاق» چه چیزی می‌سازد؟"
+              },
+              "fare": {
+                "en": "Naming the doubt a buyer keeps silent about earns you what?",
+                "fa": "گفتن تردیدی که خریدار پنهانش می‌کند، چه چیزی برایت می‌آورد؟"
+              },
+              "options": [
+                {
+                  "en": "Urgency",
+                  "fa": "فوریت"
+                },
+                {
+                  "en": "Trust",
+                  "fa": "اعتماد"
+                },
+                {
+                  "en": "Fear",
+                  "fa": "ترس"
+                }
+              ],
+              "answer": 1
+            }
+          ]
+        },
+        {
+          "id": "b29c1l3",
+          "title": {
+            "en": "Reaching prospects with media",
+            "fa": "رسیدن به مشتری بالقوه با رسانه"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b29c1l3p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils chapter 3, reaching prospects with advertising media. It matters because even a good AI product earns nothing if the right people never see it.",
+                "fa": "این درس فصل ۳ یعنی رسیدن به مشتریان بالقوه با رسانهٔ تبلیغاتی را خلاصه می‌کند. مهم است چون حتی یک محصول AI خوب هم اگر آدم‌های درست آن را نبینند، هیچ درآمدی ندارد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l3p2",
+              "text": {
+                "en": "The book names three parts of a campaign: the right market, the right message and the right media. Getting the media right does little if the first two are wrong.",
+                "fa": "کتاب سه جزء یک کارزار را نام می‌برد: بازار درست، پیام درست و رسانهٔ درست. اگر دو تای اول غلط باشند، درست بودن رسانه کمکی نمی‌کند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l3k1",
+              "type": "order",
+              "source": "b29c1l3p2",
+              "prompt": {
+                "en": "Put the three squares of the before phase in order.",
+                "fa": "سه خانهٔ مرحلهٔ «پیش» را به ترتیب بچین."
+              },
+              "fare": {
+                "en": "Arrange these parts of a campaign in the order the plan takes them.",
+                "fa": "این اجزای کارزار را به ترتیبی که برنامه به آن‌ها می‌پردازد مرتب کن."
+              },
+              "options": [
+                {
+                  "en": "Media",
+                  "fa": "رسانه"
+                },
+                {
+                  "en": "Market",
+                  "fa": "بازار"
+                },
+                {
+                  "en": "Message",
+                  "fa": "پیام"
+                }
+              ],
+              "answer": [
+                1,
+                2,
+                0
+              ]
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l3p3",
+              "text": {
+                "en": "Media comes third, after market and message: you pick a channel once you know who you are talking to and what you will say.",
+                "fa": "رسانه سومین است، بعد از بازار و پیام: کانال را وقتی انتخاب می‌کنی که بدانی با چه کسی حرف می‌زنی و چه می‌گویی."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l3p4",
+              "text": {
+                "en": "Two numbers decide whether a channel works: what it costs to win a customer, and what that customer is worth over time. The book calls them customer acquisition cost and lifetime value.",
+                "fa": "دو عدد تعیین می‌کنند یک کانال جواب می‌دهد یا نه: هزینهٔ به دست آوردن یک مشتری، و ارزش آن مشتری در طول زمان. کتاب آن‌ها را هزینهٔ جذب مشتری و ارزش طول عمر می‌نامد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l3k2",
+              "type": "tap",
+              "source": "b29c1l3p4",
+              "prompt": {
+                "en": "Which two numbers does the book tie to a channel?",
+                "fa": "کتاب کدام دو عدد را به یک کانال ربط می‌دهد؟"
+              },
+              "fare": {
+                "en": "To judge whether an ad channel works, which pair of figures do you track?",
+                "fa": "برای سنجیدن اینکه یک کانال تبلیغاتی جواب می‌دهد، کدام دو عدد را دنبال می‌کنی؟"
+              },
+              "options": [
+                {
+                  "en": "Acquisition cost and lifetime value",
+                  "fa": "هزینهٔ جذب و ارزش طول عمر"
+                },
+                {
+                  "en": "Number of likes and total follower count",
+                  "fa": "تعداد لایک‌ها و کل دنبال‌کننده‌ها"
+                },
+                {
+                  "en": "Page views and email open rate",
+                  "fa": "بازدید صفحه و نرخ باز شدن ایمیل"
+                }
+              ],
+              "answer": 0
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l3p5",
+              "text": {
+                "en": "If a customer is worth more over their lifetime than it costs to win them, the channel can pay for itself. Knowing both numbers lets you spend on ads without guessing.",
+                "fa": "اگر ارزش یک مشتری در طول عمرش بیشتر از هزینهٔ جذبش باشد، کانال می‌تواند هزینهٔ خودش را دربیاورد. دانستن هر دو عدد یعنی بدون حدس زدن خرج تبلیغ کنی."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l3p6",
+              "text": {
+                "en": "The book prefers direct response ads that ask for a reply you can measure. You track what each ad brings in and drop the ones that do not pay.",
+                "fa": "کتاب تبلیغات پاسخ مستقیم را ترجیح می‌دهد که پاسخی قابل اندازه‌گیری می‌خواهند. دنبال می‌کنی هر تبلیغ چه می‌آورد و آن‌هایی را که نمی‌صرفند کنار می‌گذاری."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l3p7",
+              "text": {
+                "en": "It warns against relying on a single source of leads. Several channels protect you when one of them stops working.",
+                "fa": "کتاب دربارهٔ تکیه بر تنها یک منبع سرنخ هشدار می‌دهد. وقتی یکی از کانال‌ها از کار بیفتد، داشتن چند کانال از تو محافظت می‌کند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l3k3",
+              "type": "tf",
+              "source": "b29c1l3p7",
+              "prompt": {
+                "en": "The book says one strong lead channel is enough.",
+                "fa": "کتاب می‌گوید یک کانال قوی برای سرنخ کافی است."
+              },
+              "fare": {
+                "en": "Dib is relaxed about a business that gets all its leads from one place.",
+                "fa": "Dib با کسب‌وکاری که همهٔ سرنخ‌هایش را از یک جا می‌گیرد مشکلی ندارد."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l3p8",
+              "text": {
+                "en": "Own your marketing assets, such as your email list, website and blog. On social media, the book treats the aim as building relationships rather than selling.",
+                "fa": "دارایی‌های بازاریابی‌ات مثل فهرست ایمیل، وب‌سایت و وبلاگ را مال خودت کن. در شبکه‌های اجتماعی، کتاب هدف را ساختن رابطه می‌داند نه فروختن."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l3p9",
+              "text": {
+                "en": "Email gets special praise as a channel you own. The book's email rules include: give value, do not spam and sound like a human, not a company.",
+                "fa": "ایمیل به‌عنوان کانالی که مال خودت است تحسین ویژه می‌گیرد. قواعد ایمیل در کتاب شامل ارزش دادن، اسپم نکردن و شبیه یک انسان حرف زدن است، نه یک شرکت."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l3k4",
+              "type": "tap",
+              "source": "b29c1l3p9",
+              "prompt": {
+                "en": "Which is one of the book's email rules?",
+                "fa": "کدام یکی از قواعد ایمیل در کتاب است؟"
+              },
+              "fare": {
+                "en": "Among these habits, which one fits how the book wants you to use email?",
+                "fa": "از این عادت‌ها، کدام با شیوه‌ای که کتاب برای ایمیل می‌خواهد جور است؟"
+              },
+              "options": [
+                {
+                  "en": "Send only when you have a sale",
+                  "fa": "فقط وقت حراج ایمیل بفرست"
+                },
+                {
+                  "en": "Buy a big list of email addresses",
+                  "fa": "یک فهرست بزرگ آدرس ایمیل بخر"
+                },
+                {
+                  "en": "Give value and sound human",
+                  "fa": "ارزش بده و انسانی بنویس"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l3p10",
+              "text": {
+                "en": "Physical mail still has a place. The book uses it to complement email, not to replace it.",
+                "fa": "نامهٔ کاغذی هنوز جای خودش را دارد. کتاب از آن برای تکمیل ایمیل استفاده می‌کند، نه جایگزینی آن."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l3p11",
+              "text": {
+                "en": "A good ad still follows the message rules: one objective and a clear call to action, such as asking the reader to download a free report.",
+                "fa": "یک تبلیغ خوب همچنان از قواعد پیام پیروی می‌کند: یک هدف و یک دعوت روشن به اقدام، مثلاً اینکه خواننده یک گزارش رایگان دانلود کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c1l3p12",
+              "text": {
+                "en": "Applied to you: before paying for ads for an AI product, write down what one customer is worth and what you can pay to win one. Those two numbers set the budget.",
+                "fa": "برای تو: پیش از پول دادن برای تبلیغ یک محصول AI، بنویس یک مشتری چقدر می‌ارزد و چقدر می‌توانی برای جذبش بپردازی. همین دو عدد بودجه را تعیین می‌کنند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c1l3k5",
+              "type": "tf",
+              "source": "b29c1l3p11",
+              "prompt": {
+                "en": "The book says a good ad ends with a clear call to action.",
+                "fa": "کتاب می‌گوید تبلیغ خوب با یک دعوت روشن به اقدام تمام می‌شود."
+              },
+              "fare": {
+                "en": "Per the book, an ad should tell the reader plainly what to do next.",
+                "fa": "طبق کتاب، تبلیغ باید صریح به خواننده بگوید قدم بعدی چیست."
+              },
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b29c2",
+      "title": {
+        "en": "From lead to raving fan",
+        "fa": "از سرنخ تا طرفدار پروپاقرص"
+      },
+      "lessons": [
+        {
+          "id": "b29c2l1",
+          "title": {
+            "en": "Capturing and nurturing leads",
+            "fa": "جذب و پرورش سرنخ‌ها"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b29c2l1p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils chapters 4 and 5, capturing leads and nurturing them. It matters because most people who visit your AI product page will not pay on the first visit.",
+                "fa": "این درس فصل‌های ۴ و ۵ یعنی جذب سرنخ‌ها و پرورش آن‌ها را خلاصه می‌کند. مهم است چون بیشتر کسانی که صفحهٔ محصول AI تو را می‌بینند، در همان بازدید اول پول نمی‌دهند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l1p2",
+              "text": {
+                "en": "A lead is a prospect who has raised a hand and shown interest. Your job is to capture that interest before it fades.",
+                "fa": "سرنخ مشتری بالقوه‌ای است که دستش را بالا برده و علاقه نشان داده. کار تو این است که آن علاقه را پیش از محو شدن ثبت کنی."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l1p3",
+              "text": {
+                "en": "Every lead who responds should go into a database, ideally a CRM. A name you never recorded is a lead you lost.",
+                "fa": "هر سرنخی که پاسخ می‌دهد باید وارد یک پایگاه داده شود، بهتر از همه یک CRM. نامی که ثبتش نکردی، سرنخی است که از دست دادی."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l1k1",
+              "type": "tap",
+              "source": "b29c2l1p3",
+              "prompt": {
+                "en": "Where should every responding lead go, per the book?",
+                "fa": "طبق کتاب، هر سرنخی که پاسخ می‌دهد باید کجا برود؟"
+              },
+              "fare": {
+                "en": "Someone answers your ad. What does the book say to do with their details?",
+                "fa": "کسی به تبلیغت پاسخ می‌دهد. کتاب می‌گوید با مشخصاتش چه کنی؟"
+              },
+              "options": [
+                {
+                  "en": "Onto a paper sticky note",
+                  "fa": "روی یک کاغذ یادداشت چسبی"
+                },
+                {
+                  "en": "Straight to a sales call",
+                  "fa": "مستقیم به تماس فروش"
+                },
+                {
+                  "en": "Into a database or CRM",
+                  "fa": "به یک پایگاه داده یا CRM"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l1p4",
+              "text": {
+                "en": "Instead of asking for a sale at once, the book suggests offering something of value, such as a free report, in exchange for contact details.",
+                "fa": "به‌جای درخواست فوری فروش، کتاب پیشنهاد می‌کند چیزی ارزشمند، مثلاً یک گزارش رایگان، در ازای اطلاعات تماس بدهی."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l1p5",
+              "text": {
+                "en": "Steady lead flow comes from marketing infrastructure: a system designed from first contact to sale, not a string of one-off efforts.",
+                "fa": "جریان پایدار سرنخ از زیرساخت بازاریابی می‌آید: سیستمی که از اولین تماس تا فروش طراحی شده، نه رشته‌ای از تلاش‌های یک‌باره."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l1k2",
+              "type": "tf",
+              "source": "b29c2l1p4",
+              "prompt": {
+                "en": "The book suggests offering something of value in return for contact details.",
+                "fa": "کتاب پیشنهاد می‌کند در ازای اطلاعات تماس چیزی ارزشمند بدهی."
+              },
+              "fare": {
+                "en": "Per Dib, a free report traded for an email address is a sound way to capture a lead.",
+                "fa": "به گفتهٔ Dib، دادن یک گزارش رایگان در ازای آدرس ایمیل راه درستی برای جذب سرنخ است."
+              },
+              "answer": true
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l1p6",
+              "text": {
+                "en": "Chapter 5 starts from one idea: the money is in the follow-up. Many leads are not ready to buy today, and the business that keeps in touch wins them later.",
+                "fa": "فصل ۵ از یک ایده شروع می‌شود: پول در پیگیری است. بسیاری از سرنخ‌ها امروز آمادهٔ خرید نیستند، و کسب‌وکاری که در تماس می‌ماند بعداً آن‌ها را به دست می‌آورد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l1p7",
+              "text": {
+                "en": "The book compares nurturing to farming rather than hunting. You keep giving value over time until the lead is ready.",
+                "fa": "کتاب پرورش سرنخ را به کشاورزی تشبیه می‌کند، نه شکار. در طول زمان مدام ارزش می‌دهی تا سرنخ آماده شود."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l1p8",
+              "text": {
+                "en": "Be a welcome guest, not a pest: each contact should be useful enough that the lead is glad to hear from you.",
+                "fa": "مهمان خوشایند باش، نه مزاحم: هر تماس باید آن‌قدر مفید باشد که سرنخ از شنیدن خبری از تو خوشحال شود."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l1k3",
+              "type": "tap",
+              "source": "b29c2l1p7",
+              "prompt": {
+                "en": "What does the book compare nurturing to?",
+                "fa": "کتاب پرورش سرنخ را به چه تشبیه می‌کند؟"
+              },
+              "fare": {
+                "en": "Which image does Dib use for the slow work of nurturing leads?",
+                "fa": "Dib برای کار آهستهٔ پرورش سرنخ از چه تصویری استفاده می‌کند؟"
+              },
+              "options": [
+                {
+                  "en": "Hunting",
+                  "fa": "شکار"
+                },
+                {
+                  "en": "Farming",
+                  "fa": "کشاورزی"
+                },
+                {
+                  "en": "Fishing",
+                  "fa": "ماهیگیری"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l1p9",
+              "text": {
+                "en": "One tool is the shock and awe package: a physical box of useful material sent to a lead. It arrives in the hand and stands out from a full inbox.",
+                "fa": "یکی از ابزارها «بستهٔ شوک و حیرت» (shock and awe) است: یک بستهٔ فیزیکی پر از مطالب مفید که برای سرنخ فرستاده می‌شود. به دستش می‌رسد و در برابر صندوق ایمیل شلوغ به چشم می‌آید."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l1k4",
+              "type": "tf",
+              "source": "b29c2l1p9",
+              "prompt": {
+                "en": "The shock and awe package in the book is a series of discount emails.",
+                "fa": "بستهٔ شوک و حیرت در کتاب مجموعه‌ای از ایمیل‌های تخفیف است."
+              },
+              "fare": {
+                "en": "Dib's shock and awe package lives only in the inbox, as a run of price-cut messages.",
+                "fa": "بستهٔ شوک و حیرت Dib فقط در صندوق ایمیل است، به شکل پیام‌های پشت‌سرهم تخفیف."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l1p10",
+              "text": {
+                "en": "The book also suggests a marketing calendar, so follow-ups happen on a schedule, not only when you remember.",
+                "fa": "کتاب یک تقویم بازاریابی هم پیشنهاد می‌کند تا پیگیری‌ها طبق برنامه انجام شوند، نه فقط وقتی یادت می‌آید."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l1k5",
+              "type": "tap",
+              "source": "b29c2l1p10",
+              "prompt": {
+                "en": "What keeps follow-ups on a schedule in the book?",
+                "fa": "در کتاب چه چیزی پیگیری‌ها را طبق برنامه نگه می‌دارد؟"
+              },
+              "fare": {
+                "en": "Which tool stops follow-up from depending on your memory?",
+                "fa": "کدام ابزار نمی‌گذارد پیگیری به حافظهٔ تو وابسته باشد؟"
+              },
+              "options": [
+                {
+                  "en": "A daily to-do list",
+                  "fa": "یک فهرست کار روزانه"
+                },
+                {
+                  "en": "A marketing calendar",
+                  "fa": "یک تقویم بازاریابی"
+                },
+                {
+                  "en": "A sales quota",
+                  "fa": "یک سهمیهٔ فروش"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l1p11",
+              "text": {
+                "en": "Event-triggered messages answer what a lead does, such as signing up or going quiet. With the calendar, they keep nurturing running without daily effort.",
+                "fa": "پیام‌هایی که با یک رویداد فرستاده می‌شوند به کار سرنخ پاسخ می‌دهند، مثل ثبت‌نام یا ساکت شدن. همراه تقویم، پرورش سرنخ را بدون زحمت روزانه جاری نگه می‌دارند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l1p12",
+              "text": {
+                "en": "Applied to you: for an AI product, an email series to people who tried a free tier is a nurturing system. It keeps working while you build.",
+                "fa": "برای تو: برای یک محصول AI، یک سری ایمیل به کسانی که نسخهٔ رایگان را امتحان کرده‌اند یک سیستم پرورش سرنخ است. وقتی تو مشغول ساختنی، کار می‌کند."
+              }
+            }
+          ]
+        },
+        {
+          "id": "b29c2l2",
+          "title": {
+            "en": "Sales conversion: trust, positioning and price",
+            "fa": "تبدیل به فروش: اعتماد، جایگاه و قیمت"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b29c2l2p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils chapter 6, sales conversion. It matters because turning a free user of your AI tool into a paying one is where the first €100 of ownership income comes from.",
+                "fa": "این درس فصل ۶ یعنی تبدیل به فروش را خلاصه می‌کند. مهم است چون تبدیل کاربر رایگان ابزار AI تو به کاربر پولی، همان جایی است که نخستین ۱۰۰ یورو درآمد مالکیتی از آن می‌آید."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l2p2",
+              "text": {
+                "en": "If nurturing is done well, leads arrive already interested and trusting you. The book says that if you must push a hard sell, your nurturing needs work.",
+                "fa": "اگر پرورش سرنخ خوب انجام شود، سرنخ‌ها از قبل علاقه‌مند و با اعتماد می‌رسند. کتاب می‌گوید اگر مجبوری فروش را با فشار پیش ببری، پرورش سرنخت ایراد دارد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l2p3",
+              "text": {
+                "en": "Position yourself as a trusted advisor who educates, not a seller who pushes. Teaching the buyer about their problem earns trust before price comes up.",
+                "fa": "خودت را مشاور مورد اعتمادی معرفی کن که آموزش می‌دهد، نه فروشنده‌ای که فشار می‌آورد. آموزش دادن به خریدار دربارهٔ مشکلش، پیش از رسیدن به قیمت، اعتماد می‌سازد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l2k1",
+              "type": "tap",
+              "source": "b29c2l2p3",
+              "prompt": {
+                "en": "How does the book say you should position yourself?",
+                "fa": "کتاب می‌گوید خودت را در چه جایگاهی قرار بدهی؟"
+              },
+              "fare": {
+                "en": "Which role does Dib want you to play with a buyer?",
+                "fa": "Dib می‌خواهد در برابر خریدار چه نقشی بازی کنی؟"
+              },
+              "options": [
+                {
+                  "en": "As the cheapest option",
+                  "fa": "به‌عنوان ارزان‌ترین گزینه"
+                },
+                {
+                  "en": "As an advisor who educates",
+                  "fa": "به‌عنوان مشاوری که آموزش می‌دهد"
+                },
+                {
+                  "en": "As a pushy closer",
+                  "fa": "به‌عنوان فروشندهٔ پرفشار"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l2p4",
+              "text": {
+                "en": "The book warns against competing only on price. If buyers can compare you on price alone, you have become a commodity.",
+                "fa": "کتاب دربارهٔ رقابت فقط بر سر قیمت هشدار می‌دهد. اگر خریداران فقط با قیمت بتوانند تو را مقایسه کنند، به یک کالای معمولی (commodity) تبدیل شده‌ای."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l2p5",
+              "text": {
+                "en": "A main reason people do not buy is risk: what if it does not work? The book's answer is risk reversal, such as an outrageous guarantee that moves the risk from buyer to seller.",
+                "fa": "یکی از دلایل اصلی نخریدن، ریسک است: اگر جواب ندهد چه؟ جواب کتاب «وارونه‌سازی ریسک» (risk reversal) است، مثلاً یک ضمانت شگفت‌انگیز که ریسک را از خریدار به فروشنده منتقل می‌کند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l2k2",
+              "type": "tf",
+              "source": "b29c2l2p4",
+              "prompt": {
+                "en": "The book recommends winning sales mainly by having the lowest price.",
+                "fa": "کتاب توصیه می‌کند فروش را عمدتاً با پایین‌ترین قیمت به دست بیاوری."
+              },
+              "fare": {
+                "en": "For Dib, being the cheapest seller is the surest way to convert leads.",
+                "fa": "از نگاه Dib، ارزان‌ترین فروشنده بودن مطمئن‌ترین راه تبدیل سرنخ به مشتری است."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l2p6",
+              "text": {
+                "en": "On trust, the book puts it in one line: with education, you build trust.",
+                "fa": "دربارهٔ اعتماد، کتاب حرفش را در یک جمله می‌زند: با آموزش دادن، اعتماد می‌سازی."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l2p7",
+              "text": {
+                "en": "On pricing, the book suggests offering a standard and a premium version. Some buyers always want the best, and without a premium option that sale is lost.",
+                "fa": "دربارهٔ قیمت‌گذاری، کتاب پیشنهاد می‌کند یک نسخهٔ معمولی و یک نسخهٔ ممتاز عرضه کنی. بعضی خریداران همیشه بهترین را می‌خواهند، و بدون گزینهٔ ممتاز آن فروش از دست می‌رود."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l2k3",
+              "type": "tap",
+              "source": "b29c2l2p5",
+              "prompt": {
+                "en": "What does the book call moving risk from buyer to seller?",
+                "fa": "کتاب انتقال ریسک از خریدار به فروشنده را چه می‌نامد؟"
+              },
+              "fare": {
+                "en": "A guarantee that leaves the seller holding the risk is an example of what?",
+                "fa": "ضمانتی که ریسک را بر دوش فروشنده می‌گذارد نمونهٔ چیست؟"
+              },
+              "options": [
+                {
+                  "en": "Price anchoring",
+                  "fa": "لنگر قیمت"
+                },
+                {
+                  "en": "Upselling extras",
+                  "fa": "فروش افزودنی‌ها"
+                },
+                {
+                  "en": "Risk reversal",
+                  "fa": "وارونه‌سازی ریسک"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l2p8",
+              "text": {
+                "en": "It also suggests an ultra high ticket item, priced far above your normal offer, for the buyers who want the very best.",
+                "fa": "کتاب یک کالای بسیار گران را هم پیشنهاد می‌کند، با قیمتی خیلی بالاتر از پیشنهاد معمولت، برای خریدارانی که بهترینِ بهترین را می‌خواهند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l2p9",
+              "text": {
+                "en": "The book is against discounting your way to sales, since a discount cuts straight into your profit.",
+                "fa": "کتاب با فروختن از راه تخفیف مخالف است، چون تخفیف مستقیم از سود تو کم می‌کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l2p10",
+              "text": {
+                "en": "Free trials and easy payment plans lower the barrier to a first purchase.",
+                "fa": "دورهٔ آزمایشی رایگان و طرح‌های پرداخت آسان، مانع نخستین خرید را پایین می‌آورند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l2k4",
+              "type": "tf",
+              "source": "b29c2l2p10",
+              "prompt": {
+                "en": "The book lists free trials and payment plans among its pricing tactics.",
+                "fa": "کتاب دورهٔ آزمایشی رایگان و طرح پرداخت را جزو تاکتیک‌های قیمت‌گذاری‌اش می‌آورد."
+              },
+              "fare": {
+                "en": "Letting buyers try first or pay in parts is part of the book's pricing toolkit.",
+                "fa": "اجازهٔ امتحان پیش از خرید یا پرداخت قسطی بخشی از جعبه‌ابزار قیمت‌گذاری کتاب است."
+              },
+              "answer": true
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l2p11",
+              "text": {
+                "en": "The book also suggests offering unlimited variations of your product, so each buyer can get it shaped to what they need.",
+                "fa": "کتاب همچنین پیشنهاد می‌کند نسخه‌های متنوع و بی‌شماری از محصولت عرضه کنی تا هر خریدار آن را مطابق نیازش بگیرد."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l2k5",
+              "type": "tap",
+              "source": "b29c2l2p11",
+              "prompt": {
+                "en": "Which pricing tactic does the book list?",
+                "fa": "کتاب کدام تاکتیک قیمت‌گذاری را نام می‌برد؟"
+              },
+              "fare": {
+                "en": "Which of these is among the pricing tactics in the book?",
+                "fa": "کدام‌یک از این‌ها جزو تاکتیک‌های قیمت‌گذاری کتاب است؟"
+              },
+              "options": [
+                {
+                  "en": "Always open with a discount",
+                  "fa": "همیشه با تخفیف شروع کن"
+                },
+                {
+                  "en": "Offer variations of your product",
+                  "fa": "نسخه‌های متنوع عرضه کن"
+                },
+                {
+                  "en": "Charge every buyer one price",
+                  "fa": "از هر خریدار یک قیمت بگیر"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l2p12",
+              "text": {
+                "en": "Applied to you: an AI tool could offer a free trial, a standard plan and a premium plan. Each idea comes from this chapter's list of pricing tactics.",
+                "fa": "برای تو: یک ابزار AI می‌تواند دورهٔ آزمایشی رایگان، یک طرح معمولی و یک طرح ممتاز داشته باشد. هر کدام از این ایده‌ها از فهرست تاکتیک‌های قیمت‌گذاری همین فصل می‌آید."
+              }
+            }
+          ]
+        },
+        {
+          "id": "b29c2l3",
+          "title": {
+            "en": "After the sale: experience, lifetime value, referrals",
+            "fa": "پس از فروش: تجربه، ارزش طول عمر، معرفی"
+          },
+          "minutes": 12,
+          "items": [
+            {
+              "kind": "card",
+              "id": "b29c2l3p1",
+              "frame": true,
+              "text": {
+                "en": "This Lesson distils chapters 7 to 9, the after phase. It matters because a paying user who stays and tells others is worth far more to a small AI product than a single sale.",
+                "fa": "این درس فصل‌های ۷ تا ۹ یعنی مرحلهٔ «پس» را خلاصه می‌کند. مهم است چون برای یک محصول کوچک AI، کاربر پولی‌ای که می‌ماند و به دیگران می‌گوید خیلی بیشتر از یک فروش تک می‌ارزد."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l3p2",
+              "text": {
+                "en": "The book wants customers to become a tribe of raving fans. A world-class experience is what makes them stay and talk about you.",
+                "fa": "کتاب می‌خواهد مشتریان به قبیله‌ای از طرفداران پروپاقرص تبدیل شوند. تجربهٔ درجه‌یک همان چیزی است که نگهشان می‌دارد و وادارشان می‌کند از تو حرف بزنند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l3p3",
+              "text": {
+                "en": "Ways to get there include making it easy to do business with you and creating a little theater, so that dealing with you is memorable.",
+                "fa": "راه‌های رسیدن به آن شامل آسان کردن معامله با تو و افزودن کمی حال‌وهوای نمایش است، تا سروکار داشتن با تو به یاد بماند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l3k1",
+              "type": "tf",
+              "source": "b29c2l3p2",
+              "prompt": {
+                "en": "The book's goal for the after phase is a tribe of raving fans.",
+                "fa": "هدف کتاب برای مرحلهٔ «پس» قبیله‌ای از طرفداران پروپاقرص است."
+              },
+              "fare": {
+                "en": "Once someone has bought, Dib aims to turn them into a devoted fan.",
+                "fa": "وقتی کسی خرید، Dib هدفش این است که او را به یک طرفدار وفادار تبدیل کند."
+              },
+              "answer": true
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l3p4",
+              "text": {
+                "en": "Systems make this repeatable. Checklists for marketing, sales, delivery and admin let the business grow by adding people.",
+                "fa": "سیستم‌ها این را تکرارپذیر می‌کنند. چک‌لیست‌هایی برای بازاریابی، فروش، تحویل و امور اداری اجازه می‌دهند کسب‌وکار با اضافه کردن آدم رشد کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l3p5",
+              "text": {
+                "en": "A business that runs on systems can also be sold one day. The book asks you to plan your exit early.",
+                "fa": "کسب‌وکاری که روی سیستم می‌چرخد روزی قابل فروش هم هست. کتاب می‌خواهد از همان اول برای خروجت برنامه بریزی."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l3k2",
+              "type": "tap",
+              "source": "b29c2l3p4",
+              "prompt": {
+                "en": "What lets the business grow by adding people?",
+                "fa": "چه چیزی اجازه می‌دهد کسب‌وکار با اضافه کردن آدم رشد کند؟"
+              },
+              "fare": {
+                "en": "Per the book, what makes good service repeatable as a team grows?",
+                "fa": "طبق کتاب، چه چیزی خدمت خوب را با بزرگ شدن تیم تکرارپذیر می‌کند؟"
+              },
+              "options": [
+                {
+                  "en": "A bigger ad budget",
+                  "fa": "بودجهٔ تبلیغ بیشتر"
+                },
+                {
+                  "en": "Working longer hours",
+                  "fa": "ساعت‌های کاری طولانی‌تر"
+                },
+                {
+                  "en": "Checklists and systems",
+                  "fa": "چک‌لیست‌ها و سیستم‌ها"
+                }
+              ],
+              "answer": 2
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l3p6",
+              "text": {
+                "en": "Chapter 8 is lifetime value: the easiest profit often comes from selling more to people who already bought from you.",
+                "fa": "فصل ۸ دربارهٔ ارزش طول عمر است: آسان‌ترین سود اغلب از فروش بیشتر به کسانی می‌آید که قبلاً از تو خریده‌اند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l3p7",
+              "text": {
+                "en": "The book's ways to raise it include raising prices, upselling, and ascension, moving customers up to a higher tier. Another is getting them to buy more often.",
+                "fa": "راه‌های کتاب برای بالا بردن آن شامل افزایش قیمت، فروش بیشتر (upsell) و صعود (ascension) یعنی بردن مشتری به سطحی بالاتر است. راه دیگر این است که بیشتر بخرند."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l3k3",
+              "type": "tap",
+              "source": "b29c2l3p7",
+              "prompt": {
+                "en": "Which is one of the book's ways to raise lifetime value?",
+                "fa": "کدام یکی از راه‌های کتاب برای بالا بردن ارزش طول عمر است؟"
+              },
+              "fare": {
+                "en": "To earn more from customers you already have, which move does the book list?",
+                "fa": "برای درآمد بیشتر از مشتریانی که داری، کتاب کدام حرکت را فهرست می‌کند؟"
+              },
+              "options": [
+                {
+                  "en": "Look only for new customers",
+                  "fa": "فقط دنبال مشتری تازه باش"
+                },
+                {
+                  "en": "Ascension to a higher tier",
+                  "fa": "صعود به سطحی بالاتر"
+                },
+                {
+                  "en": "Cut prices every single year",
+                  "fa": "هر سال قیمت را پایین بیاور"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l3p8",
+              "text": {
+                "en": "The book also asks you to track key numbers: leads, conversion rate, average transaction value and break-even point. For subscriptions it adds monthly recurring revenue and churn.",
+                "fa": "کتاب از تو می‌خواهد عددهای کلیدی را دنبال کنی: سرنخ‌ها، نرخ تبدیل، میانگین ارزش هر معامله و نقطهٔ سربه‌سر. برای اشتراک‌ها درآمد ماهانهٔ تکرارشونده و نرخ ریزش را هم اضافه می‌کند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l3p9",
+              "text": {
+                "en": "Not every customer is worth keeping. The book suggests focusing on your tribe of best customers and letting the worst ones go.",
+                "fa": "هر مشتری‌ای ارزش نگه داشتن ندارد. کتاب پیشنهاد می‌کند روی قبیلهٔ بهترین مشتریانت تمرکز کنی و بدترین‌ها را رها کنی."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l3k4",
+              "type": "tf",
+              "source": "b29c2l3p9",
+              "prompt": {
+                "en": "The book says every customer is worth keeping at any cost.",
+                "fa": "کتاب می‌گوید هر مشتری‌ای به هر قیمتی ارزش نگه داشتن دارد."
+              },
+              "fare": {
+                "en": "Dib's advice is never to let any customer go, however difficult.",
+                "fa": "توصیهٔ Dib این است که هیچ مشتری‌ای را، هرقدر سخت، رها نکنی."
+              },
+              "answer": false
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l3p10",
+              "text": {
+                "en": "Chapter 9 is referrals, which the book says to orchestrate rather than wait for. Ask satisfied customers, and be specific about who you want them to send.",
+                "fa": "فصل ۹ دربارهٔ معرفی است که کتاب می‌گوید باید سازمانش داد، نه منتظرش ماند. از مشتریان راضی بخواه و دقیق بگو چه کسی را می‌خواهی پیش تو بفرستند."
+              }
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l3p11",
+              "text": {
+                "en": "Partner with businesses your customers deal with before they reach you, and swap leads. Handing out your gift card or voucher is one way to do it.",
+                "fa": "با کسب‌وکارهایی شریک شو که مشتریانت پیش از رسیدن به تو با آن‌ها سروکار دارند و سرنخ مبادله کن. دادن کارت هدیه یا کوپنِ خودت یکی از راه‌های آن است."
+              }
+            },
+            {
+              "kind": "check",
+              "id": "b29c2l3k5",
+              "type": "tap",
+              "source": "b29c2l3p10",
+              "prompt": {
+                "en": "How does the book say to ask for referrals?",
+                "fa": "کتاب می‌گوید چطور معرفی بخواهی؟"
+              },
+              "fare": {
+                "en": "When you ask a happy customer for referrals, what does Dib want you to do?",
+                "fa": "وقتی از مشتری راضی معرفی می‌خواهی، Dib از تو چه می‌خواهد؟"
+              },
+              "options": [
+                {
+                  "en": "Wait for them to happen",
+                  "fa": "منتظر بمان خودش پیش بیاید"
+                },
+                {
+                  "en": "Be specific about who you want",
+                  "fa": "دقیق بگو چه کسی را می‌خواهی"
+                },
+                {
+                  "en": "Ask everyone you meet, just once",
+                  "fa": "فقط یک بار از هر کسی که دیدی بخواه"
+                }
+              ],
+              "answer": 1
+            },
+            {
+              "kind": "card",
+              "id": "b29c2l3p12",
+              "text": {
+                "en": "Applied to you: once your AI product has paying users, asking the happiest ones to introduce one specific kind of person follows this chapter.",
+                "fa": "برای تو: وقتی محصول AI تو کاربر پولی دارد، اینکه از راضی‌ترین‌ها بخواهی یک نوع مشخص از آدم‌ها را معرفی کنند، همان روش این فصل است."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
