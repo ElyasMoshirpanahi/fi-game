@@ -568,6 +568,10 @@
             {
               "kind": "card",
               "id": "b09c1l3p7",
+              "mine": {
+                "en": "On your {capital}, 1 percent a year is about {onePct}.",
+                "fa": "روی {capital} تو، ۱ درصد در سال حدود {onePct} است."
+              },
               "text": {
                 "en": "Faber shows that an advisor charging around 1 percent a year, plus fund fees, can turn the best allocation into one of the worst.",
                 "fa": "Faber نشان می‌دهد مشاوری که سالانه حدود ۱ درصد می‌گیرد، به‌اضافهٔ کارمزد صندوق‌ها، می‌تواند بهترین تخصیص را به یکی از بدترین‌ها تبدیل کند."

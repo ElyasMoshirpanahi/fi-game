@@ -398,6 +398,10 @@
             {
               "kind": "card",
               "id": "b08c1l2p11",
+              "mine": {
+                "en": "Your 25 times target is {target}.",
+                "fa": "هدف ۲۵ برابری تو {target} است."
+              },
               "text": {
                 "en": "For your plan, estimate future returns from yield plus growth, not from the last ten years. A modest number keeps your 25-times target honest.",
                 "fa": "در برنامه‌ات بازده آینده را از بازده نقدی به‌علاوهٔ رشد برآورد کن، نه از ده سال گذشته. عددی متواضعانه هدف ۲۵ برابری‌ات را صادق نگه می‌دارد."
@@ -1306,8 +1310,22 @@
               }
             },
             {
+              "kind": "widget",
+              "id": "b08c2l3w1",
+              "widget": "own",
+              "asks": ["capital", "expenses"],
+              "title": {
+                "en": "Your own numbers",
+                "fa": "عددهای خودت"
+              }
+            },
+            {
               "kind": "card",
               "id": "b08c2l3p3",
+              "mine": {
+                "en": "At {expenses} a year, 25 times is {target}.",
+                "fa": "با خرج سالانهٔ {expenses}، ۲۵ برابرش {target} می‌شود."
+              },
               "text": {
                 "en": "He warns that a retiree can safely spend only a few percent of the portfolio each year. That logic sits behind targets such as 25 times annual expenses.",
                 "fa": "او هشدار می‌دهد که بازنشسته فقط می‌تواند هر سال چند درصد از سبد را با خیال راحت خرج کند. همین منطق پشت هدف‌هایی مثل ۲۵ برابر هزینه‌های سالانه است."
@@ -1453,6 +1471,10 @@
             {
               "kind": "card",
               "id": "b08c2l3p12",
+              "mine": {
+                "en": "A third off your {capital} is a drop of about {third}.",
+                "fa": "یک‌سوم از {capital} تو یعنی افتی حدود {third}."
+              },
               "text": {
                 "en": "Then test it: imagine your portfolio down by a third in one year. If you would sell, your mix is too aggressive for you.",
                 "fa": "بعد آزمایشش کن: تصور کن سبدت در یک سال یک‌سوم افت کند. اگر می‌فروشی، ترکیبت برایت بیش از حد تهاجمی است."
