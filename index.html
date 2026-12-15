@@ -1067,7 +1067,7 @@ FI.content = (() => {
         { kind: 'card', id: 's2c16', addition: true, source: 'compounding maths (issue #46), Stage 1 fees', cite: 'future value of a monthly saving, m((1 + r/12)^(12y) - 1)/(r/12): the engine Model compound',
           text: T('Fees come off the return every year. €200 a month for 30 years at 5 percent a year after inflation ends near €166k. A fund that costs 1 percent every year leaves 4 percent, and the end is near €139k. Paying in €20 less a month instead ends near €150k.',
                   'کارمزد هر سال از بازده کم می‌شود. ماهی ۲۰۰ یورو برای ۳۰ سال با بازده ۵ درصد در سال پس از تورم به حدود ۱۶۶ هزار یورو می‌رسد. صندوقی که هر سال ۱ درصد کارمزد بگیرد ۴ درصد باقی می‌گذارد و جمع پایانی حدود ۱۳۹ هزار یورو می‌شود. اگر به‌جایش ماهی ۲۰ یورو کمتر بگذاری، به حدود ۱۵۰ هزار یورو می‌رسی.') },
-        { kind: 'check', id: 's2k11', type: 'tweak', source: 's2c16', model: 'compound', params: { years: 30 },
+        { kind: 'check', id: 's2k11', type: 'tweak', source: 's2c16', model: 'compound', params: { years: 30 }, unit: T('€{n}', '{n} یورو'), // the totals are in euros, not in the percent of the first input
           inputs: [
             { key: 'rate', label: T('Return after fees', 'بازده پس از کارمزد'), min: 3, max: 6, step: 0.5, start: 5, unit: T('{n}%', '{n}٪') },
             { key: 'monthly', label: T('A month', 'در ماه'), min: 100, max: 300, step: 20, start: 200, unit: T('€{n}', '{n} یورو') },
@@ -1077,7 +1077,7 @@ FI.content = (() => {
           options: [T('A 1 percent fee every year', 'کارمزد ۱ درصدی هر سال'), T('Paying in €20 less a month', 'ماهی ۲۰ یورو کمتر گذاشتن'), T('Both cost about the same', 'هر دو تقریباً به یک اندازه')], answer: 0,
           explain: T('A 1 percent fee every year ends near €139k, about €28k less. €20 less a month ends near €150k, about €17k less. The fee is taken from the growth too, every year.', 'کارمزد ۱ درصدی هر سال به حدود ۱۳۹ هزار یورو می‌رسد، یعنی حدود ۲۸ هزار یورو کمتر. ماهی ۲۰ یورو کمتر به حدود ۱۵۰ هزار یورو می‌رسد، یعنی حدود ۱۷ هزار یورو کمتر. کارمزد هر سال از رشد هم برداشته می‌شود.') },
         { kind: 'check', id: 's2k12', type: 'tf', source: 's2c16',
-          prompt: T('A fee of 1 percent a year makes little difference over 30 years.', 'کارمزد ۱ درصد در سال در ۳۰ سال فرق چندانی ایجاد نمی‌کند.'),
+          prompt: T('A fee of 1 percent a year makes little difference over 30 years.', 'کارمزد سالانه ۱ درصد در طول ۳۰ سال فرق چندانی ایجاد نمی‌کند.'),
           fare: T('Over 30 years of saving, a yearly 1 percent fee changes the end total by only a few hundred euros.', 'در ۳۰ سال پس‌انداز، کارمزد سالانه ۱ درصد جمع پایانی را فقط چند صد یورو تغییر می‌دهد.'), answer: false },
       ],
     },
@@ -1106,8 +1106,8 @@ FI.content = (() => {
         { kind: 'card', id: 's3c5', source: 'section 1, bullets 3 and 4 (cross-reference, grilling decision 7)',
           text: T('Compare the roadmap: wealth is built by ownership and made permanent by index investing, not by trading.', 'مقایسه با نقشه راه: ثروت با مالکیت ساخته می‌شود و با سرمایه‌گذاری شاخصی دائمی می‌شود، نه با ترید.') },
         { kind: 'check', id: 's3k5', type: 'sort', source: 's3c5',
-          prompt: T('Learn it, or leave it alone?', 'یادش بگیری یا کنارش بگذاری؟'), fare: T('Sort each one by what the roadmap says to do with it.', 'هر کدام را بر اساس آنچه نقشه راه درباره‌اش می‌گوید دسته‌بندی کن.'),
-          buckets: [{ id: 'skip', label: T('Do not learn', 'یاد نگیر') }, { id: 'way', label: T('The roadmap’s way', 'راه نقشه راه') }],
+          prompt: T('Which is the roadmap’s way, and which do you leave alone?', 'کدام روش نقشه راه است و کدام را باید کنار بگذاری؟'), fare: T('Sort each one by what the roadmap says to do with it.', 'هر کدام را بر اساس آنچه نقشه راه درباره‌اش می‌گوید دسته‌بندی کن.'),
+          buckets: [{ id: 'skip', label: T('Leave it alone', 'کنارش بگذار') }, { id: 'way', label: T('The roadmap’s way', 'روش نقشه راه') }],
           items: [
             { id: 'forex', label: T('Forex', 'فارکس'), bucket: 'skip', why: T('Forex is on the list of things not to learn.', 'فارکس در فهرست چیزهایی است که نباید یاد بگیری.') },
             { id: 'own', label: T('Ownership', 'مالکیت'), bucket: 'way', why: T('Ownership is how the roadmap builds wealth.', 'نقشه راه ثروت را با مالکیت می‌سازد.') },
@@ -1140,8 +1140,8 @@ FI.content = (() => {
         { kind: 'card', id: 's4c3', source: 'section 4, bullet 3',
           text: T('Every 3 months: record your net worth and returns in one place.', 'هر ۳ ماه: ثبت دارایی خالص و بازده در یک جا.') },
         { kind: 'check', id: 's4k3', type: 'sort', source: 's4c3',
-          prompt: T('How often does each habit come round?', 'هر عادت هر چند وقت یک بار تکرار می‌شود؟'), fare: T('Sort the habits by how often the roadmap asks for them.', 'عادت‌ها را بر اساس اینکه نقشه راه هر چند وقت یک بار می‌خواهدشان دسته‌بندی کن.'),
-          buckets: [{ id: 'day', label: T('Every day', 'هر روز') }, { id: 'quarter', label: T('Every 3 months', 'هر ۳ ماه') }, { id: 'later', label: T('6 months later', '۶ ماه بعد') }],
+          prompt: T('How often does each habit come round?', 'هر عادت هر چند وقت یک بار تکرار می‌شود؟'), fare: T('Sort the habits by how often the roadmap asks for them.', 'عادت‌ها را بر اساس اینکه نقشه راه هر کدام را هر چند وقت یک بار می‌خواهد دسته‌بندی کن.'),
+          buckets: [{ id: 'day', label: T('Every day', 'هر روز') }, { id: 'quarter', label: T('Every 3 months', 'هر ۳ ماه') }, { id: 'later', label: T('Once, 6 months after', 'یک بار، ۶ ماه بعد') }],
           items: [
             { id: 'networth', label: T('Net worth entry', 'ثبت دارایی خالص'), bucket: 'quarter', why: T('Net worth is recorded every 3 months.', 'دارایی خالص هر ۳ ماه ثبت می‌شود.') },
             { id: 'read', label: T('An hour of reading', 'یک ساعت مطالعه'), bucket: 'day', why: T('The roadmap asks for 1 hour of financial reading a day.', 'نقشه راه روزی ۱ ساعت مطالعه مالی می‌خواهد.') },
@@ -1184,8 +1184,8 @@ FI.content = (() => {
         { kind: 'widget', id: 's5w1', widget: 'checklist', source: 'section 5', title: T('Your two checklists', 'دو چک‌لیست تو') },
         // Issue #46: a Build and a Draw, each on its own Card, each Card with a plain Check for Review and the Recap.
         { kind: 'card', id: 's5c4', addition: true, source: 'compounding maths (issue #46), the 70/15/15 split of s5c2', cite: 'future value of a monthly saving, m((1 + r/12)^(12y) - 1)/(r/12): the engine Model compound',
-          text: T('In the 70/15/15 split the global ETF part is the part that grows. Put €500 a month aside: 70 percent of it is €350, and €350 a month invested at 5 percent a year after inflation ends near €54k after 10 years. Cash stays what you put in.',
-                  'در تقسیم ۷۰/۱۵/۱۵، بخش ETF جهانی همان بخشی است که رشد می‌کند. اگر ماهی ۵۰۰ یورو کنار بگذاری، ۷۰ درصدش ۳۵۰ یورو است و ماهی ۳۵۰ یورو با بازده ۵ درصد در سال پس از تورم، بعد از ۱۰ سال به حدود ۵۴ هزار یورو می‌رسد. پول نقد همان می‌ماند که گذاشته‌ای.') },
+          text: T('In the 70/15/15 split, 70 percent goes to the global ETF. If €500 a month is put aside, 70 percent of it is €350, and €350 a month invested at 5 percent a year after inflation ends near €54k after 10 years. This example keeps the other 30 percent as cash and leaves gold out. Cash stays what you put in.',
+                  'در تقسیم ۷۰/۱۵/۱۵، ۷۰ درصد به ETF جهانی می‌رود. اگر ماهی ۵۰۰ یورو کنار گذاشته شود، ۷۰ درصدش ۳۵۰ یورو است و ماهی ۳۵۰ یورو با بازده ۵ درصد در سال پس از تورم، بعد از ۱۰ سال به حدود ۵۴ هزار یورو می‌رسد. این مثال ۳۰ درصد دیگر را نقد نگه می‌دارد و طلا را کنار می‌گذارد. پول نقد همان می‌ماند که گذاشته‌ای.') },
         { kind: 'check', id: 's5k5', type: 'build', source: 's5c4', model: 'paycheck', income: 2500, floor: 2000, years: 10, rate: 5, step: 50, start: { cash: 300, invest: 200 },
           goal: { key: 'invested', min: 54000 }, unit: T('€{n}', '{n} یورو'),
           prompt: T('You earn €2,500 a month and need €2,000 of it to live. Split the €500 left between cash and investing so the invested part holds at least €54,000 after 10 years.', 'ماهی ۲٬۵۰۰ یورو درآمد داری و ۲٬۰۰۰ یورویش را برای زندگی لازم داری. ۵۰۰ یوروی باقی‌مانده را بین نقد و سرمایه‌گذاری طوری تقسیم کن که بخش سرمایه‌گذاری‌شده بعد از ۱۰ سال دست‌کم ۵۴٬۰۰۰ یورو باشد.'),
@@ -1201,7 +1201,7 @@ FI.content = (() => {
           xs: [0, 2, 4, 6, 8, 10], max: 20000, tolerance: 0.25, unit: T('€{n}', '{n} یورو'),
           explain: T('After 10 years it is about €15.5k, and €12k of it came from the product. The gap above the grey line is growth, and it widens every year.', 'بعد از ۱۰ سال حدود ۱۵٫۵ هزار یورو است و ۱۲ هزارش از خود محصول آمده. فاصله بالای خط خاکستری رشد است و هر سال بیشتر می‌شود.') },
         { kind: 'check', id: 's5k8', type: 'tf', source: 's5c5',
-          prompt: T('€100 a month invested for 10 years at 5 percent ends below the €12k paid in.', 'ماهی ۱۰۰ یورو سرمایه‌گذاری برای ۱۰ سال با بازده ۵ درصد، به کمتر از ۱۲ هزار یوروی گذاشته‌شده می‌رسد.'),
+          prompt: T('€100 a month invested for 10 years at 5 percent ends below the €12k paid in.', 'ماهی ۱۰۰ یورو سرمایه‌گذاری برای ۱۰ سال با بازده ۵ درصد، به کمتر از ۱۲ هزار یورویی که گذاشته‌ای می‌رسد.'),
           fare: T('Ten years of investing €100 a month at 5 percent leaves less than the money that went in.', 'ده سال سرمایه‌گذاری ماهی ۱۰۰ یورو با بازده ۵ درصد، کمتر از پولی که گذاشته شده باقی می‌گذارد.'), answer: false },
       ],
     },
@@ -1231,7 +1231,7 @@ FI.content = (() => {
         { kind: 'widget', id: 's6w1', widget: 'shelf', source: 'library tables', title: T('The shelf', 'قفسه') },
         // Issue #46: a Guess. s6k3 carries the Sure mark.
         { kind: 'check', id: 's6k5', type: 'guess', source: 's6c2',
-          prompt: T('At 2 books a month, how many months does the ten-book reading order take?', 'با ماهی ۲ کتاب، ترتیب خواندن ده‌کتابی چند ماه طول می‌کشد؟'),
+          prompt: T('At 2 books a month, how many months does the ten-book reading order take?', 'با ماهی ۲ کتاب، خواندن ده کتابِ ترتیب خواندن چند ماه طول می‌کشد؟'),
           min: 2, max: 24, step: 1, start: 12, answer: 5, tolerance: 0.1, unit: T('{n} months', '{n} ماه'),
           explain: T('Ten books at 2 a month take 5 months, inside the first 6 months. The rest of the library comes after the Netherlands.', 'ده کتاب با ماهی ۲ کتاب ۵ ماه طول می‌کشد، یعنی در همان ۶ ماه اول. بقیه کتابخانه می‌ماند برای بعد از هلند.') },
       ],

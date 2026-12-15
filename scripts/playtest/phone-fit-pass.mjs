@@ -1,5 +1,6 @@
 // Spec 16 browser pass: on a phone, is the forward button always on screen, big enough, and clear of the answers?
-// Plays the first Station and one book Lesson at 360x640 and 390x844 in EN, FA and Both, and measures every step.
+// Plays the first Section (s1 to s6) and one book Lesson at 360x640 and 390x844 in EN, FA and Both, and measures every step.
+// One wrong answer is given in s1, s2 and the book Lesson only, so the Hearts never run out in s3 to s6 (issue #46).
 // node scripts/playtest/phone-fit-pass.mjs <outDir> <debugPort>
 // Serve the repo first: python -m http.server 8766. GAME_URL overrides the address.
 // <outDir> is created fresh: use a folder outside the repo. It clears localStorage in its own fresh profile only.
@@ -80,9 +81,9 @@ for (const [tag, w, h] of [['small', 360, 640], ['tall', 390, 844]]) {
     report.steps += 1;
     for (const p of onb) report.problems.push(`${tag} ${mode} onboarding: ${p}`);
     if (tag === 'small') await shot(`${tag}-${mode}-onboarding`);
-    for (const id of ['s1', 's2', book]) { // s2 holds the Sort (issue #43)
+    for (const id of ['s1', 's2', book, 's3', 's4', 's5', 's6']) { // s2 holds the Sort (issue #43); s3 to s6 hold the new kinds too (issue #46)
       // A book Lesson is opened as a player opens it: tap its Circle, then Start in the pop-up.
-      const opened = await b.js(`window.__missOnce = true; window.__missed = false; let btn = find('OPEN_STATION', '${id}'); if (!btn) { const c = FI.content.circleOf('${id}'); const circle = q('[data-circle="' + c.id + '"] .ubtn'); circle.scrollIntoView({ block: 'center' }); circle.click(); await wait(400); btn = find('OPEN_STATION', '${id}'); } if (!btn) return 'no way in'; btn.click(); for (let i = 0; i < 40 && !q('.station.run'); i++) await wait(150); await wait(400); return q('.station.run') ? 'ok' : 'not opened';`);
+      const opened = await b.js(`window.__missOnce = ${['s1', 's2', book].includes(id)}; window.__missed = false; let btn = find('OPEN_STATION', '${id}'); if (!btn) { const c = FI.content.circleOf('${id}'); const circle = q('[data-circle="' + c.id + '"] .ubtn'); circle.scrollIntoView({ block: 'center' }); circle.click(); await wait(400); btn = find('OPEN_STATION', '${id}'); } if (!btn) return 'no way in'; btn.click(); for (let i = 0; i < 40 && !q('.station.run'); i++) await wait(150); await wait(400); return q('.station.run') ? 'ok' : 'not opened';`);
       if (opened !== 'ok') { report.problems.push(`${tag} ${mode} ${id} ${opened}`); continue; }
       const seen = new Set(); let guard = 140; let state = 'go';
       while (state === 'go' && guard-- > 0) {

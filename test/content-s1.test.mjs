@@ -107,10 +107,14 @@ describe('The numbers are the Models’ own', () => {
     expect(Math.round(end(180, 30, 5) / 1000)).toBe(150);
     expect(end(200, 30, 4)).toBeLessThan(end(180, 30, 5));
     expect(k.answer).toBe(0);
+    expect(k.unit.en).toBe('€{n}'); // the Model view shows its totals in k.unit, else in the first input's unit: here the rate, in percent
     const [rate, monthly] = k.inputs;
     expect([rate.key, rate.min <= 4, rate.start, monthly.key, monthly.min <= 180, monthly.start]).toEqual(['rate', true, 5, 'monthly', true, 200]);
     const card = C.item('s2', 's2c16').text.en;
     for (const n of ['€166k', '€139k', '€150k']) expect(card).toContain(n);
+    expect(Math.round((end(200, 30, 5) - end(200, 30, 4)) / 1000)).toBe(28);
+    expect(Math.round((end(200, 30, 5) - end(180, 30, 5)) / 1000)).toBe(17);
+    for (const n of ['€28k', '€17k', '€139k', '€150k']) expect(k.explain.en).toContain(n);
   });
 
   it('s5k5 Build: €350 a month invested, 70 percent of €500, is the least that reaches €54,000 in 10 years', () => {
@@ -137,7 +141,10 @@ describe('The numbers are the Models’ own', () => {
     expect(C.item('s3', 's3k6')).toMatchObject({ type: 'guess', answer: 97 });
     expect(C.item('s3', 's3c4').text.en).toContain('97 percent');
     expect(C.item('s6', 's6k5')).toMatchObject({ type: 'guess', answer: 5 });
-    expect(10 / 2).toBe(5);
+    const listed = ['s6c3', 's6c4'].flatMap((id) => C.item('s6', id).text.en.match(/\b\d+ (?=[A-Z])/g)).length;
+    expect(listed).toBe(10);
+    expect(C.readingOrder.length).toBe(10);
+    expect(listed / 2).toBe(C.item('s6', 's6k5').answer); // 2 books a month (s6c2)
   });
 });
 
