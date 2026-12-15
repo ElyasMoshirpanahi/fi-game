@@ -401,8 +401,8 @@ describe('Books 21, 22, 25, 26, 27 and 28', () => {
   });
 
   const LINES = {
-    b25c2l1p4: 'If your €12,000 were split 90 and 10 this way, your worst case would be losing about €1,200.',
-    b26c1l3p12: 'Asked of your own money: what would guarantee losing your €12,000?',
+    b25c2l1p4: 'In the book&#39;s 90/10 example, only the risky 10 percent can be lost: on your €12,000, about €1,200.',
+    b26c1l3p12: 'Now invert for your own money: what would guarantee losing your €12,000?',
   };
 
   it('each new Card shows its own line once the values are held, and none before', () => {
