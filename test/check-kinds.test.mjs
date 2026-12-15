@@ -118,7 +118,7 @@ describe('Guess first (s1k7)', () => {
       s = R(s, { type: 'CONTINUE' });
     }
     expect(asked.has('s1k7')).toBe(false);
-    expect(asked.size).toBe(C.station('s1').items.filter((i) => i.kind === 'check').length - 1);
+    expect(asked.size).toBe(C.station('s1').items.filter((i) => i.kind === 'check' && !['guess', 'draw', 'build'].includes(i.type)).length); // issue #44: no Draw or Build either
     // and no Recap holds it
     let r = R(start(), { type: 'HYDRATE', value: { farePassed: { s1: true, s2: true, s3: true, s4: true, s5: true, s6: true }, lit: { s1: true } } });
     for (const sec of C.sections.filter((x) => x.runs.includes('s1'))) {

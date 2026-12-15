@@ -24,7 +24,7 @@ export const LENGTH_SLACK = 8;
 export const RANK_SHARE = 0.45;
 export const RANK_MIN_SET = 6;
 export const LANGS = ['en', 'fa'];
-const wellFormedTap = (k) => k.type === 'tap' && Array.isArray(k.options) && k.options.length >= 3 && k.options.every(isPair) && Number.isInteger(k.answer) && k.answer >= 0 && k.answer < k.options.length;
+const wellFormedTap = (k) => (k.type === 'tap' || k.type === 'tweak') && Array.isArray(k.options) && k.options.length >= 3 && k.options.every(isPair) && Number.isInteger(k.answer) && k.answer >= 0 && k.answer < k.options.length;
 // ---- Issue #43: the shape of every kind of Check, Guess first and Sort into buckets included, and the Sure mark.
 // Shape only: fairness (an answer worded in its source Card) is checked by validateBook. Returns a list of errors.
 const num = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -68,9 +68,61 @@ export function checkShape(k) {
     if (!items.every((i) => i && typeof i.id === 'string' && i.id && isPair(i.label) && isPair(i.why)) || !uniqueIds(items)) errs.push(`${id}: each item needs its own id, a label {en, fa} and a why {en, fa}`);
     if (!items.every((i) => i && buckets.some((b) => b && b.id === i.bucket))) errs.push(`${id}: each item must name one of the buckets`);
     else if (!buckets.every((b) => items.some((i) => i.bucket === b.id))) errs.push(`${id}: every bucket needs at least one item`);
-  } else errs.push(`${id}: type must be tap, tf, order, guess or sort`);
+  } else if (k.type === 'tweak' || k.type === 'build' || k.type === 'draw') errs.push(...modelShape(k, id));
+  else errs.push(`${id}: type must be tap, tf, order, guess, sort, tweak, build or draw`);
   return errs;
 }
+// ---- Issue #44: Checks that run a Model. Keep MODEL_KEYS in step with MODELS in the engine: the inputs each Model reads and the outputs it gives.
+export const MODEL_KEYS = {
+  compound: { in: ['monthly', 'years', 'rate'], out: ['end', 'paid', 'growth'] },
+  paycheck: { in: ['income', 'cash', 'invest', 'years', 'rate'], out: ['spend', 'cash', 'invested', 'paid', 'growth', 'total'] },
+};
+const BUILD_GOALS = ['growth', 'invested', 'cash', 'total'];
+const isRange = (r) => r && num(r.min) && num(r.max) && num(r.step) && num(r.start) && r.min < r.max && r.step > 0 && r.step <= r.max - r.min && r.start >= r.min && r.start <= r.max;
+function modelShape(k, id) {
+  const errs = []; const m = MODEL_KEYS[k.model];
+  if (!m) return [`${id}: model must be one of ${Object.keys(MODEL_KEYS).join(', ')}`];
+  if (!isPair(k.explain)) errs.push(`${id}: ${k.type} needs an explain {en, fa}`);
+  if (k.unit !== undefined && !(isPair(k.unit) && k.unit.en.includes('{n}') && k.unit.fa.includes('{n}'))) errs.push(`${id}: unit must be {en, fa}, each with {n}`);
+  const params = k.params === undefined ? {} : k.params;
+  if (!params || typeof params !== 'object' || Object.entries(params).some(([key, v]) => !m.in.includes(key) || !num(v))) errs.push(`${id}: params must be numbers for inputs of ${k.model}`);
+  if (k.type === 'tweak') {
+    const inputs = Array.isArray(k.inputs) ? k.inputs : [];
+    if (inputs.length < 1 || inputs.length > 3) errs.push(`${id}: tweak needs 1 to 3 inputs`);
+    for (const i of inputs) {
+      if (!i || !m.in.includes(i.key)) errs.push(`${id}: input ${i && i.key} is not an input of ${k.model}`);
+      else if (!isPair(i.label) || !isRange(i)) errs.push(`${id}: input ${i.key} needs a label {en, fa} and min < max, a step that fits, start in range`);
+      else if (i.unit !== undefined && !(isPair(i.unit) && i.unit.en.includes('{n}') && i.unit.fa.includes('{n}'))) errs.push(`${id}: input ${i.key} unit must be {en, fa}, each with {n}`);
+    }
+    if (!uniqueIds(inputs.map((i) => ({ id: i && i.key })))) errs.push(`${id}: each input once`);
+    if (!Array.isArray(k.options) || k.options.length < 3 || !k.options.every(isPair)) errs.push(`${id}: tweak needs 3+ options, each {en, fa}`);
+    else if (!Number.isInteger(k.answer) || k.answer < 0 || k.answer >= k.options.length) errs.push(`${id}: answer must be an option index`);
+  } else if (k.type === 'build') {
+    if (k.model !== 'paycheck') errs.push(`${id}: build runs the paycheck model`);
+    const step = k.step === undefined ? 100 : k.step;
+    if (![k.income, k.floor, k.years].every(num) || !(k.income > 0) || !(k.floor >= 0 && k.floor < k.income) || !(k.years > 0)) errs.push(`${id}: build needs income > floor >= 0 and years > 0`);
+    else if (!(Number.isInteger(step) && step > 0 && k.income % step === 0 && k.floor % step === 0)) errs.push(`${id}: build step must divide income and floor`);
+    if (k.rate !== undefined && !num(k.rate)) errs.push(`${id}: build rate must be a number`);
+    // The content answers a Build with the floor spent and the rest where the goal counts, so the goal must be one that more money in raises.
+    if (!k.goal || !BUILD_GOALS.includes(k.goal.key) || !num(k.goal.min) || !(k.goal.min > 0)) errs.push(`${id}: build goal needs a key of ${BUILD_GOALS.join(', ')} and a min above 0`);
+    const st = k.start;
+    if (!st || !Number.isInteger(st.cash) || !Number.isInteger(st.invest) || st.cash < 0 || st.invest < 0 || st.cash % step || st.invest % step || k.income - st.cash - st.invest < k.floor) errs.push(`${id}: build start must be { cash, invest } on the step, leaving the floor to spend`);
+  } else {
+    if (k.model !== 'compound') errs.push(`${id}: draw runs the compound model`);
+    const xs = Array.isArray(k.xs) ? k.xs : [];
+    if (xs.length < 3 || xs.length > 8 || !xs.every(num) || xs.some((x, n) => n && x <= xs[n - 1])) errs.push(`${id}: draw needs 3 to 8 xs, rising`);
+    if (!num(k.max) || !(k.max > 0)) errs.push(`${id}: draw needs a max above 0`);
+    if (!num(k.tolerance) || !(k.tolerance > 0 && k.tolerance < 1)) errs.push(`${id}: draw tolerance is a share of the last real value, above 0 and below 1`);
+    if (k.x !== undefined && !m.in.includes(k.x)) errs.push(`${id}: draw x must be an input of ${k.model}`);
+    if (k.y !== undefined && !m.out.includes(k.y)) errs.push(`${id}: draw y must be an output of ${k.model}`);
+    if (k.guide !== undefined && !m.out.includes(k.guide)) errs.push(`${id}: draw guide must be an output of ${k.model}`);
+  }
+  return errs;
+}
+// A Station or Lesson holds at most one Build (issue #44).
+export const buildsOk = (checks) => checks.filter((k) => k.type === 'build').length <= 1;
+// Review and the Recap never ask a Tweak, a Build or a Draw: the Cards they stand on need a plain Check too. Returns the Card ids that have none.
+export const bareModelCards = (checks) => [...new Set(checks.filter((k) => ['tweak', 'build', 'draw'].includes(k.type)).map((k) => k.source))].filter((c) => !checks.some((k) => k.source === c && ['tap', 'tf', 'order', 'sort'].includes(k.type)));
 // The player's own values a book item may ask for (issue #49). Keep in step with MINE in the engine.
 const OWN_KEYS = ['capital', 'expenses'];
 // How the correct option of one tap Check compares in length with the wrong ones, in one language.
@@ -102,7 +154,7 @@ export function checkWording(checks, where, errs) {
   for (const k of checks.filter(wellFormedTap)) for (const lang of LANGS) {
     if (lengthSignal(k, lang).spread) errs.push(`${k.id}: ${lang} options differ too much in length (longest over ${LENGTH_RATIO}x the shortest and more than ${LENGTH_SLACK} characters apart)`);
   }
-  for (const k of checks.filter((x) => x.type !== 'guess')) { // a Guess is never asked in a Fare
+  for (const k of checks.filter((x) => !['guess', 'draw', 'build'].includes(x.type))) { // a Guess, a Draw or a Build is never asked in a Fare
     if (!isPair(k.fare)) errs.push(`${k.id}: needs a "fare" prompt {en, fa}: the same Check in other words`);
     else if (isPair(k.prompt) && LANGS.some((lang) => bare(k.fare[lang]) === bare(k.prompt[lang]))) errs.push(`${k.id}: the "fare" prompt must differ from the prompt in both languages, by more than case or punctuation`);
   }
@@ -152,6 +204,8 @@ export function validateBook(b, errs) {
       if (!checks.some((k) => k.type === 'tap')) errs.push(`${lid}: needs at least one tap check`);
       if (!checks.some((k) => k.type === 'tf')) errs.push(`${lid}: needs at least one true/false check`);
       checkWording(checks, lid, errs);
+      if (!buildsOk(checks)) errs.push(`${lid}: at most one build check`);
+      for (const c of bareModelCards(checks)) errs.push(`${lid}: card ${c} has a tweak, build or draw check but no plain check for Review`);
       if (Number.isInteger(l.minutes) && Math.abs(l.minutes - cards.length) > 4) errs.push(`${lid}: minutes should be about one per point`);
       items.forEach((it, idx) => {
         if (!it.id || !it.id.startsWith(lid)) errs.push(`${it.id}: id must start with ${lid}`);
@@ -185,8 +239,12 @@ export function validateBook(b, errs) {
               if (!Array.isArray(it.answer) || new Set(it.answer).size !== n || it.answer.some((x) => !Number.isInteger(x) || x < 0 || x >= n)) errs.push(`${it.id}: order answer must be a permutation of 0..${n - 1}`);
               it.options.forEach((o, i) => { if (!isPair(o)) errs.push(`${it.id}: option ${i} must be {en, fa}`); else if (src && !appearsIn(o.en, src.text.en)) errs.push(`${it.id}: option "${o.en}" is not worded in source card ${it.source}`); });
             }
-          } else if (it.type === 'guess' || it.type === 'sort') errs.push(...checkShape(it));
-          else errs.push(`${it.id}: type must be tap, tf, order, guess or sort`);
+          } else if (['guess', 'sort', 'tweak', 'build', 'draw'].includes(it.type)) {
+            errs.push(...checkShape(it));
+            // A Tweak is a Tap-one with a Model: its right option is worded in its source Card, as a Tap-one's is.
+            if (it.type === 'tweak' && src && Array.isArray(it.options) && isPair(it.options[it.answer]) && !appearsIn(it.options[it.answer].en, src.text.en)) errs.push(`${it.id}: correct option "${it.options[it.answer].en}" is not worded in source card ${it.source}`);
+          }
+          else errs.push(`${it.id}: type must be tap, tf, order, guess, sort, tweak, build or draw`);
           if (it.sure !== undefined) errs.push(...checkShape(it).filter((e) => e.includes('sure')));
         } else if (it.kind === 'widget' && it.widget === 'own') { // issue #49: asks the player for their own values
           if (!isPair(it.title)) errs.push(`${it.id}: title must be {en, fa}`);
