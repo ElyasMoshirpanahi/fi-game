@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadModules, readIndex } from './load.mjs';
-import { reducer } from './helpers.mjs';
+import { reducer, SOURCE_BOOKS, ADDED_BOOKS } from './helpers.mjs';
 
 // Spec 5 (issue #12): install and offline. The worker's routing is a pure function tested here;
 // registration, caching and the offline run are checked in a headless browser.
@@ -11,6 +11,8 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 const swSource = read('sw.js');
 const sw = new Function(`${swSource}\nreturn { strategyFor, cacheable, SHELL, SHELL_CACHE, BOOK_CACHE, RETIRED_CACHES };`)();
+// Every book on the Path: the 28 of the source and the owner-approved additions (issue #60).
+const N = SOURCE_BOOKS + ADDED_BOOKS.length;
 const SCOPE = 'https://example.github.io/fi-game/';
 const route = (url, { method = 'GET', mode = 'cors' } = {}) => sw.strategyFor(method, url, SCOPE, mode);
 
@@ -139,23 +141,23 @@ describe('Offline panel on the Profile', () => {
   it('shows how many books are on the device and offers to download the rest', () => {
     FI.render.setOffline({ supported: true, ready: 3, downloading: null, failed: 0 });
     const h = html(FI.engine.reduce(FI.engine.initial(), { type: 'OPEN_PROFILE' }, FI.content));
-    expect(h).toMatch(/Available offline: 3\/28 books/);
-    expect(h).toMatch(/role="progressbar"[^>]*aria-valuemax="28"[^>]*aria-valuenow="3"/);
+    expect(h).toContain(`Available offline: 3/${N} books`);
+    expect(h).toMatch(new RegExp(`role="progressbar"[^>]*aria-valuemax="${N}"[^>]*aria-valuenow="3"`));
     expect(h).toContain('DOWNLOAD_BOOKS');
   });
 
   it('shows progress while downloading and disables the button', () => {
     FI.render.setOffline({ supported: true, ready: 3, downloading: 7 });
     const h = html(FI.engine.reduce(FI.engine.initial(), { type: 'OPEN_PROFILE' }, FI.content));
-    expect(h).toMatch(/Downloading 7\/28/);
+    expect(h).toContain(`Downloading 7/${N}`);
     expect(h).toMatch(/DOWNLOAD_BOOKS[^>]*disabled/);
   });
 
   it('says so when every book is on the device, and when some failed', () => {
-    FI.render.setOffline({ supported: true, ready: 28, downloading: null, failed: 0 });
+    FI.render.setOffline({ supported: true, ready: N, downloading: null, failed: 0 });
     expect(html(FI.engine.reduce(FI.engine.initial(), { type: 'OPEN_PROFILE' }, FI.content))).toContain('All books are on this device.');
     expect(html(FI.engine.reduce(FI.engine.initial(), { type: 'OPEN_PROFILE' }, FI.content))).not.toContain('DOWNLOAD_BOOKS');
-    FI.render.setOffline({ supported: true, ready: 26, downloading: null, failed: 2 });
+    FI.render.setOffline({ supported: true, ready: N - 2, downloading: null, failed: 2 });
     expect(html(FI.engine.reduce(FI.engine.initial(), { type: 'OPEN_PROFILE' }, FI.content))).toMatch(/2 could not be downloaded/);
     FI.render.setOffline({ supported: true, ready: 20, downloading: null, failed: 0, unstored: 8 });
     expect(html(FI.engine.reduce(FI.engine.initial(), { type: 'OPEN_PROFILE' }, FI.content))).toMatch(/8 could not be stored/);
@@ -186,7 +188,7 @@ describe('Offline panel on the Profile', () => {
 
   it('is in Farsi with Persian digits in FA mode', () => {
     FI.render.setOffline({ supported: true, ready: 3, downloading: null, failed: 0 });
-    expect(html(R(FI.engine.initial(), { type: 'SET_MODE', value: 'FA' }, { type: 'OPEN_PROFILE' }))).toMatch(/۳\/۲۸/);
+    expect(html(R(FI.engine.initial(), { type: 'SET_MODE', value: 'FA' }, { type: 'OPEN_PROFILE' }))).toContain(`۳/${FI.content.faDigits(String(N))}`);
     FI.render.setOffline({ supported: false });
   });
 });

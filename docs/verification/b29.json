@@ -1,0 +1,253 @@
+{
+  "book": "b29",
+  "edition": {
+    "text": "1st edition, 2016",
+    "source": "https://openlibrary.org/works/OL20043319W",
+    "note": "Open Library lists the first editions in 2016 (Jetlaunch Publishing, ISBN 9781941142998, viii + 215 pages; also a 2016 CreateSpace listing), then Jetlaunch 2017, Page Two 2021 and Authors Equity 2025. The author's page https://leanmarketing.com/books/1pmp confirms the title \"The 1-Page Marketing Plan\" and calls the current one the \"fully updated 2025 edition\". The Lessons follow the original nine-chapter structure (before, during, after) shown in book notes; nothing is taken from the 2025 update. A bookseller listing naming Successwise as publisher was seen only in search results and could not be opened. No copy of the book was read."
+  },
+  "rows": [
+    {
+      "id": "b29c1l1p2",
+      "kind": "other",
+      "claim": "Dib writes for small businesses and sees marketing as their biggest point of leverage. Many of them never grow past a modest living for the owner.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Book notes, Introduction: \"Many small businesses never grow beyond a modest living for the owner\" and \"Marketing is the biggest leverage point\"."
+    },
+    {
+      "id": "b29c1l1p3",
+      "kind": "quote",
+      "claim": "Strategy is the big picture and tactics are the single actions. Tactics without strategy is what the book calls bright shiny object syndrome: jumping from one new tool to the next.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Book notes, Introduction: tactics without strategy lead to \"bright shiny object syndrome\". The gloss after the colon is the Lesson's own. One source of notes; the term is quoted there as the book's."
+    },
+    {
+      "id": "b29c1l1p4",
+      "kind": "quote",
+      "claim": "The opposite trap is strategy without tactics, which the book calls paralysis by analysis. You plan for ever and never act.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Book notes, Introduction: strategy without tactics leads to \"paralysis by analysis\". The second sentence is the Lesson's gloss."
+    },
+    {
+      "id": "b29c1l1p6",
+      "kind": "figure",
+      "claim": "The whole plan fits on one page of nine squares, split into three phases: before, during and after.",
+      "verdict": "verified",
+      "source": "https://leanmarketing.com/books/1pmp",
+      "basis": "author-or-publisher",
+      "note": "Author's company page (Lean Marketing) says the plan is \"literally a single page, divided up into nine blocks\". The three phases Before, During and After are shown in the notes at https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib and the summary at https://readingraphics.com/book-summary-the-1-page-marketing-plan/."
+    },
+    {
+      "id": "b29c1l1p10",
+      "kind": "figure",
+      "claim": "Each phase has three squares. Before holds target market, message and media; during holds lead capture, lead nurturing and sales conversion.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes give Before (target market, message, media) and During (lead capture, lead nurturing, sales conversion); the summary at https://readingraphics.com/book-summary-the-1-page-marketing-plan/ lists the same three parts per phase."
+    },
+    {
+      "id": "b29c1l1p11",
+      "kind": "figure",
+      "claim": "After holds a world-class experience, customer lifetime value, and orchestrating and stimulating referrals. The book gives one chapter to each square.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes give After (delivering a world-class experience, lifetime value, referrals) and one chapter per square, chapters 1 to 9. Graham Mann's chapter-by-chapter book notes list Chapter 1 Selecting Your Target Market, 2 Crafting Your Message, 3 Reaching Prospects with Advertising Media, 4 Capturing Leads, 5 Nurturing Leads, 6 Sales Conversion, 7 Delivering a World-Class Experience, 8 Increasing Customer Lifetime Value, 9 Orchestrating and Stimulating Referrals, after an introduction."
+    },
+    {
+      "id": "b29c1l2p1",
+      "kind": "figure",
+      "claim": "This Lesson distils chapters 1 and 2: choosing a target market and crafting a message for it. It matters because an AI tool built for everyone is heard by no one.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Graham Mann's chapter-by-chapter book notes list Chapter 1 Selecting Your Target Market, 2 Crafting Your Message, 3 Reaching Prospects with Advertising Media, 4 Capturing Leads, 5 Nurturing Leads, 6 Sales Conversion, 7 Delivering a World-Class Experience, 8 Increasing Customer Lifetime Value, 9 Orchestrating and Stimulating Referrals, after an introduction."
+    },
+    {
+      "id": "b29c1l2p4",
+      "kind": "figure",
+      "claim": "To choose a niche, the book offers the PVP index. You score each possible segment from 1 to 10 on personal fulfillment, value to the marketplace and profitability.",
+      "verdict": "verified",
+      "source": "https://readingraphics.com/book-summary-the-1-page-marketing-plan/",
+      "basis": "secondary",
+      "note": "Summary: rate each customer segment from 1-10 on personal fulfillment, value to the marketplace and profitability. The same three factors are named at https://youexec.com/resources/the-1-page-marketing-plan (no scale given there). Two independent secondary sources."
+    },
+    {
+      "id": "b29c1l2p7",
+      "kind": "figure",
+      "claim": "Chapter 2 is the message. The book says each ad should have one objective, and anything that does not serve it, even your logo, can go.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes, Chapter 2 Crafting Your Message: one ad with one objective, cut anything that does not serve it, including logos."
+    },
+    {
+      "id": "b29c1l2p9",
+      "kind": "quote",
+      "claim": "Clear beats clever. The book says people buy on emotion first and justify the purchase with logic afterwards.",
+      "verdict": "verified",
+      "source": "https://readingraphics.com/book-summary-the-1-page-marketing-plan/",
+      "basis": "secondary",
+      "note": "Summary quotes \"People buy with emotions first and then justify with logic afterwards\"; the notes at https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib say purchases are driven by emotion and justified by logic afterward. The Card states the idea in its own words, with no quotation marks."
+    },
+    {
+      "id": "b29c1l3p1",
+      "kind": "figure",
+      "claim": "This Lesson distils chapter 3, reaching prospects with advertising media. It matters because even a good AI product earns nothing if the right people never see it.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Graham Mann's chapter-by-chapter book notes list Chapter 1 Selecting Your Target Market, 2 Crafting Your Message, 3 Reaching Prospects with Advertising Media, 4 Capturing Leads, 5 Nurturing Leads, 6 Sales Conversion, 7 Delivering a World-Class Experience, 8 Increasing Customer Lifetime Value, 9 Orchestrating and Stimulating Referrals, after an introduction."
+    },
+    {
+      "id": "b29c2l1p1",
+      "kind": "figure",
+      "claim": "This Lesson distils chapters 4 and 5, capturing leads and nurturing them. It matters because most people who visit your AI product page will not pay on the first visit.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Graham Mann's chapter-by-chapter book notes list Chapter 1 Selecting Your Target Market, 2 Crafting Your Message, 3 Reaching Prospects with Advertising Media, 4 Capturing Leads, 5 Nurturing Leads, 6 Sales Conversion, 7 Delivering a World-Class Experience, 8 Increasing Customer Lifetime Value, 9 Orchestrating and Stimulating Referrals, after an introduction."
+    },
+    {
+      "id": "b29c2l1p6",
+      "kind": "quote",
+      "claim": "Chapter 5 starts from one idea: the money is in the follow-up. Many leads are not ready to buy today, and the business that keeps in touch wins them later.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes, Chapter 5 Nurturing Leads: \"The money is in the follow-up\". The Card uses the phrase without quotation marks. One source of notes; the summary at https://readingraphics.com/book-summary-the-1-page-marketing-plan/ supports the nurturing idea (\"farming, not hunting\")."
+    },
+    {
+      "id": "b29c2l2p1",
+      "kind": "figure",
+      "claim": "This Lesson distils chapter 6, sales conversion. It matters because turning a free user of your AI tool into a paying one is where the first €100 of ownership income comes from.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes list Chapter 6 Sales Conversion. The €100 of ownership income is the roadmap's own target, not a claim about the book."
+    },
+    {
+      "id": "b29c2l3p1",
+      "kind": "figure",
+      "claim": "This Lesson distils chapters 7 to 9, the after phase. It matters because a paying user who stays and tells others is worth far more to a small AI product than a single sale.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Graham Mann's chapter-by-chapter book notes list Chapter 1 Selecting Your Target Market, 2 Crafting Your Message, 3 Reaching Prospects with Advertising Media, 4 Capturing Leads, 5 Nurturing Leads, 6 Sales Conversion, 7 Delivering a World-Class Experience, 8 Increasing Customer Lifetime Value, 9 Orchestrating and Stimulating Referrals, after an introduction."
+    },
+    {
+      "id": "b29c2l3p6",
+      "kind": "figure",
+      "claim": "Chapter 8 is lifetime value: the easiest profit often comes from selling more to people who already bought from you.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes, Chapter 8 Increasing Customer Lifetime Value: profit comes from selling more to existing customers."
+    },
+    {
+      "id": "b29c2l3p10",
+      "kind": "figure",
+      "claim": "Chapter 9 is referrals, which the book says to orchestrate rather than wait for. Ask satisfied customers, and be specific about who you want them to send.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes, Chapter 9 Orchestrating and Stimulating Referrals: ask satisfied customers and be specific about who you want."
+    },
+    {
+      "id": "b29c2l2p11",
+      "kind": "other",
+      "claim": "Fewer choices can sell more: the book points out that too many options can make buyers freeze and choose nothing.",
+      "verdict": "corrected",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "No source ties the book to choice overload. The notes list its pricing tactics: \"Offer just a standard and premium option\", \"Offer unlimited variation of your product/service\". Card and Check b29c2l2k5 now state the variation tactic."
+    },
+    {
+      "id": "b29c2l2p6",
+      "kind": "other",
+      "claim": "Trust signals help too, such as a real phone number and address that show a real business stands behind the offer.",
+      "verdict": "corrected",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Phone number and address as trust signals not found. The notes say \"With education, you build trust\"; the Card now says that."
+    },
+    {
+      "id": "b29c1l3p9",
+      "kind": "other",
+      "claim": "Email gets special praise as a channel you own. The book's email rules include: give value, mail regularly and sound like a human, not a company.",
+      "verdict": "corrected",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes: \"Email marketing tips: don’t spam, be human, use a commercial system, give them value, and automate.\" \"Mail regularly\" replaced by \"do not spam\"; Check b29c1l3k4 follows."
+    },
+    {
+      "id": "b29c1l3p8",
+      "kind": "other",
+      "claim": "Own your marketing assets, such as your email list, website and blog. On social media the book warns against open selling, since people are there for other reasons.",
+      "verdict": "softened",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Owning assets confirmed (\"build an email list, a website, a blog\"). The warning against selling on social media had only a weak source; the Card now says only that the aim is relationships."
+    },
+    {
+      "id": "b29c2l3p11",
+      "kind": "other",
+      "claim": "Joint ventures with businesses that serve the same customers can also send leads. Gift cards or vouchers can give customers a reason to pass you on.",
+      "verdict": "corrected",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes: \"find other complementary businesses that your customer deals with before they deal with you and form partnerships or lead exchanges. Giving a gift card or voucher is a great way to do this.\" \"Joint ventures\" not found; Card reworded to match."
+    },
+    {
+      "id": "b29c2l3p8",
+      "kind": "other",
+      "claim": "The book also asks you to track key numbers: leads, conversion rate, average transaction value and break-even point. For subscriptions it adds monthly recurring revenue and churn.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "Notes list Leads, Conversion rate, Average transaction value, Break-even point; for subscriptions Monthly recurring revenue, Churn rate."
+    },
+    {
+      "id": "b29c2l2p5",
+      "kind": "other",
+      "claim": "A main reason people do not buy is risk: what if it does not work? The book's answer is risk reversal, such as an outrageous guarantee that moves the risk from buyer to seller.",
+      "verdict": "verified",
+      "source": "https://leanmarketing.com/post/what-is-risk-reversal",
+      "basis": "author-or-publisher",
+      "note": "The author’s own site uses the term risk reversal; readingraphics summary: Offer \"outrageous guarantees\" to make it risk-free to buy."
+    },
+    {
+      "id": "b29c2l1p7",
+      "kind": "other",
+      "claim": "The book compares nurturing to farming rather than hunting. You keep giving value over time until the lead is ready.",
+      "verdict": "verified",
+      "source": "https://readingraphics.com/book-summary-the-1-page-marketing-plan/",
+      "basis": "secondary",
+      "note": "Summary: \"Nurturing leads is like farming, not hunting.\""
+    },
+    {
+      "id": "b29c2l1p8",
+      "kind": "other",
+      "claim": "Be a welcome guest, not a pest: each contact should be useful enough that the lead is glad to hear from you.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "The notes use \"welcome guest\" and \"pest\" for how to contact leads."
+    },
+    {
+      "id": "b29c2l1p9",
+      "kind": "other",
+      "claim": "One tool is the shock and awe package: a physical box of useful material sent to a lead. It arrives in the hand and stands out from a full inbox.",
+      "verdict": "verified",
+      "source": "https://grahammann.net/book-notes/1-page-marketing-plan-allan-dib",
+      "basis": "secondary",
+      "note": "The notes name the shock and awe package as a physical package sent to leads."
+    }
+  ]
+}

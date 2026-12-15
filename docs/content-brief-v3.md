@@ -54,6 +54,25 @@ A software engineer or CTO with Iranian citizenship, about €40k capital, movin
 
 Be accurate to the book: real chapter ideas, real examples, real names. Do not invent claims the book does not make. Educational, second person where applied, never personalised investment advice ("buy X now").
 
+## The player's own values: the `mine` field and the `own` widget (issue #49)
+
+Where the book asks the reader to work with their own figure, a Lesson can use the player's own values. Only two values exist: `capital` and `expenses` (yearly spending). Add no new saved value.
+
+- The `own` widget asks for them. Put it right after the Card that sets the exercise: `{"kind": "widget", "id": "<lesson id>w1", "widget": "own", "asks": ["capital", "expenses"], "title": {"en": "Your own numbers", "fa": "عددهای خودت"}}`. `asks` lists only `capital` and `expenses`.
+- A Card may carry `mine`, an `{en, fa}` line shown under its text once the player has given the values it names. Placeholders, filled by `ownFacts()` in `index.html`: `{capital}`, `{expenses}`, `{low}` and `{high}` (5 and 8 percent of capital), `{feeGap}` (1.3 percent of capital), `{target}` (25 times expenses), `{reserve}` (three months of expenses), `{months}` (how many months the capital lasts). The line is hidden while one of its values is missing, so the Card's `text` must stand on its own.
+- Checks never use the player's own values (owner decision); a Check's correct option stays worded in its source Card's `text`.
+- If nothing in the book fits capital or yearly spending, add neither, and say so in the PR.
+
+## Adding a book after b28
+
+The 28 books of the source roadmap are `b01` to `b28`. A book the owner approves later is an Added book (GLOSSARY.md) and takes the next free id.
+
+1. Write `content/books/v3/<id>.json` as above, with `"must": false`, and the base file `content/books/<id>.json` with the same `id`, `title`, `author`, `year`, `stage`, `must`, `why`, `badge` and `"items": []`.
+2. Check its listed Cards as `docs/verification-brief.md` says: add `"<id>": [...]` to `docs/verification/listed.json` and write `docs/verification/<id>.json`.
+3. Add the id to `ADDED_BOOKS` in `test/helpers.mjs`. That is the one list of owner-approved additions; no test pins a count of books.
+4. Its place: with no rule, the book follows the standard order (after the ten Reading Order books, by stage, Must-reads first, then by id). To put it right after a named book, add `<id>: '<anchor id>'` to `placeAfter` in the content block of `index.html`. Never add it to `readingOrder`: that list is the source's ten and is pinned by a test.
+5. Run `node scripts/validate-book-v3.mjs content/books/v3/<id>.json`, then `node scripts/build-manifest.mjs`, then `npm test`.
+
 ## Validate and report
 
 Run `node scripts/validate-book-v3.mjs content/books/v3/<id>.json` from the repo root and fix until it prints OK. Do not touch any other file. Reply with one line: id, circles, lessons, points, validator result, file size in KB.
