@@ -420,3 +420,70 @@ describe('Content shape of the new kinds', () => {
     expect(ks.some((k) => k.sure)).toBe(true);
   });
 });
+
+describe('Review findings on the new kinds', () => {
+  it('a Return asks no Sure mark and pays no Sure bonus', () => {
+    let s = upTo(start(), 's1', 's1k3');
+    s = R(s, { type: 'SURE', value: true }, { type: 'ANSWER', value: true }, { type: 'ANSWER', value: true }); // missed twice: revealed, the Card Returns
+    expect(s.phase).toBe('revealed');
+    let guard = 200;
+    while (!(s.current === 's1k3' && s.phase === 'check') && guard-- > 0) {
+      if (s.phase === 'check') { const k = C.item('s1', s.current); s = k.type === 'sort' ? R(s, ...sortRight(k)) : R(s, { type: 'ANSWER', value: k.answer }); } else s = R(s, { type: 'CONTINUE' });
+    }
+    expect(s.sure).toBeNull();
+    expect(html(s)).not.toContain(q({ type: 'SURE', value: true }));
+    expect(R(s, { type: 'SURE', value: true }).sure).toBeNull();
+    const coins = s.coins;
+    s = R(s, { type: 'ANSWER', value: false });
+    expect(s.events).not.toContain('sure-paid');
+    expect(s.tally.sure).toBe(1);
+    expect(s.tally.sureRight).toBe(0);
+    expect(s.coins - coins).toBe(E.comboPay(s.combo)); // its first right answer pays the Combo, with no Sure bonus
+  });
+
+  it('a Guess far off keeps the step and the flags of a Card already in the Deck', () => {
+    let s = R(start(), { type: 'TOGGLE_BOOKMARK', value: { stationId: 's1', cardId: 's1c5' } });
+    s.deck.s1c5.box = 2; s.deck.s1c5.due = DAY + 7;
+    s = R(upTo(s, 's1', 's1k7'), { type: 'ANSWER', value: 0 });
+    expect(s.deck.s1c5).toMatchObject({ box: 2, due: DAY + 1, missed: false, marked: true });
+  });
+
+  it('a Guess is answered even with no Hearts left: it can cost none', () => {
+    let s = upTo(start(true), 's1', 's1k7');
+    s.hearts.n = 0;
+    s = R(s, { type: 'ANSWER', value: 0, at: 1000 });
+    expect(s.heartWall).toBe(false);
+    expect(s.phase).toBe('guessed');
+  });
+
+  it('in Review, sure and right on a step already paid by a not-sure answer still pays the Sure bonus once', () => {
+    let s = upTo(start(), 's1', 's1k3');
+    s = R(s, { type: 'ANSWER', value: true }, { type: 'ANSWER', value: false }, { type: 'BACK_TO_PATH' });
+    s.deck.s1c3.box = 1; s.deck.s1c3.due = DAY;
+    const ask = (st, sure) => { st = R(st, { type: 'OPEN_REVIEW' }, { type: 'REVIEW_NEXT' }, { type: 'SURE', value: sure }); return R(st, { type: 'REVIEW_ANSWER', value: false }); };
+    s = ask(s, false);
+    expect(s.deck.s1c3.box).toBe(1);
+    s.deck.s1c3.due = DAY; s.reviewed = null;
+    const before = s.coins;
+    s = ask(s, true);
+    expect(s.coins - before).toBe(E.SURE_PAY);
+    expect(s.deck.s1c3.box).toBe(2);
+  });
+
+  it('a Deck saved before this release (no Sure mark, no Sort) loads without loss', () => {
+    const old = {
+      s1c1: { stationId: 's1', cardId: 's1c1', text: { en: 'a', fa: 'ب' }, check: { id: 's1k1', type: 'tap', prompt: { en: 'p', fa: 'پ' }, options: [{ en: 'x', fa: 'ی' }, { en: 'y', fa: 'ی' }, { en: 'z', fa: 'ی' }], answer: 1 }, box: 1, due: DAY + 3, missed: true, marked: false },
+      s2c1: { stationId: 's2', cardId: 's2c1', text: { en: 'a', fa: 'ب' }, check: { id: 's2k1', type: 'order', prompt: { en: 'p', fa: 'پ' }, options: [{ en: 'x', fa: 'ی' }, { en: 'y', fa: 'ی' }], answer: [1, 0] }, box: 0, due: DAY + 1, missed: true, marked: true },
+      s1c5: { stationId: 's1', cardId: 's1c5', text: { en: 'a', fa: 'ب' }, check: null, box: 0, due: DAY + 1, missed: false, marked: true },
+    };
+    expect(E.badKeys({ deck: old })).toEqual([]);
+    const s = R(E.initial(), { type: 'HYDRATE', value: { deck: old } });
+    expect(s.deck).toEqual(old);
+  });
+
+  it('the validator rejects a Guess whose slider has no stop inside the tolerance', () => {
+    const g = { kind: 'check', id: 'x9', type: 'guess', source: 'c1', prompt: { en: 'How much?', fa: 'چقدر؟' }, min: 0, max: 100, step: 50, start: 0, answer: 60, tolerance: 0.1, explain: { en: 'It is 60.', fa: '۶۰ است.' } };
+    expect(checkShape(g).join()).toContain('no stop');
+    expect(checkShape({ ...g, step: 5 })).toEqual([]);
+  });
+});

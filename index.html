@@ -189,7 +189,7 @@ bdi.nw { white-space: nowrap; }
 .sortitems .btn { min-height: 48px; padding: 10px 14px; font-size: 15px; }
 .sortitems .btn.sel { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 40%, transparent); }
 .buckets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .buckets.n2 { grid-template-columns: 1fr 1fr; }
-.bucket { min-height: 92px; border-radius: 12px; border: 1px dashed var(--line); background: var(--card); color: var(--text); padding: 8px 6px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; align-items: center; min-width: 0; overflow-wrap: anywhere; }
+.bucket { min-height: 92px; border-radius: 12px; border: 1px dashed var(--line); background: var(--card); color: var(--text); padding: 8px 4px; font-size: 13px; line-height: 1.25; display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; min-width: 0; hyphens: auto; overflow-wrap: break-word; }
 .bucket:not([disabled]) { border-style: solid; border-color: var(--gold); }
 .bucket em { font-style: normal; font-size: 12px; color: var(--muted); }
 .sureline { font-weight: 700; }
@@ -784,7 +784,7 @@ FI.content = (() => {
       machineEarned: 'Your machine earned {n} Coins', machineDayOne: 'For the 1 day since you were last here.', machineDays: 'For the {n} days since you were last here.', collect: 'Collect',
       sureAsk: 'First, how sure are you?', sureYes: 'Sure', sureNo: 'Not sure', sureLine: 'Sure {n} times, right {m}', sureBonus: '+{n} for being sure',
       guessLock: 'Lock my guess', guessYours: 'Your guess', guessReal: 'The real number', guessSlider: 'Your guess. Use the arrow keys to move it.', guessClose: 'Close enough. That counts as right.', guessFar: 'Not close this time. No Heart lost, and this Card comes back in Review tomorrow.',
-      sortHelp: 'Tap an item, then tap the bucket it belongs in.', sortMiss: 'Not there. Try another bucket.', sortRight: 'Right.', sortPicked: '{x} picked. Now tap its bucket.', sortLeft: 'Items to sort',
+      sortHelp: 'Tap an item, then tap the bucket it belongs in.', sortMiss: 'Not there. Try another bucket.', sortRight: 'Right.', sortPicked: '{x} picked. Now tap its bucket.', sortLeft: 'Items to sort', sortMissed: '{n} missed on the way. Each item is now in its bucket.',
     },
     fa: {
       title: 'نقشه راه استقلال مالی', subtitle: 'استقلال مالی با سرمایه و دانش',
@@ -847,7 +847,7 @@ FI.content = (() => {
       machineEarned: 'ماشینت {n} سکه درآمد داشت', machineDayOne: 'برای ۱ روزی که اینجا نبودی.', machineDays: 'برای {n} روزی که اینجا نبودی.', collect: 'دریافت',
       sureAsk: 'اول بگو چقدر مطمئنی.', sureYes: 'مطمئنم', sureNo: 'مطمئن نیستم', sureLine: '{n} بار مطمئن، {m} بار درست', sureBonus: '+{n} برای اطمینان',
       guessLock: 'حدسم را ثبت کن', guessYours: 'حدس تو', guessReal: 'عدد واقعی', guessSlider: 'حدس تو. با کلیدهای جهت جابه‌جایش کن.', guessClose: 'به اندازه کافی نزدیک بود. درست حساب می‌شود.', guessFar: 'این بار نزدیک نبود. قلبی از دست نرفت و این کارت فردا در مرور برمی‌گردد.',
-      sortHelp: 'یک مورد را بزن، بعد دسته‌ای را که به آن تعلق دارد.', sortMiss: 'آنجا نیست. دسته دیگری را امتحان کن.', sortRight: 'درست.', sortPicked: '{x} انتخاب شد. حالا دسته‌اش را بزن.', sortLeft: 'موردهای مانده',
+      sortHelp: 'یک مورد را بزن، بعد دسته‌ای را که به آن تعلق دارد.', sortMiss: 'آنجا نیست. دسته دیگری را امتحان کن.', sortRight: 'درست.', sortPicked: '{x} انتخاب شد. حالا دسته‌اش را بزن.', sortLeft: 'موردهای مانده', sortMissed: '{n} بار در راه اشتباه شد. حالا هر مورد در دسته خودش است.',
     },
   };
 
@@ -1619,8 +1619,9 @@ FI.engine = (() => {
     if (!s.deck[cardId]) s.deck[cardId] = newEntry(s, stationId, cardId, card.text);
     refresh(s, content, cardId, checkId);
     if (reason === 'missed' && s.tally && !s.tally.missed.includes(cardId)) s.tally.missed.push(cardId);
-    if (reason === 'later') reason = 'missed'; // a Guess far off: the Card is due tomorrow, as after a miss, though the answer was not wrong
     const entry = s.deck[cardId];
+    // A Guess far off was not wrong: the Card is due tomorrow at the latest, and its step and its flags stay (issue #43).
+    if (reason === 'later') { if (entry.due > s.today + LADDER[0]) entry.due = s.today + LADDER[0]; return; }
     // A miss restarts the ladder. A Card already due stays due: a miss must not push it out of today's Review.
     if (reason === 'missed') { entry.missed = true; entry.box = 0; if (entry.due > s.today) entry.due = s.today + LADDER[0]; } else entry.marked = true;
   }
@@ -1641,7 +1642,8 @@ FI.engine = (() => {
     if (ok) {
       // One Coin per Card and ladder step, ever: leaving and rejoining the Deck cannot farm Coins.
       const paid = `review:${cardId}:${entry.box}`;
-      if (!s.awarded[paid]) { s.awarded[paid] = true; pay(s, 1 + (sure === true ? SURE_PAY : 0)); }
+      if (!s.awarded[paid]) { s.awarded[paid] = true; pay(s, 1); }
+      if (sure === true && !s.awarded[`sure:${paid}`]) { s.awarded[`sure:${paid}`] = true; pay(s, SURE_PAY); }
       if (answered) { s.events.push('correct'); comboUp(s); }
       entry.box += sure === false ? 0 : 1;
       if (entry.box >= LADDER.length) { delete s.deck[cardId]; s.review.retired = true; } else { entry.due = s.today + LADDER[entry.box]; s.review.nextIn = LADDER[entry.box]; }
@@ -1758,7 +1760,7 @@ FI.engine = (() => {
         after();
         return s;
       }
-      const sure = k.sure && s.misses === 0 ? s.sure : null; // the Sure mark counts on the first answer only
+      const sure = k.sure && s.misses === 0 && !(s.tally && s.tally.seen[k.id] !== undefined) ? s.sure : null; // the first answer in the Lesson only: a Return asks no mark
       if (sure !== null && s.tally) { if (sure) { s.tally.sure += 1; if (ok) s.tally.sureRight += 1; } else s.tally.unsure += 1; }
       mark(s, k.id, ok);
       if (ok) {
@@ -2005,14 +2007,14 @@ FI.engine = (() => {
         return advance(s, content);
       case 'ANSWER': {
         if (s.phase !== 'check' && s.phase !== 'fare') return s;
-        if (atRisk(s) && s.hearts.n === 0) { s.heartWall = true; return s; } // the Lesson is paused until a heart is back
         const k = content.item(s.stationId, s.current);
+        if (atRisk(s) && s.hearts.n === 0 && k.type !== 'guess') { s.heartWall = true; return s; } // the Lesson is paused until a heart is back; a Guess costs none
         if (k.type === 'guess') { if (s.phase !== 'check' || typeof action.value !== 'number' || !Number.isFinite(action.value)) return s; s.guess = action.value; }
         return answered(s, content, k, judge(k, action.value), action.at);
       }
       case 'SURE': {
         // The Sure mark, before the first answer to a Check that asks it. It can be changed until that answer.
-        const inLesson = s.screen === 'station' && s.phase === 'check' && s.misses === 0;
+        const inLesson = s.screen === 'station' && s.phase === 'check' && s.misses === 0 && !(s.tally && s.tally.seen[s.current] !== undefined);
         const r = s.review;
         const inReview = s.screen === 'review' && r && r.phase === 'check' && !r.recap;
         const k = inLesson ? content.item(s.stationId, s.current) : inReview && entryOf(s, r.ids[r.index]) ? entryOf(s, r.ids[r.index]).check : null;
@@ -3075,7 +3077,7 @@ FI.render = (() => {
     const v = ui.guess === null ? k.start : ui.guess;
     const shown = esc(guessText(k, v, s.mode));
     return `<div class="guess"><output class="guessval" data-guess-out aria-hidden="true">${shown}</output>
-        <input type="range" class="guessrange" data-guess data-unit="${esc(unitOf(k, s.mode))}"${s.mode === 'FA' ? ' data-fa="1"' : ''} min="${k.min}" max="${k.max}" step="${k.step}" value="${v}" aria-label="${t('guessSlider', s.mode)}" aria-valuetext="${shown}">
+        <input type="range" class="guessrange" data-focus data-guess data-unit="${esc(unitOf(k, s.mode))}"${s.mode === 'FA' ? ' data-fa="1"' : ''} min="${k.min}" max="${k.max}" step="${k.step}" value="${v}" aria-label="${t('guessSlider', s.mode)}" aria-valuetext="${shown}">
         <div class="guessends" aria-hidden="true"><span>${esc(guessText(k, k.min, s.mode))}</span><span>${esc(guessText(k, k.max, s.mode))}</span></div></div>
       <div class="actions"><button class="btn primary wide" data-guess-lock ${A({ type: 'ANSWER', value: v })}>${t('guessLock', s.mode)}</button></div>`;
   }
@@ -3096,7 +3098,7 @@ FI.render = (() => {
     const locked = s.phase === 'correct' || s.phase === 'revealed' || s.phase === 'guessed';
     const inFare = s.phase === 'fare';
     // The Sure mark is asked before the first answer of a Lesson Check (never in the Fare); the answers wait for it.
-    const asks = !!k.sure && !inFare && !locked && s.misses === 0;
+    const asks = !!k.sure && !inFare && !locked && s.misses === 0 && !(s.tally && s.tally.seen[k.id] !== undefined); // not on a Return
     const wait = asks && s.sure === null;
     const off = locked || wait;
     let body = asks ? sureRow(s) : '';
@@ -3142,6 +3144,10 @@ FI.render = (() => {
       const coin = s.events.includes('coin') ? `<small>+${num(s.paid || 1, s.mode)} ${t('coins', s.mode)}</small>` : '';
       const extra = k.type === 'guess' ? `<small>${t('guessClose', s.mode)}</small>` : s.events.includes('sure-paid') ? `<small>${t('sureBonus', s.mode).replace('{n}', num(FI.engine.SURE_PAY, s.mode))}</small>` : '';
       return `<div class="feedback ok fwd" aria-live="polite"><span class="fbico">${ICONS.check}</span><span class="msg"><span>${t('correct', s.mode)}</span>${coin}${extra}</span><button class="btn" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div>`;
+    }
+    if (s.phase === 'revealed' && k.type === 'sort') {
+      const n = s.sort && s.sort.id === k.id ? s.sort.miss : 1;
+      return `<div class="feedback bad fwd" aria-live="polite"><span class="fbico">${ICONS.close}</span><span class="msg"><span>${t('sortMissed', s.mode).replace('{n}', num(n, s.mode))}</span></span><button class="btn" ${A({ type: 'CONTINUE' })} data-focus>${t('continue', s.mode)}</button></div>`;
     }
     if (s.phase === 'revealed') {
       const ans = k.type === 'tf' ? (k.answer ? t('trueLabel', s.mode) : t('falseLabel', s.mode)) : k.type === 'tap' ? pair(k.options[k.answer], one(s.mode)) : '';
@@ -3281,6 +3287,8 @@ FI.render = (() => {
     const fresh = !ui.coinShown; // this events array is being shown for the first time
     ui.xpGain = fresh && ui.lastXp !== undefined && s.xp > ui.lastXp;
     const unsaved = `<p class="savewarn" role="alert"${ui.saveFailed ? '' : ' hidden'}>${t('saveFailed', s.mode)}</p>`;
+    const active = typeof document.activeElement === 'object' && document.activeElement && root.contains && root.contains(document.activeElement) ? document.activeElement : null;
+    const held = active && active.getAttribute ? active.getAttribute('data-action') : null; // a Sure mark, a Sort pick or drop repaints the page
     root.innerHTML = topBar(s, content) + unsaved + navBar(s) + body + comboChip(s, fresh && s.events.includes('combo')) + heartWall(s, content) + onboardWall(s) + machineReturn(s) + busy + err + disclaimer(s);
     const discEl = root.querySelector('.disc'); // spec 16: the forward block on a phone rests on the Disclaimer
     if (discEl && discEl.offsetHeight && document.documentElement.style) document.documentElement.style.setProperty('--disc-h', `${discEl.offsetHeight}px`);
@@ -3317,6 +3325,9 @@ FI.render = (() => {
     if ((changed || s.screen !== shownBefore) && s.screen !== 'path') {
       const f = root.querySelector('[data-focus]');
       if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); }
+    } else if (held && s.screen !== 'path') {
+      const again = [...root.querySelectorAll('[data-action]')].find((el) => el.getAttribute('data-action') === held && !el.disabled) || root.querySelector('[data-focus]');
+      if (again) again.focus({ preventScroll: true });
     }
   }
 

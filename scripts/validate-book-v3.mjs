@@ -52,6 +52,11 @@ export function checkShape(k) {
       if (k.answer < k.min || k.answer > k.max) errs.push(`${id}: guess answer must be in the range`);
       if (!(k.tolerance > 0 && k.tolerance < 1)) errs.push(`${id}: guess tolerance is a share of the answer, above 0 and below 1`);
       else if (k.start >= k.answer * (1 - k.tolerance) && k.start <= k.answer * (1 + k.tolerance)) errs.push(`${id}: guess start must not already count as right`);
+      else if (k.step > 0) {
+        const lo = Math.min(k.answer * (1 - k.tolerance), k.answer * (1 + k.tolerance)); const hi = Math.max(k.answer * (1 - k.tolerance), k.answer * (1 + k.tolerance));
+        const stop = k.min + Math.max(0, Math.ceil((lo - k.min) / k.step - 1e-9)) * k.step;
+        if (stop > hi + 1e-9 || stop > k.max) errs.push(`${id}: no stop of the guess slider falls inside the tolerance`);
+      }
     }
     if (!isPair(k.explain)) errs.push(`${id}: guess needs an explain {en, fa}`);
     if (k.unit !== undefined && !(isPair(k.unit) && k.unit.en.includes('{n}') && k.unit.fa.includes('{n}'))) errs.push(`${id}: guess unit must be {en, fa}, each with {n}`);
